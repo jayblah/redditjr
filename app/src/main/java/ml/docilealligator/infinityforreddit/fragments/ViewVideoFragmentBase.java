@@ -67,7 +67,7 @@ import okhttp3.OkHttpClient;
  * mute, download and share bar. What differs between the two is only where the video comes from,
  * how it is described and how a download job is built, which the subclasses supply.
  */
-public abstract class ViewVideoFragmentBase extends Fragment {
+public abstract class ViewVideoFragmentBase extends Fragment implements ToolbarStateFollower {
 
     public static final String EXTRA_INDEX = "EI";
     public static final String EXTRA_MEDIA_COUNT = "EMC";
@@ -458,9 +458,16 @@ public abstract class ViewVideoFragmentBase extends Fragment {
         }
         // Whether the bars are hidden is the screen's, not this page's: a page set up while the
         // reader had them hidden, or shown, has to follow what they did on another page.
-        boolean hidden = isActionBarHidden();
-        MediaSystemUi.apply(activity.getWindow().getDecorView(), hidden);
-        binding.getBottomAppBar().setVisibility(hidden ? View.GONE : View.VISIBLE);
+        MediaSystemUi.apply(activity.getWindow().getDecorView(), isActionBarHidden());
+        applyToolbarState();
+    }
+
+    @Override
+    public void applyToolbarState() {
+        if (getView() == null) {
+            return;
+        }
+        binding.getBottomAppBar().setVisibility(isActionBarHidden() ? View.GONE : View.VISIBLE);
     }
 
     @Override

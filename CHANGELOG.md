@@ -2,6 +2,11 @@
 
 ---
 
+8.3.3.9.1.50 / 2026-12-04
+============
+**Fixed**
+* In a Reddit gallery or Imgur album, hiding the toolbar now also hides it on the images next to the current one that were already loaded, so swiping forward no longer shows it for a moment before hiding it
+
 8.3.3.9.1.49 / 2026-12-04
 ============
 **Fixed**

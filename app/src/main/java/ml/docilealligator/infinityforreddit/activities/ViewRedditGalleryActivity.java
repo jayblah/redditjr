@@ -31,6 +31,7 @@ import androidx.lifecycle.ViewModelProvider;
 import app.futured.hauler.DragDirection;
 import com.google.gson.Gson;
 import ml.docilealligator.infinityforreddit.customviews.GallerySwipe;
+import ml.docilealligator.infinityforreddit.fragments.ToolbarStateFollower;
 import ml.docilealligator.infinityforreddit.customviews.MediaSwipeDetector;
 import ml.docilealligator.infinityforreddit.font.TextSize;
 import ml.docilealligator.infinityforreddit.utils.PostComments;
@@ -440,6 +441,7 @@ public class ViewRedditGalleryActivity extends AppCompatActivity
 
     public void setActionBarHidden(boolean isActionBarHidden) {
         this.isActionBarHidden = isActionBarHidden;
+        ToolbarStateFollower.applyToAll(getSupportFragmentManager());
     }
 
     // Add getter for the Post object
