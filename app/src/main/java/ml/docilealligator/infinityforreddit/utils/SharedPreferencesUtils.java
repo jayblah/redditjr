@@ -511,6 +511,10 @@ public class SharedPreferencesUtils {
     // DrawerSection reads them once and moves them here.
     public static final String RECENT_SUBREDDITS_SECTION = "recent_subreddits_section";
     public static final String FAVORITE_SUBREDDITS_SECTION = "favorite_subreddits_section";
+    public static final String MULTIREDDITS_SECTION = "multireddits_section";
+    // Never written: a section is one choice now. These are only what DrawerSection reads.
+    public static final String COLLAPSE_MULTIREDDITS_SECTION = "collapse_multireddits_section";
+    public static final String HIDE_MULTIREDDITS_SECTION = "hide_multireddits_section";
     public static final String SUBSCRIBED_SUBREDDITS_SECTION = "subscribed_subreddits_section";
     public static final String COLLAPSE_RECENT_SUBREDDITS_SECTION = "collapse_recent_subreddits_section";
     public static final String HIDE_RECENT_SUBREDDITS_SECTION = "hide_recent_subreddits_section";

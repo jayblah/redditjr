@@ -105,6 +105,7 @@ import ml.docilealligator.infinityforreddit.message.InboxCount;
 import ml.docilealligator.infinityforreddit.message.ReadMessage;
 import ml.docilealligator.infinityforreddit.multireddit.FetchMyMultiReddits;
 import ml.docilealligator.infinityforreddit.multireddit.MultiReddit;
+import ml.docilealligator.infinityforreddit.multireddit.MultiRedditViewModel;
 import ml.docilealligator.infinityforreddit.post.MarkPostAsReadInterface;
 import ml.docilealligator.infinityforreddit.post.Post;
 import ml.docilealligator.infinityforreddit.post.PostPagingSource;
@@ -161,6 +162,8 @@ public class MainActivity extends BaseActivity implements SortTypeSelectionCallb
 
     @SuppressWarnings("NullAway.Init")
     SubscribedSubredditViewModel subscribedSubredditViewModel;
+    @SuppressWarnings("NullAway.Init")
+    MultiRedditViewModel multiRedditViewModel;
     @SuppressWarnings("NullAway.Init")
     AccountViewModel accountViewModel;
     @Inject
@@ -869,6 +872,13 @@ public class MainActivity extends BaseActivity implements SortTypeSelectionCallb
                     }
 
                     @Override
+                    public void onMultiRedditClick(MultiReddit multiReddit) {
+                        Intent intent = new Intent(MainActivity.this, ViewMultiRedditDetailActivity.class);
+                        intent.putExtra(ViewMultiRedditDetailActivity.EXTRA_MULTIREDDIT_DATA, multiReddit);
+                        startActivity(intent);
+                    }
+
+                    @Override
                     public void onRecentPinToggle(String name, int type, boolean pin) {
                         ml.docilealligator.infinityforreddit.recentsubreddits.RecentSubreddits.setPinned(
                                 mSharedPreferences, accountName, name, type, pin);
@@ -960,6 +970,11 @@ public class MainActivity extends BaseActivity implements SortTypeSelectionCallb
         subscribedSubredditViewModel.getAllSubscribedSubreddits().observe(this, adapter::setSubscribedSubreddits);
         subscribedSubredditViewModel.getAllFavoriteSubscribedSubreddits().observe(this,
                 adapter::setFavoriteSubscribedSubreddits);
+
+        multiRedditViewModel = new ViewModelProvider(this,
+                new MultiRedditViewModel.Factory(mRedditDataRoomDatabase, accountName))
+                .get(MultiRedditViewModel.class);
+        multiRedditViewModel.getAllMultiReddits().observe(this, adapter::setMultiReddits);
 
         accountViewModel = new ViewModelProvider(this,
                 new AccountViewModel.Factory(mExecutor, mRedditDataRoomDatabase)).get(AccountViewModel.class);

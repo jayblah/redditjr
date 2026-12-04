@@ -37,6 +37,11 @@ enum class DrawerSection(
         SharedPreferencesUtils.COLLAPSE_FAVORITE_SUBREDDITS_SECTION,
         SharedPreferencesUtils.HIDE_FAVORITE_SUBREDDITS_SECTION,
     ),
+    MULTIREDDITS(
+        SharedPreferencesUtils.MULTIREDDITS_SECTION,
+        SharedPreferencesUtils.COLLAPSE_MULTIREDDITS_SECTION,
+        SharedPreferencesUtils.HIDE_MULTIREDDITS_SECTION,
+    ),
     SUBSCRIBED(
         SharedPreferencesUtils.SUBSCRIBED_SUBREDDITS_SECTION,
         SharedPreferencesUtils.COLLAPSE_SUBSCRIBED_SUBREDDITS_SECTION,

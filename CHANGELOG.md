@@ -2,6 +2,15 @@
 
 ---
 
+8.3.3.9.1.44 / 2026-12-04
+============
+**Added**
+* A Multireddits section in the navigation drawer, above Subscriptions. Settings > Navigation drawer can show, collapse or hide it
+
+**Fixed**
+* "MultiReddits" is now spelled "Multireddits" everywhere
+* The tab names on the subscriptions screen no longer wrap onto two lines on a phone; the tabs scroll when they do not fit
+
 8.3.3.9.1.43 / 2026-12-04
 ============
 **Added**
