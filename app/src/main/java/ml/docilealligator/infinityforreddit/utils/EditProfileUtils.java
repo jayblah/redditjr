@@ -133,7 +133,7 @@ public final class EditProfileUtils {
                 return response.message();
             }
         } catch (IOException | JSONException e) {
-            e.printStackTrace();
+            android.util.Log.e("EditProfileUtils", "Unexpected error", e);
             return e.getLocalizedMessage();
         }
     }
@@ -163,7 +163,7 @@ public final class EditProfileUtils {
                 return response.message();
             }
         } catch (IOException e) {
-            e.printStackTrace();
+            android.util.Log.e("EditProfileUtils", "Unexpected error", e);
             return e.getLocalizedMessage();
         }
     }
@@ -192,7 +192,7 @@ public final class EditProfileUtils {
                 return response.message();
             }
         } catch (IOException e) {
-            e.printStackTrace();
+            android.util.Log.e("EditProfileUtils", "Unexpected error", e);
             return e.getLocalizedMessage();
         }
     }
@@ -213,7 +213,7 @@ public final class EditProfileUtils {
 
                     @Override
                     public void onFailure(@NonNull Call<String> call, @NonNull Throwable t) {
-                        t.printStackTrace();
+                        android.util.Log.e("EditProfileUtils", "Unexpected error", t);
                         listener.failed(t.getLocalizedMessage());
                     }
                 });
@@ -235,7 +235,7 @@ public final class EditProfileUtils {
 
                     @Override
                     public void onFailure(@NonNull Call<String> call, @NonNull Throwable t) {
-                        t.printStackTrace();
+                        android.util.Log.e("EditProfileUtils", "Unexpected error", t);
                         listener.failed(t.getLocalizedMessage());
                     }
                 });

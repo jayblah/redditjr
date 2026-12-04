@@ -40,7 +40,7 @@ public class FetchStreamableVideo {
                     handler.post(() -> fetchVideoLinkListener.failed(null));
                 }
             } catch (IOException | JSONException e) {
-                e.printStackTrace();
+                android.util.Log.e("FetchStreamableVideo", "Unexpected error", e);
                 handler.post(() -> fetchVideoLinkListener.failed(null));
             }
         });
@@ -70,7 +70,7 @@ public class FetchStreamableVideo {
                 return null;
             }
         } catch (IOException | JSONException e) {
-            e.printStackTrace();
+            android.util.Log.e("FetchStreamableVideo", "Unexpected error", e);
             return null;
         }
     }
@@ -99,7 +99,7 @@ public class FetchStreamableVideo {
                     handler.post(() -> fetchVideoLinkListener.failed(null));
                 }
             } catch (IOException | JSONException e) {
-                e.printStackTrace();
+                android.util.Log.e("FetchStreamableVideo", "Unexpected error", e);
                 handler.post(() -> fetchVideoLinkListener.failed(null));
             }
         });
@@ -113,7 +113,7 @@ public class FetchStreamableVideo {
                     jsonObject.getInt(JSONUtils.WIDTH_KEY),
                     jsonObject.getInt(JSONUtils.HEIGHT_KEY));
         } catch (JSONException e) {
-            e.printStackTrace();
+            android.util.Log.e("FetchStreamableVideo", "Unexpected error", e);
             return null;
         }
     }

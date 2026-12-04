@@ -18,7 +18,7 @@ suspend fun saveThing(
 
         return response.isSuccessful
     } catch (e: Exception) {
-        e.printStackTrace()
+        android.util.Log.e("SaveThing", "Unexpected error", e)
         return false
     }
 }
@@ -37,7 +37,7 @@ suspend fun unsaveThing(
 
         return response.isSuccessful
     } catch (e: Exception) {
-        e.printStackTrace()
+        android.util.Log.e("SaveThing", "Unexpected error", e)
         return false
     }
 }

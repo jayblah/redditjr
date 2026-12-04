@@ -42,7 +42,7 @@ public class ParseMultiReddit {
 
                 handler.post(() -> parseMultiRedditsListListener.success(multiReddits));
             } catch (JSONException e) {
-                e.printStackTrace();
+                android.util.Log.e("ParseMultiReddit", "Unexpected error", e);
                 handler.post(parseMultiRedditsListListener::failed);
             }
         });
@@ -61,7 +61,7 @@ public class ParseMultiReddit {
 
                 handler.post(parseMultiRedditListener::success);
             } catch (JSONException e) {
-                e.printStackTrace();
+                android.util.Log.e("ParseMultiReddit", "Unexpected error", e);
                 handler.post(parseMultiRedditListener::failed);
             }
         });

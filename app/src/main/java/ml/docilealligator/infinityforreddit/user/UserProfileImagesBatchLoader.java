@@ -257,7 +257,7 @@ public class UserProfileImagesBatchLoader {
                         callListenerAndLoadNextBatch(accessToken, false);
                     }
                 } catch (IOException e) {
-                    e.printStackTrace();
+                    android.util.Log.e("UserProfileImagesBatchLoader", "Unexpected error", e);
                     callListenerAndLoadNextBatch(accessToken, false);
                 }
             } else {

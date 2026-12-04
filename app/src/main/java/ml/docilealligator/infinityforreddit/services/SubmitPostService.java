@@ -425,7 +425,7 @@ public class SubmitPostService extends JobService {
                 stopJob(parameters, manager, randomNotificationIdOffset);
             }
         } catch (IOException | InterruptedException | ExecutionException e) {
-            e.printStackTrace();
+            android.util.Log.e("SubmitPostService", "Unexpected error", e);
             handler.post(() -> EventBus.getDefault().post(new SubmitVideoOrGifPostEvent(false, true, null)));
 
             stopJob(parameters, manager, randomNotificationIdOffset);
@@ -474,7 +474,7 @@ public class SubmitPostService extends JobService {
                 handler.post(() -> EventBus.getDefault().post(new SubmitGalleryPostEvent(false, null, response.message())));
             }
         } catch (IOException | JSONException e) {
-            e.printStackTrace();
+            android.util.Log.e("SubmitPostService", "Unexpected error", e);
             handler.post(() -> EventBus.getDefault().post(new SubmitGalleryPostEvent(false, null, e.getMessage())));
         } finally {
             stopJob(parameters, manager, randomNotificationIdOffset);
@@ -514,7 +514,7 @@ public class SubmitPostService extends JobService {
                 handler.post(() -> EventBus.getDefault().post(new SubmitPollPostEvent(false, null, response.message())));
             }
         } catch (IOException | JSONException e) {
-            e.printStackTrace();
+            android.util.Log.e("SubmitPostService", "Unexpected error", e);
             handler.post(() -> EventBus.getDefault().post(new SubmitPollPostEvent(false, null, e.getMessage())));
         } finally {
             stopJob(parameters, manager, randomNotificationIdOffset);

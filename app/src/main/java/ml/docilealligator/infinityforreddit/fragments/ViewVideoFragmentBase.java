@@ -187,7 +187,8 @@ public abstract class ViewVideoFragmentBase extends Fragment {
         binding.getTitleTextView().setText(getString(getTitleFormatRes(),
                 getArguments().getInt(EXTRA_INDEX) + 1, getArguments().getInt(EXTRA_MEDIA_COUNT)));
 
-        binding.getBottomAppBar().setVisibility(View.VISIBLE);
+        // Built to match the screen, not showing: a swipe to this page would flash the bars.
+        binding.getBottomAppBar().setVisibility(isActionBarHidden() ? View.GONE : View.VISIBLE);
 
         binding.getDownloadButton().setOnClickListener(view -> {
             if (isDownloading) {

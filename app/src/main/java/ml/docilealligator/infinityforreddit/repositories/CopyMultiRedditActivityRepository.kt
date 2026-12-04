@@ -40,10 +40,10 @@ class CopyMultiRedditActivityRepositoryImpl(
                 FetchMultiRedditInfo.parseMultiRedditInfo(response)
             }
         } catch (e: IOException) {
-            e.printStackTrace()
+            android.util.Log.e("CopyMultiRedditActivityRepository", "Unexpected error", e)
             return null
         } catch (e: HttpException) {
-            e.printStackTrace()
+            android.util.Log.e("CopyMultiRedditActivityRepository", "Unexpected error", e)
             return null
         }
     }
@@ -66,10 +66,10 @@ class CopyMultiRedditActivityRepositoryImpl(
                 APIResult.Success(FetchMultiRedditInfo.parseMultiRedditInfo(response))
             }
         } catch (e: IOException) {
-            e.printStackTrace()
+            android.util.Log.e("CopyMultiRedditActivityRepository", "Unexpected error", e)
             return APIResult.Error(APIError.Message(e.localizedMessage ?: "Network error"))
         } catch (e: HttpException) {
-            e.printStackTrace()
+            android.util.Log.e("CopyMultiRedditActivityRepository", "Unexpected error", e)
             try {
                 val errorMessage = JSONObject(e.response()?.errorBody()?.string() ?: "").getString(JSONUtils.EXPLANATION_KEY)
                 return APIResult.Error(APIError.Message(errorMessage))

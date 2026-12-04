@@ -273,7 +273,7 @@ public class RestoreSettings {
                     }
                 }
             } catch (IOException e) {
-                e.printStackTrace();
+                android.util.Log.e("RestoreSettings", "Unexpected error", e);
 
                 handler.post(() -> restoreSettingsListener.failed(context.getString(R.string.restore_settings_partially_failed)));
             }

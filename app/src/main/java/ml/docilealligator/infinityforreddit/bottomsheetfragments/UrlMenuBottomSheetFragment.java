@@ -106,7 +106,7 @@ public class UrlMenuBottomSheetFragment extends LandscapeExpandedRoundedBottomSh
                 Intent shareIntent = Intent.createChooser(intent, null);
                 startActivity(shareIntent);
             } catch (ActivityNotFoundException e) {
-                e.printStackTrace();
+                android.util.Log.e("UrlMenuBottomSheetFragment", "Unexpected error", e);
                 Toast.makeText(activity, R.string.no_app, Toast.LENGTH_SHORT).show();
             }
             dismiss();

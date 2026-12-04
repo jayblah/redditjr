@@ -2,6 +2,15 @@
 
 ---
 
+8.3.3.9.1.49 / 2026-12-04
+============
+**Fixed**
+* In a Reddit gallery or Imgur album, swiping to the next image with the toolbar hidden no longer shows the toolbar for a moment before hiding it
+* Posting a comment as another account, and listing another account's subscriptions, now go through your proxy setting and send the app's User-Agent like every other request
+
+**Changed**
+* Errors that were printed and lost are now written to the Android log with the name of the class that hit them
+
 8.3.3.9.1.48 / 2026-12-04
 ============
 **Changed**

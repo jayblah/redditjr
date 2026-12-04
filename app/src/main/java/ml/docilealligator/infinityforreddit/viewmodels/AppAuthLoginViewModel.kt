@@ -68,13 +68,13 @@ class AppAuthLoginViewModel(
 
                         _accountFetched.value = fetchAccountInfo(accessToken, refreshToken, it)
                     } catch (e: IOException) {
-                        e.printStackTrace()
+                        android.util.Log.e("AppAuthLoginViewModel", "Unexpected error", e)
                         _errorMessageId.value = R.string.retrieve_token_error
                     } catch (e: HttpException) {
-                        e.printStackTrace()
+                        android.util.Log.e("AppAuthLoginViewModel", "Unexpected error", e)
                         _errorMessageId.value = R.string.retrieve_token_error
                     } catch (e: JSONException) {
-                        e.printStackTrace()
+                        android.util.Log.e("AppAuthLoginViewModel", "Unexpected error", e)
                         _errorMessageId.value = R.string.parse_json_response_error
                     }
                 } ?: run {
@@ -137,13 +137,13 @@ class AppAuthLoginViewModel(
 
             return true
         } catch (e: IOException) {
-            e.printStackTrace()
+            android.util.Log.e("AppAuthLoginViewModel", "Unexpected error", e)
             _errorMessageId.value = R.string.cannot_fetch_user_info
         } catch (e: HttpException) {
-            e.printStackTrace()
+            android.util.Log.e("AppAuthLoginViewModel", "Unexpected error", e)
             _errorMessageId.value = R.string.cannot_fetch_user_info
         } catch (e: JSONException) {
-            e.printStackTrace()
+            android.util.Log.e("AppAuthLoginViewModel", "Unexpected error", e)
             _errorMessageId.value = R.string.parse_user_info_error
         }
 

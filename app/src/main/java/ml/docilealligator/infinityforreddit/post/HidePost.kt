@@ -18,7 +18,7 @@ suspend fun hidePost(
 
         return response.isSuccessful
     } catch (e: Exception) {
-        e.printStackTrace()
+        android.util.Log.e("HidePost", "Unexpected error", e)
         return false
     }
 }
@@ -37,7 +37,7 @@ suspend fun unhidePost(
 
         return response.isSuccessful
     } catch (e: Exception) {
-        e.printStackTrace()
+        android.util.Log.e("HidePost", "Unexpected error", e)
         return false
     }
 }

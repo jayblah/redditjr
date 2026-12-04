@@ -37,7 +37,7 @@ public class ComposeMessage {
                     handler.post(() -> composeMessageListener.composeMessageFailed(response.message()));
                 }
             } catch (IOException e) {
-                e.printStackTrace();
+                android.util.Log.e("ComposeMessage", "Unexpected error", e);
                 handler.post(() -> composeMessageListener.composeMessageFailed(e.getMessage()));
             }
         });

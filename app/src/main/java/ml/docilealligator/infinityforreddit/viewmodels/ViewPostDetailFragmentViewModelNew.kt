@@ -388,7 +388,7 @@ class ViewPostDetailFragmentViewModelNew(
                     fetchComments(recommendedSort, changeRefreshState)
                     return
                 } catch (e: IllegalArgumentException) {
-                    e.printStackTrace()
+                    android.util.Log.e("ViewPostDetailFragmentViewModelNew", "Unexpected error", e)
                 }
             }
 
@@ -405,7 +405,7 @@ class ViewPostDetailFragmentViewModelNew(
                                 try {
                                     updateSortType(SortType.Type.valueOf(suggestedCommentSort.uppercase()))
                                 } catch (e: IllegalArgumentException) {
-                                    e.printStackTrace()
+                                    android.util.Log.e("ViewPostDetailFragmentViewModelNew", "Unexpected error", e)
                                     updateSortType(commentDefaultSortType)
                                 }
                             }
@@ -447,7 +447,7 @@ class ViewPostDetailFragmentViewModelNew(
         return try {
             SortType.Type.valueOf(sortTypeName)
         } catch (e: IllegalArgumentException) {
-            e.printStackTrace()
+            android.util.Log.e("ViewPostDetailFragmentViewModelNew", "Unexpected error", e)
             null
         }
     }
@@ -611,7 +611,7 @@ class ViewPostDetailFragmentViewModelNew(
                 )
             }
         } catch (e: IOException) {
-            e.printStackTrace()
+            android.util.Log.e("ViewPostDetailFragmentViewModelNew", "Unexpected error", e)
             _uiState.value = _uiState.value.copy(
                 isInitialLoading = false,
                 isInitialLoadingFailed = true,
@@ -750,7 +750,7 @@ class ViewPostDetailFragmentViewModelNew(
                                 }
                             }
                         } catch (e: Exception) {
-                            e.printStackTrace()
+                            android.util.Log.e("ViewPostDetailFragmentViewModelNew", "Unexpected error", e)
                         }
                         _uiState.value = _uiState.value.copy(
                             isInitialLoading = false,
@@ -760,7 +760,7 @@ class ViewPostDetailFragmentViewModelNew(
                         )
                     }
                 } catch (e: Exception) {
-                    e.printStackTrace()
+                    android.util.Log.e("ViewPostDetailFragmentViewModelNew", "Unexpected error", e)
                     _uiState.value = _uiState.value.copy(
                         isInitialLoading = false,
                         isInitialLoadingFailed = true,
@@ -826,7 +826,7 @@ class ViewPostDetailFragmentViewModelNew(
                     )
                 }
             } catch (e: Exception) {
-                e.printStackTrace()
+                android.util.Log.e("ViewPostDetailFragmentViewModelNew", "Unexpected error", e)
                 _uiState.value = _uiState.value.copy(
                     isLoadingMoreChildren = false,
                     loadMoreChildrenSuccess = false
@@ -955,7 +955,7 @@ class ViewPostDetailFragmentViewModelNew(
                             fetchMoreChildCommentsFailed(parentComment, currentParentCommentPosition)
                         }
                     } catch (e: Exception) {
-                        e.printStackTrace()
+                        android.util.Log.e("ViewPostDetailFragmentViewModelNew", "Unexpected error", e)
                         fetchMoreChildCommentsFailed(parentComment, findCommentPosition(parentComment.fullName, parentPosition))
                     } finally {
                         // Collapsed away mid-load, the parent has no row for this to land on. The
@@ -1122,7 +1122,7 @@ class ViewPostDetailFragmentViewModelNew(
                         val data: JSONObject = JSONObject(response.body() ?: throw JSONException("Empty response body")).getJSONObject(JSONUtils.DATA_KEY)
                         AppResult.Success(ParseSubredditData.parseSubredditDataSync(data, true))
                     } catch (e: JSONException) {
-                        e.printStackTrace()
+                        android.util.Log.e("ViewPostDetailFragmentViewModelNew", "Unexpected error", e)
                         AppResult.Error(ViewPostDetailFragmentViewModelError.Json(e))
                     }
                 }
@@ -1134,7 +1134,7 @@ class ViewPostDetailFragmentViewModelNew(
                 }
             }
         } catch (e: IOException) {
-            e.printStackTrace()
+            android.util.Log.e("ViewPostDetailFragmentViewModelNew", "Unexpected error", e)
             return AppResult.Error(ViewPostDetailFragmentViewModelError.Network(e))
         }
     }
@@ -1206,7 +1206,7 @@ class ViewPostDetailFragmentViewModelNew(
                                 )
                             }
                         } catch (e: Exception) {
-                            e.printStackTrace()
+                            android.util.Log.e("ViewPostDetailFragmentViewModelNew", "Unexpected error", e)
                             _uiState.value = _uiState.value.copy(
                                 fetchPostFailed = true,
                                 isRefreshing = false
@@ -1266,7 +1266,7 @@ class ViewPostDetailFragmentViewModelNew(
                     moreChildrenIds
                 ))
             } catch (e: JSONException) {
-                e.printStackTrace()
+                android.util.Log.e("ViewPostDetailFragmentViewModelNew", "Unexpected error", e)
                 AppResult.Error(e)
             }
         }
@@ -1406,9 +1406,9 @@ class ViewPostDetailFragmentViewModelNew(
                             }
                         } catch (e: JSONException) {
                             // Well we need to catch and ignore the exception to not show "error loading comments" to users
-                            e.printStackTrace()
+                            android.util.Log.e("ViewPostDetailFragmentViewModelNew", "Unexpected error", e)
                         } catch (e: RuntimeException) {
-                            e.printStackTrace()
+                            android.util.Log.e("ViewPostDetailFragmentViewModelNew", "Unexpected error", e)
                         }
                     }
                 }
@@ -1428,7 +1428,7 @@ class ViewPostDetailFragmentViewModelNew(
                     ParseCommentsResult(commentData, newComments, moreChildrenIds, moreChildrenCount)
                 )
             } catch (e: JSONException) {
-                e.printStackTrace()
+                android.util.Log.e("ViewPostDetailFragmentViewModelNew", "Unexpected error", e)
                 AppResult.Error(e)
             }
         }
@@ -2604,7 +2604,7 @@ class ViewPostDetailFragmentViewModelNew(
                     postModerationEventLiveData.postValue(PostModerationEvent.ApproveFailed(post, position))
                 }
             } catch (e: Exception) {
-                e.printStackTrace()
+                android.util.Log.e("ViewPostDetailFragmentViewModelNew", "Unexpected error", e)
 
                 postModerationEventLiveData.postValue(PostModerationEvent.ApproveFailed(post, position))
             }
@@ -2643,7 +2643,7 @@ class ViewPostDetailFragmentViewModelNew(
                     )
                 }
             } catch (e: Exception) {
-                e.printStackTrace()
+                android.util.Log.e("ViewPostDetailFragmentViewModelNew", "Unexpected error", e)
 
                 postModerationEventLiveData.postValue(
                     if (isSpam) PostModerationEvent.MarkAsSpamFailed(
@@ -2685,7 +2685,7 @@ class ViewPostDetailFragmentViewModelNew(
                     )
                 }
             } catch (e: Exception) {
-                e.printStackTrace()
+                android.util.Log.e("ViewPostDetailFragmentViewModelNew", "Unexpected error", e)
                 postModerationEventLiveData.postValue(
                     if (post.isStickied) PostModerationEvent.UnsetStickyPostFailed(
                         post,
@@ -2727,7 +2727,7 @@ class ViewPostDetailFragmentViewModelNew(
                     )
                 }
             } catch (e: Exception) {
-                e.printStackTrace()
+                android.util.Log.e("ViewPostDetailFragmentViewModelNew", "Unexpected error", e)
                 postModerationEventLiveData.postValue(
                     if (post.isLocked) PostModerationEvent.UnlockFailed(
                         post,
@@ -2771,7 +2771,7 @@ class ViewPostDetailFragmentViewModelNew(
                         )
                     }
                 } catch (e: Exception) {
-                    e.printStackTrace()
+                    android.util.Log.e("ViewPostDetailFragmentViewModelNew", "Unexpected error", e)
                     postModerationEventLiveData.postValue(
                         if (post.isNSFW) PostModerationEvent.MarkNSFWFailed(
                             post,
@@ -2819,7 +2819,7 @@ class ViewPostDetailFragmentViewModelNew(
                         )
                     }
                 } catch (e: Exception) {
-                    e.printStackTrace()
+                    android.util.Log.e("ViewPostDetailFragmentViewModelNew", "Unexpected error", e)
                     postModerationEventLiveData.postValue(
                         if (post.isSpoiler) PostModerationEvent.MarkSpoilerFailed(
                             post,
@@ -2862,7 +2862,7 @@ class ViewPostDetailFragmentViewModelNew(
                         )
                     }
                 } catch (e: Exception) {
-                    e.printStackTrace()
+                    android.util.Log.e("ViewPostDetailFragmentViewModelNew", "Unexpected error", e)
                     postModerationEventLiveData.postValue(
                         PostModerationEvent.ChangeFlairFailed(
                             post,
@@ -2903,7 +2903,7 @@ class ViewPostDetailFragmentViewModelNew(
                     )
                 }
             } catch (e: Exception) {
-                e.printStackTrace()
+                android.util.Log.e("ViewPostDetailFragmentViewModelNew", "Unexpected error", e)
                 postModerationEventLiveData.postValue(
                     if (post.isModerator) PostModerationEvent.UndistinguishAsModFailed(
                         post,
@@ -2943,7 +2943,7 @@ class ViewPostDetailFragmentViewModelNew(
                     )
                 }
             } catch (e: Exception) {
-                e.printStackTrace()
+                android.util.Log.e("ViewPostDetailFragmentViewModelNew", "Unexpected error", e)
                 postModerationEventLiveData.postValue(
                     if (post.isSendReplies) PostModerationEvent.UnsetReceiveNotificationFailed(
                         post,
@@ -2975,7 +2975,7 @@ class ViewPostDetailFragmentViewModelNew(
                     commentModerationEventLiveData.postValue(CommentModerationEvent.ApproveFailed(comment, position))
                 }
             } catch (e: Exception) {
-                e.printStackTrace()
+                android.util.Log.e("ViewPostDetailFragmentViewModelNew", "Unexpected error", e)
                 commentModerationEventLiveData.postValue(CommentModerationEvent.ApproveFailed(comment, position))
             }
         }
@@ -3013,7 +3013,7 @@ class ViewPostDetailFragmentViewModelNew(
                     )
                 }
             } catch (e: Exception) {
-                e.printStackTrace()
+                android.util.Log.e("ViewPostDetailFragmentViewModelNew", "Unexpected error", e)
                 commentModerationEventLiveData.postValue(
                     if (isSpam) CommentModerationEvent.MarkAsSpamFailed(
                         comment,
@@ -3053,7 +3053,7 @@ class ViewPostDetailFragmentViewModelNew(
                     )
                 }
             } catch (e: Exception) {
-                e.printStackTrace()
+                android.util.Log.e("ViewPostDetailFragmentViewModelNew", "Unexpected error", e)
                 commentModerationEventLiveData.postValue(
                     if (comment.isLocked) CommentModerationEvent.UnsetReceiveNotificationFailed(
                         comment,
@@ -3095,7 +3095,7 @@ class ViewPostDetailFragmentViewModelNew(
                     )
                 }
             } catch (e: Exception) {
-                e.printStackTrace()
+                android.util.Log.e("ViewPostDetailFragmentViewModelNew", "Unexpected error", e)
                 commentModerationEventLiveData.postValue(
                     if (comment.isLocked) CommentModerationEvent.UnlockFailed(
                         comment,
@@ -3135,7 +3135,7 @@ class ViewPostDetailFragmentViewModelNew(
                     )
                 }
             } catch (e: Exception) {
-                e.printStackTrace()
+                android.util.Log.e("ViewPostDetailFragmentViewModelNew", "Unexpected error", e)
                 commentModerationEventLiveData.postValue(
                     if (comment.isModerator) CommentModerationEvent.UndistinguishAsModFailed(
                         comment,

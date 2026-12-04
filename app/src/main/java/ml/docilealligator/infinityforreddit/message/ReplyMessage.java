@@ -36,14 +36,14 @@ public class ReplyMessage {
                         Message message = ParseMessage.parseSingleMessage(messageJSON, locale, FetchMessage.MESSAGE_TYPE_PRIVATE_MESSAGE);
                         handler.post(() -> replyMessageListener.replyMessageSuccess(message));
                     } catch (JSONException e) {
-                        e.printStackTrace();
+                        android.util.Log.e("ReplyMessage", "Unexpected error", e);
                         handler.post(() -> replyMessageListener.replyMessageFailed(ParseMessage.parseRepliedMessageErrorMessage(response.body())));
                     }
                 } else {
                     handler.post(() -> replyMessageListener.replyMessageFailed(response.message()));
                 }
             } catch (IOException e) {
-                e.printStackTrace();
+                android.util.Log.e("ReplyMessage", "Unexpected error", e);
                 handler.post(() -> replyMessageListener.replyMessageFailed(e.getMessage()));
             }
         });

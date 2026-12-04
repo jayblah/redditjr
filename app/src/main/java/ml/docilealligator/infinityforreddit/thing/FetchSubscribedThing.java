@@ -100,7 +100,7 @@ public class FetchSubscribedThing {
                     handler.post(fetchSubscribedThingListener::onFetchSubscribedThingFail);
                 }
             } catch (JSONException | IOException e) {
-                e.printStackTrace();
+                android.util.Log.e("FetchSubscribedThing", "Unexpected error", e);
                 handler.post(fetchSubscribedThingListener::onFetchSubscribedThingFail);
             }
         });

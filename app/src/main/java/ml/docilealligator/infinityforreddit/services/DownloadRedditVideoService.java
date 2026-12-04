@@ -379,7 +379,7 @@ public class DownloadRedditVideoService extends JobService {
                                         downloadFinished(params, builder, destinationFileUri, NO_ERROR, randomNotificationIdOffset);
                                     }
                                 } catch (IOException e) {
-                                    e.printStackTrace();
+                                    android.util.Log.e("DownloadRedditVideoService", "Unexpected error", e);
                                     downloadFinished(params, builder, null, ERROR_MUXED_VIDEO_FILE_CANNOT_SAVE, randomNotificationIdOffset);
                                 }
                             } else {
@@ -406,7 +406,7 @@ public class DownloadRedditVideoService extends JobService {
                                         downloadFinished(params, builder, destinationFileUri, NO_ERROR, randomNotificationIdOffset);
                                     }
                                 } catch (IOException e) {
-                                    e.printStackTrace();
+                                    android.util.Log.e("DownloadRedditVideoService", "Unexpected error", e);
                                     downloadFinished(params, builder, null, ERROR_MUXED_VIDEO_FILE_CANNOT_SAVE, randomNotificationIdOffset);
                                 }
                             }
@@ -423,7 +423,7 @@ public class DownloadRedditVideoService extends JobService {
                                     downloadFinished(params, builder, destinationFileUri, NO_ERROR, randomNotificationIdOffset);
                                 }
                             } catch (IOException e) {
-                                e.printStackTrace();
+                                android.util.Log.e("DownloadRedditVideoService", "Unexpected error", e);
                                 downloadFinished(params, builder, null, ERROR_MUXED_VIDEO_FILE_CANNOT_SAVE, randomNotificationIdOffset);
                             }
                         }
@@ -431,7 +431,7 @@ public class DownloadRedditVideoService extends JobService {
                         downloadFinished(params, builder, null, ERROR_VIDEO_FILE_CANNOT_DOWNLOAD, randomNotificationIdOffset);
                     }
                 } catch (IOException e) {
-                    e.printStackTrace();
+                    android.util.Log.e("DownloadRedditVideoService", "Unexpected error", e);
                     downloadFinished(params, builder, null, ERROR_VIDEO_FILE_CANNOT_DOWNLOAD, randomNotificationIdOffset);
                 }
             } else {
@@ -479,7 +479,7 @@ public class DownloadRedditVideoService extends JobService {
                     out.write(buf, 0, len);
                 }
             } catch (IOException e) {
-                e.printStackTrace();
+                android.util.Log.e("DownloadRedditVideoService", "Unexpected error", e);
                 downloadFinished(params, builder, null, ERROR_MUXED_VIDEO_FILE_CANNOT_SAVE, randomNotificationIdOffset);
                 return;
             }
@@ -644,7 +644,7 @@ public class DownloadRedditVideoService extends JobService {
         } catch (IllegalArgumentException | IllegalStateException e) {
             Log.e("DownloadRedditVideoService", "muxVideoAndAudio failed", e);
         } catch (IOException e) {
-            e.printStackTrace();
+            android.util.Log.e("DownloadRedditVideoService", "Unexpected error", e);
             return false;
         }
 

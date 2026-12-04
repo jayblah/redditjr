@@ -194,7 +194,7 @@ public class LocalSavedPostPagingSource extends ListenableFuturePagingSource<Str
                 return new LoadResult.Error<>(new Exception("Response failed"));
             }
         } catch (IOException e) {
-            e.printStackTrace();
+            android.util.Log.e("LocalSavedPostPagingSource", "Unexpected error", e);
             return new LoadResult.Error<>(new Exception("Response failed"));
         }
     }

@@ -867,7 +867,7 @@ public class DownloadMediaService extends JobService {
                             mimeType, destinationFileUri, NO_ERROR, multipleDownloads);
                     return true;
                 } catch (IOException e) {
-                    e.printStackTrace();
+                    android.util.Log.e("DownloadMediaService", "Unexpected error", e);
                     Log.e("ImgurDownload", "IOException writing to disk: " + e.getMessage());
                     downloadFinished(params, builder, mediaType, randomNotificationIdOffset,
                             mimeType, null, ERROR_FILE_CANNOT_SAVE, multipleDownloads);
@@ -876,7 +876,7 @@ public class DownloadMediaService extends JobService {
                 }
             }
         } catch (IOException e) {
-            e.printStackTrace();
+            android.util.Log.e("DownloadMediaService", "Unexpected error", e);
             Log.e("ImgurDownload", "IOException during download: " + e.getMessage());
             downloadFinished(params, builder, mediaType, randomNotificationIdOffset, mimeType, null,
                     ERROR_FILE_CANNOT_DOWNLOAD, multipleDownloads);
@@ -1100,7 +1100,7 @@ public class DownloadMediaService extends JobService {
                     } catch (RuntimeException e) {
                         // A record left IS_PENDING is invisible to the gallery, so a failure to
                         // clear the flag is a failed download however well the bytes went.
-                        e.printStackTrace();
+                        android.util.Log.e("DownloadMediaService", "Unexpected error", e);
                         throw new IOException("Failed to update content at the specified URI.");
                     }
                 }
@@ -1164,7 +1164,7 @@ public class DownloadMediaService extends JobService {
                 out.write(buf, 0, len);
             }
         } catch (IOException e) {
-            e.printStackTrace();
+            android.util.Log.e("DownloadMediaService", "Unexpected error", e);
             downloadFinished(params, builder, mediaType, randomNotificationIdOffset, mimeType,
                     null, ERROR_FILE_CANNOT_SAVE, false);
             return false;

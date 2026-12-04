@@ -44,7 +44,6 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Objects;
 import java.util.concurrent.Executor;
-import java.util.concurrent.TimeUnit;
 import javax.inject.Inject;
 import javax.inject.Named;
 import jp.wasabeef.glide.transformations.RoundedCornersTransformation;
@@ -72,6 +71,7 @@ import ml.docilealligator.infinityforreddit.markdown.emote.EmoteCloseBracketInli
 import ml.docilealligator.infinityforreddit.markdown.emote.EmotePlugin;
 import ml.docilealligator.infinityforreddit.markdown.imageandgif.ImageAndGifEntry;
 import ml.docilealligator.infinityforreddit.markdown.imageandgif.ImageAndGifPlugin;
+import ml.docilealligator.infinityforreddit.network.AccountRetrofit;
 import ml.docilealligator.infinityforreddit.network.AnyAccountAccessTokenAuthenticator;
 import ml.docilealligator.infinityforreddit.repositories.CommentActivityRepository;
 import ml.docilealligator.infinityforreddit.thing.GiphyGif;
@@ -82,8 +82,6 @@ import ml.docilealligator.infinityforreddit.utils.SharedPreferencesUtils;
 import ml.docilealligator.infinityforreddit.utils.Utils;
 import ml.docilealligator.infinityforreddit.viewmodels.CommentActivityViewModel;
 import ml.docilealligator.infinityforreddit.viewmodels.SendCommentResult;
-import okhttp3.ConnectionPool;
-import okhttp3.OkHttpClient;
 import org.greenrobot.eventbus.EventBus;
 import org.greenrobot.eventbus.Subscribe;
 import retrofit2.Retrofit;
@@ -593,14 +591,9 @@ public class CommentActivity extends BaseActivity implements UploadImageEnabledA
         sendingSnackbar = Snackbar.make(binding.commentCoordinatorLayout, R.string.sending_comment, Snackbar.LENGTH_INDEFINITE);
         sendingSnackbar.show();
 
-        Retrofit newAuthenticatorOauthRetrofit = mOauthRetrofit.newBuilder()
-            .client(new OkHttpClient.Builder().authenticator(new AnyAccountAccessTokenAuthenticator(APIUtils.getClientId(getApplicationContext()), mRetrofit, mRedditDataRoomDatabase, account, mCurrentAccountSharedPreferences))
-            .connectTimeout(30, TimeUnit.SECONDS)
-            .readTimeout(30, TimeUnit.SECONDS)
-            .writeTimeout(30, TimeUnit.SECONDS)
-            .connectionPool(new ConnectionPool(0, 1, TimeUnit.NANOSECONDS))
-            .build())
-            .build();
+        Retrofit newAuthenticatorOauthRetrofit = AccountRetrofit.withAuthenticator(mOauthRetrofit,
+                new AnyAccountAccessTokenAuthenticator(APIUtils.getClientId(getApplicationContext()), mRetrofit,
+                        mRedditDataRoomDatabase, account, mCurrentAccountSharedPreferences));
 
         commentActivityViewModel.sendComment(newAuthenticatorOauthRetrofit, account,
                 binding.commentCommentEditText.getText().toString(), parentFullname, parentDepth, uploadedImages, giphyGif);

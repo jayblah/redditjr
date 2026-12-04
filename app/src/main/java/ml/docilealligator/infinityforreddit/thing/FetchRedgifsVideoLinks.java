@@ -61,7 +61,7 @@ public class FetchRedgifsVideoLinks {
                     handler.post(() -> fetchVideoLinkListener.failed(null));
                 }
             } catch (IOException e) {
-                e.printStackTrace();
+                android.util.Log.e("FetchRedgifsVideoLinks", "Unexpected error", e);
                 handler.post(() -> fetchVideoLinkListener.failed(null));
             }
         });
@@ -105,7 +105,7 @@ public class FetchRedgifsVideoLinks {
                 return null;
             }
         } catch (IOException e) {
-            e.printStackTrace();
+            android.util.Log.e("FetchRedgifsVideoLinks", "Unexpected error", e);
             return null;
         }
     }
@@ -122,7 +122,7 @@ public class FetchRedgifsVideoLinks {
                     handler.post(() -> fetchVideoLinkListener.failed(null));
                 }
             } catch (IOException e) {
-                e.printStackTrace();
+                android.util.Log.e("FetchRedgifsVideoLinks", "Unexpected error", e);
                 handler.post(() -> fetchVideoLinkListener.failed(null));
             }
         });
@@ -148,7 +148,7 @@ public class FetchRedgifsVideoLinks {
             String mp4 = new JSONObject(response).getString(JSONUtils.VIDEO_DOWNLOAD_URL);
             handler.post(() -> fetchVideoLinkListener.onFetchRedgifsVideoLinkSuccess(mp4, mp4));
         } catch (JSONException e) {
-            e.printStackTrace();
+            android.util.Log.e("FetchRedgifsVideoLinks", "Unexpected error", e);
             handler.post(() -> fetchVideoLinkListener.failed(null));
         }*/
 
@@ -174,7 +174,7 @@ public class FetchRedgifsVideoLinks {
             final String mp4Name = mp4;
             handler.post(() -> fetchVideoLinkListener.onFetchRedgifsVideoLinkSuccess(mp4Name, mp4Name));
         } catch (JSONException e) {
-            e.printStackTrace();
+            android.util.Log.e("FetchRedgifsVideoLinks", "Unexpected error", e);
             handler.post(() -> fetchVideoLinkListener.failed(null));
         }
     }
@@ -200,7 +200,7 @@ public class FetchRedgifsVideoLinks {
                 return null;
             }
         } catch (JSONException e) {
-            e.printStackTrace();
+            android.util.Log.e("FetchRedgifsVideoLinks", "Unexpected error", e);
             return null;
         }
     }

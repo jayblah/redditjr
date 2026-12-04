@@ -519,13 +519,13 @@ public final class Utils {
                 });
             } catch (MediaUploadException e) {
                 // Reddit refused the upload: distinct from the image itself being unreadable below.
-                e.printStackTrace();
+                android.util.Log.e("Utils", "Unexpected error", e);
                 if (deleteSourceAfterUpload) {
                     deleteContentUriFileQuietly(context, imageUri);
                 }
                 handler.post(() -> Toast.makeText(context, R.string.upload_image_failed, Toast.LENGTH_LONG).show());
             } catch (XmlPullParserException | JSONException | IOException e) {
-                e.printStackTrace();
+                android.util.Log.e("Utils", "Unexpected error", e);
                 if (deleteSourceAfterUpload) {
                     deleteContentUriFileQuietly(context, imageUri);
                 }

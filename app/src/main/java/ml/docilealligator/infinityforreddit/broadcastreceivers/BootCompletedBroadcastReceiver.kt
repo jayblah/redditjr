@@ -22,7 +22,7 @@ class BootCompletedBroadcastReceiver: BroadcastReceiver() {
                 try {
                     mReminderManager.checkAndSetAllAlarmsSync()
                 } catch (e: Exception) {
-                    e.printStackTrace()
+                    android.util.Log.e("BootCompletedBroadcastReceiver", "Unexpected error", e)
                 }
             }
         }

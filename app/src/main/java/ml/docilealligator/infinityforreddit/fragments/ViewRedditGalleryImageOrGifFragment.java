@@ -164,7 +164,7 @@ public class ViewRedditGalleryImageOrGifFragment extends Fragment {
 
                         @Override
                         public void onImageLoadError(Exception e) {
-                            e.printStackTrace();
+                            android.util.Log.e("ViewRedditGalleryImageOrGifFragment", "Unexpected error", e);
                             // For issue #558
                             // Make sure it's not stuck in a loop if it comes to that
                             // Fallback url should be empty if it's not an album item
@@ -305,6 +305,7 @@ public class ViewRedditGalleryImageOrGifFragment extends Fragment {
             }
         });
 
+        applyBars();
         return binding.getRoot();
     }
 
@@ -574,6 +575,15 @@ public class ViewRedditGalleryImageOrGifFragment extends Fragment {
         }
         // Whether the bars are hidden is the screen's, not this page's. A page set up while the
         // reader had them hidden, or shown, has to follow what they did on another page.
+        applyBars();
+    }
+
+    /**
+     * Shows or hides this page's bars to match the screen. Done as the page is built as well as when
+     * it becomes the current one: a page built with its bars showing would flash them while the
+     * swipe to it was still moving.
+     */
+    private void applyBars() {
         boolean hidden = activity.isActionBarHidden();
         binding.bottomAppBarMenuViewRedditGalleryImageOrGifFragment.setVisibility(hidden ? View.GONE : View.VISIBLE);
         binding.captionLayoutViewRedditGalleryImageOrGifFragment.setVisibility(hidden || !hasCaption ? View.GONE : View.VISIBLE);

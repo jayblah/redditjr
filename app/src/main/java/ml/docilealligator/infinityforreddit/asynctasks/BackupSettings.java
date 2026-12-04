@@ -202,7 +202,7 @@ public class BackupSettings {
             output.writeObject(portable);
             return true;
         } catch (IOException e) {
-            e.printStackTrace();
+            android.util.Log.e("BackupSettings", "Unexpected error", e);
             return false;
         }
     }
@@ -221,7 +221,7 @@ public class BackupSettings {
                 return false;
             }
         } catch (IOException e) {
-            e.printStackTrace();
+            android.util.Log.e("BackupSettings", "Unexpected error", e);
             return false;
         }
         return true;
@@ -282,7 +282,7 @@ public class BackupSettings {
                     // to actually commit the bytes; flush() alone leaves a 0-byte file.
                     outputStream.close();
                 } catch (IOException e) {
-                    e.printStackTrace();
+                    android.util.Log.e("BackupSettings", "Unexpected error", e);
                     // The bytes never committed, so the backup is not valid.
                     result = false;
                 }

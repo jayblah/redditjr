@@ -18,7 +18,7 @@ suspend fun deleteThing(
 
         return response.isSuccessful
     } catch (e: Exception) {
-        e.printStackTrace()
+        android.util.Log.e("ThingDeletion", "Unexpected error", e)
         return false
     }
 }

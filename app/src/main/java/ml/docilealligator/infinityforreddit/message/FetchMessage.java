@@ -44,7 +44,7 @@ public class FetchMessage {
                             String newAfter = jsonResponse.getJSONObject(JSONUtils.DATA_KEY).getString(JSONUtils.AFTER_KEY);
                             handler.post(() -> fetchMessagesListener.fetchSuccess(messages, newAfter));
                         } catch (JSONException e) {
-                            e.printStackTrace();
+                            android.util.Log.e("FetchMessage", "Unexpected error", e);
                             handler.post(fetchMessagesListener::fetchFailed);
                         }
                     });
@@ -82,7 +82,7 @@ public class FetchMessage {
                             int count = data.getJSONArray(JSONUtils.CHILDREN_KEY).length();
                             handler.post(() -> listener.fetchSuccess(count));
                         } catch (JSONException e) {
-                            e.printStackTrace();
+                            android.util.Log.e("FetchMessage", "Unexpected error", e);
                             handler.post(listener::fetchFailed);
                         }
                     });

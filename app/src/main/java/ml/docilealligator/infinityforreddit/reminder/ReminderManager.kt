@@ -156,7 +156,7 @@ class ReminderManager(
                     NotificationUtils.REMINDER_NOTIFICATION_ID + Random().nextInt(10000), builder.build()
                 )
             } catch (e: SecurityException) {
-                e.printStackTrace()
+                android.util.Log.e("ReminderManager", "Unexpected error", e)
             }
         }
     }
