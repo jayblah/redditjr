@@ -130,7 +130,7 @@ public class FetchMultiRedditInfo {
                     visibility, owner, nSubscribers, createdUTC, over18, isSubscriber, isFavorite,
                     subreddits);
         } catch (JSONException e) {
-            e.printStackTrace();
+            android.util.Log.e("FetchMultiRedditInfo", "Unexpected error", e);
             return null;
         }
     }

@@ -57,7 +57,7 @@ class PostGalleryViewModel(
                     onUploadFinished()
                 }
             } catch (e: Exception) {
-                e.printStackTrace()
+                android.util.Log.e("PostGalleryViewModel", "Unexpected error", e)
                 handler.post {
                     addOutcome(UploadOutcome.Failed(id))
                     _uploadFailed.call()

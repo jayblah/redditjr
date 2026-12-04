@@ -88,18 +88,18 @@ class EditCommentActivityViewModel(
                         }
                         comment = ParseComment.parseSingleComment(data, 0)
                     } catch (e: JSONException) {
-                        e.printStackTrace()
+                        android.util.Log.e("EditCommentActivityViewModel", "Unexpected error", e)
                     } catch (e: RuntimeException) {
                         // The edit itself succeeded; an unexpected field in the response must leave the
                         // Activity falling back to the local text, not crash this executor thread.
-                        e.printStackTrace()
+                        android.util.Log.e("EditCommentActivityViewModel", "Unexpected error", e)
                     }
                     postResult(EditCommentResult.Success(comment, editedContent))
                 } else {
                     postResult(EditCommentResult.Failure(null))
                 }
             } catch (e: IOException) {
-                e.printStackTrace()
+                android.util.Log.e("EditCommentActivityViewModel", "Unexpected error", e)
                 postResult(EditCommentResult.Failure(null))
             }
         }

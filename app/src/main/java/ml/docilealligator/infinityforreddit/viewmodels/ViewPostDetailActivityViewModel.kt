@@ -230,7 +230,7 @@ class ViewPostDetailActivityViewModel(
                         }
                     }
                 } catch (e: Exception) {
-                    e.printStackTrace()
+                    android.util.Log.e("ViewPostDetailActivityViewModel", "Unexpected error", e)
                     _loadMorePostsState.value = LoadMorePostsState(LoadingMorePostsStatus.FAILED)
                 }
             } else {
@@ -261,7 +261,7 @@ class ViewPostDetailActivityViewModel(
                         _loadMorePostsState.value = LoadMorePostsState(LoadingMorePostsStatus.FAILED)
                     }
                 } catch (e: Exception) {
-                    e.printStackTrace()
+                    android.util.Log.e("ViewPostDetailActivityViewModel", "Unexpected error", e)
                     _loadMorePostsState.value = LoadMorePostsState(LoadingMorePostsStatus.FAILED)
                 }
             }
@@ -294,7 +294,7 @@ class ViewPostDetailActivityViewModel(
                         newPostsIds.add(post.id)
                     }
                 } catch (e: JSONException) {
-                    e.printStackTrace()
+                    android.util.Log.e("ViewPostDetailActivityViewModel", "Unexpected error", e)
                 }
             }
 
@@ -311,7 +311,7 @@ class ViewPostDetailActivityViewModel(
 
             return newPosts
         } catch (e: JSONException) {
-            e.printStackTrace()
+            android.util.Log.e("ViewPostDetailActivityViewModel", "Unexpected error", e)
             return null
         }
     }

@@ -284,7 +284,7 @@ public class WikiActivity extends BaseActivity {
                                 .getJSONObject(JSONUtils.DATA_KEY).getString(JSONUtils.CONTENT_MD_KEY);
                         showWikiMarkdown(Utils.modifyMarkdown(markdown));
                     } catch (JSONException e) {
-                        e.printStackTrace();
+                        android.util.Log.e("WikiActivity", "Unexpected error", e);
                         showErrorView(R.string.error_loading_wiki);
                     }
                 } else if (response.isSuccessful()) {

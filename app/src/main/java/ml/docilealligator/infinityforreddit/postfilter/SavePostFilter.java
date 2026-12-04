@@ -106,7 +106,7 @@ public class SavePostFilter {
                 // and still reports a terminal outcome — otherwise a caller gating on this callback (the
                 // ViewModel's in-flight guard) would hang forever and block every later save. The
                 // exception text is developer-oriented, so it is logged, not surfaced to the user.
-                e.printStackTrace();
+                android.util.Log.e("SavePostFilter", "Unexpected error", e);
                 handler.post(savePostFilterListener::failed);
             }
         });

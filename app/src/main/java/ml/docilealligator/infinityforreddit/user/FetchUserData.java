@@ -60,7 +60,7 @@ public class FetchUserData {
                     }
                 }
             } catch (IOException | JSONException e) {
-                e.printStackTrace();
+                android.util.Log.e("FetchUserData", "Unexpected error", e);
                 if (oauthRetrofit == null || isOauth) {
                     handler.post(fetchUserDataListener::onFetchUserDataFailed);
                 } else {
@@ -100,7 +100,7 @@ public class FetchUserData {
                 handler.post(fetchUserDataListener::onFetchUserDataFailed);
             }
         } catch (IOException | JSONException e) {
-            e.printStackTrace();
+            android.util.Log.e("FetchUserData", "Unexpected error", e);
             handler.post(fetchUserDataListener::onFetchUserDataFailed);
         }
     }

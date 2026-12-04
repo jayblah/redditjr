@@ -60,7 +60,7 @@ public class ParseComment {
 
                 handler.post(() -> parseCommentListener.onParseCommentSuccess(newComments, commentData, parentId, moreChildrenIds));
             } catch (JSONException | RuntimeException e) {
-                e.printStackTrace();
+                android.util.Log.e("ParseComment", "Unexpected error", e);
                 handler.post(parseCommentListener::onParseCommentFailed);
             }
         });
@@ -89,7 +89,7 @@ public class ParseComment {
             } catch (JSONException | RuntimeException e) {
                 // RuntimeException too: this runs on a bare executor thread, so an unexpected field in
                 // the response must surface as a failed send instead of killing the process.
-                e.printStackTrace();
+                android.util.Log.e("ParseComment", "Unexpected error", e);
                 String errorMessage = APIUtils.parseApiErrorMessage(response);
                 handler.post(() -> parseSentCommentListener.onParseSentCommentFailed(errorMessage));
             }

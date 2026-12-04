@@ -61,7 +61,7 @@ public class FetchSubredditData {
                     handler.post(fetchSubredditListingDataListener::onFetchSubredditListingDataFail);
                 }
             } catch (IOException e) {
-                e.printStackTrace();
+                android.util.Log.e("FetchSubredditData", "Unexpected error", e);
                 handler.post(fetchSubredditListingDataListener::onFetchSubredditListingDataFail);
             }
         });

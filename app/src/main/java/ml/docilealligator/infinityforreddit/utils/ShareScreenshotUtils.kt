@@ -376,6 +376,6 @@ private fun shareScreenshot(context: Context, bitmap: Bitmap, fileName: String) 
         intent.setFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
         context.startActivity(Intent.createChooser(intent, "Share"))
     } catch (e: IOException) {
-        e.printStackTrace()
+        android.util.Log.e("ShareScreenshotUtils", "Unexpected error", e)
     }
 }

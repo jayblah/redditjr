@@ -25,7 +25,7 @@ public class BlockQuoteWithExceptionParser extends AbstractBlockParser {
         try {
             return state.getIndent() < Parsing.CODE_BLOCK_INDENT && index < length && line.charAt(index) == '>' && (index + 1) < length && line.charAt(index + 1) == '!';
         } catch (IndexOutOfBoundsException e) {
-            e.printStackTrace();
+            android.util.Log.e("BlockQuoteWithExceptionParser", "Unexpected error", e);
             return false;
         }
     }

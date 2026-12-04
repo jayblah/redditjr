@@ -574,7 +574,7 @@ public class CommentDataSource extends PageKeyedDataSource<String, Comment> {
             }
             parseCommentsAsyncTaskListener.parseSuccessful(comments, after);
         } catch (JSONException e) {
-            e.printStackTrace();
+            android.util.Log.e("CommentDataSource", "Unexpected error", e);
             parseCommentsAsyncTaskListener.parseFailed();
         }
     }

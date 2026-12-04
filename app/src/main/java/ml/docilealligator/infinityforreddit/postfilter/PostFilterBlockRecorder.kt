@@ -72,7 +72,7 @@ object PostFilterBlockRecorder {
                     // just after one of its rules hid something and the insert fails the key. These
                     // are observations the user can regenerate by browsing, so losing a batch is the
                     // right price -- an uncaught throw here would take the process down.
-                    e.printStackTrace()
+                    android.util.Log.e("PostFilterBlockRecorder", "Unexpected error", e)
                 }
             }
         }

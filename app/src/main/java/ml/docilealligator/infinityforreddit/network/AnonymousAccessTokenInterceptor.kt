@@ -56,7 +56,7 @@ class AnonymousAccessTokenInterceptor(
                     try {
                         refreshToken()
                     } catch (e: Exception) {
-                        e.printStackTrace()
+                        android.util.Log.e("AnonymousAccessTokenInterceptor", "Unexpected error", e)
                         return chain.proceed(originalRequest)
                     }
                 }
@@ -106,7 +106,7 @@ class AnonymousAccessTokenInterceptor(
                 null
             }
         } catch (e: Exception) {
-            e.printStackTrace()
+            android.util.Log.e("AnonymousAccessTokenInterceptor", "Unexpected error", e)
             null
         }
     }

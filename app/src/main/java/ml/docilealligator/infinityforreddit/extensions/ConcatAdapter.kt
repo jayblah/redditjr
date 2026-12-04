@@ -23,7 +23,7 @@ fun ConcatAdapter.getLocalPosition(childAdapter: RecyclerView.Adapter<*>, absolu
             return pair.second
         }
     } catch (e: Exception) {
-        e.printStackTrace()
+        android.util.Log.e("ConcatAdapter", "Unexpected error", e)
     }
 
     return -1

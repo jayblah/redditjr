@@ -54,10 +54,10 @@ public class SubmitPost {
         } catch (MediaUploadException e) {
             // Only Reddit's own status line is fit to show; the rest of this exception is an English
             // log line, and the screen has a translated message for when it is handed nothing.
-            e.printStackTrace();
+            android.util.Log.e("SubmitPost", "Unexpected error", e);
             submitPostListener.submitFailed(e.getServerStatus());
         } catch (IOException | JSONException | XmlPullParserException e) {
-            e.printStackTrace();
+            android.util.Log.e("SubmitPost", "Unexpected error", e);
             submitPostListener.submitFailed(e.getMessage());
         }
     }
@@ -118,10 +118,10 @@ public class SubmitPost {
             }
         } catch (MediaUploadException e) {
             // As in submitImagePost: the poster upload's own diagnostics are not for the screen.
-            e.printStackTrace();
+            android.util.Log.e("SubmitPost", "Unexpected error", e);
             submitPostListener.submitFailed(e.getServerStatus());
         } catch (IOException | XmlPullParserException | JSONException e) {
-            e.printStackTrace();
+            android.util.Log.e("SubmitPost", "Unexpected error", e);
             submitPostListener.submitFailed(e.getMessage());
         }
     }
@@ -203,7 +203,7 @@ public class SubmitPost {
                 submitPostListener.submitFailed(response.message());
             }
         } catch (IOException | JSONException e) {
-            e.printStackTrace();
+            android.util.Log.e("SubmitPost", "Unexpected error", e);
             submitPostListener.submitFailed(e.getMessage());
         }
     }

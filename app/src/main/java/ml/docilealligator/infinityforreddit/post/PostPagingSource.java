@@ -547,7 +547,7 @@ public class PostPagingSource extends ListenableFuturePagingSource<String, Post>
                     }
                 }
             } catch (Exception e) {
-                e.printStackTrace();
+                android.util.Log.e("PostPagingSource", "Unexpected error", e);
             }
             return new LoadResult.Error<>(new PostPagingSourceError(response.code(), null));
         }

@@ -186,7 +186,8 @@ public class ViewImgurImageFragment extends Fragment {
             loadImage();
         });
 
-        binding.bottomNavigationViewImgurImageFragment.setVisibility(View.VISIBLE);
+        // Built to match the screen, not showing: a swipe to this page would flash the bars.
+        binding.bottomNavigationViewImgurImageFragment.setVisibility(activity.isActionBarHidden() ? View.GONE : View.VISIBLE);
         binding.titleTextViewViewImgurImageFragment.setText(getString(R.string.view_imgur_media_activity_image_label,
                 getArguments().getInt(EXTRA_INDEX) + 1, getArguments().getInt(EXTRA_MEDIA_COUNT)));
         binding.downloadImageViewViewImgurImageFragment.setOnClickListener(view -> {

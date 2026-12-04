@@ -146,7 +146,7 @@ suspend fun loadVReddItVideo(
                 AppResult.Error(R.string.error_fetching_v_redd_it_video_cannot_get_redirect_url)
             }
         } catch (e: Exception) {
-            e.printStackTrace()
+            android.util.Log.e("VideoLinkFetcherKt", "Unexpected error", e)
             AppResult.Error(R.string.error_fetching_v_redd_it_video_cannot_get_redirect_url)
         }
     } ?: AppResult.Error(R.string.error_fetching_v_redd_it_video_invalid_url)
@@ -204,7 +204,7 @@ suspend fun fetchRedgifsVideoLinks(
                 }
             } ?: AppResult.Error(null)
         } catch (e: IOException) {
-            e.printStackTrace()
+            android.util.Log.e("VideoLinkFetcherKt", "Unexpected error", e)
             AppResult.Error(null)
         }
     } ?: AppResult.Error(null)
@@ -251,7 +251,7 @@ private suspend fun refreshRedgifsAccessToken(
             null
         }
     } catch (e: Exception) {
-        e.printStackTrace()
+        android.util.Log.e("VideoLinkFetcherKt", "Unexpected error", e)
         null
     }
 }
@@ -281,7 +281,7 @@ private suspend fun parseRedgifsVideoLinks(
 
             AppResult.Success(Pair(mp4, mp4))
         } catch (e: JSONException) {
-            e.printStackTrace()
+            android.util.Log.e("VideoLinkFetcherKt", "Unexpected error", e)
             AppResult.Error(null)
         }
     }
@@ -344,7 +344,7 @@ suspend fun fetchStreamableVideo(
                 AppResult.Error(null)
             }
         } catch (e: Exception) {
-            e.printStackTrace()
+            android.util.Log.e("VideoLinkFetcherKt", "Unexpected error", e)
             AppResult.Error(null)
         }
     } ?: AppResult.Error(null)
@@ -359,7 +359,7 @@ private suspend fun parseMedia(jsonObject: JSONObject): StreamableVideo.Media? {
                 jsonObject.getInt(JSONUtils.HEIGHT_KEY)
             )
         } catch (e: JSONException) {
-            e.printStackTrace()
+            android.util.Log.e("VideoLinkFetcherKt", "Unexpected error", e)
             null
         }
     }

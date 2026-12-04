@@ -211,7 +211,7 @@ public class PullNotificationWorker extends Worker {
                 }
             }
         } catch (IOException | JSONException e) {
-            e.printStackTrace();
+            android.util.Log.e("PullNotificationWorker", "Unexpected error", e);
 
             return Result.retry();
         }

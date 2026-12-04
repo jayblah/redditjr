@@ -81,7 +81,7 @@ public class FetchRules {
                 }
                 handler.post(() -> fetchRulesListener.success(rules));
             } catch (JSONException e) {
-                e.printStackTrace();
+                android.util.Log.e("FetchRules", "Unexpected error", e);
                 handler.post(fetchRulesListener::failed);
             }
         });

@@ -119,12 +119,12 @@ public class HistoryPostPagingSource extends ListenableFuturePagingSource<String
                         }
                     }
                 } catch (Exception e) {
-                    e.printStackTrace();
+                    android.util.Log.e("HistoryPostPagingSource", "Unexpected error", e);
                 }
                 return new LoadResult.Error<>(new PostPagingSource.PostPagingSourceError(response.code(), null));
             }
         } catch (IOException e) {
-            e.printStackTrace();
+            android.util.Log.e("HistoryPostPagingSource", "Unexpected error", e);
             return new LoadResult.Error<>(new PostPagingSource.PostPagingSourceError(0, "Error getting response"));
         }
     }

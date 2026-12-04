@@ -34,7 +34,7 @@ class ReminderAlarmReceiver: BroadcastReceiver() {
                 try {
                     mRedditRoomDatabase.reminderDao().deleteReminder(it)
                 } catch (e: Exception) {
-                    e.printStackTrace()
+                    android.util.Log.e("ReminderAlarmReceiver", "Unexpected error", e)
                 }
             }
         }

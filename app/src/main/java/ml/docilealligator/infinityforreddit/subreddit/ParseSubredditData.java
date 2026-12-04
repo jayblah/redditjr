@@ -29,7 +29,7 @@ public class ParseSubredditData {
                 handler.post(() -> fetchSubredditDataListener.onFetchSubredditDataSuccess(subredditData, 0));
             }
         } catch (JSONException e) {
-            e.printStackTrace();
+            android.util.Log.e("ParseSubredditData", "Unexpected error", e);
             handler.post(() -> fetchSubredditDataListener.onFetchSubredditDataFail(false));
         }
     }
@@ -58,7 +58,7 @@ public class ParseSubredditData {
 
             handler.post(() -> fetchSubredditListingDataListener.onFetchSubredditListingDataSuccess(subredditListingData, after));
         } catch (JSONException e) {
-            e.printStackTrace();
+            android.util.Log.e("ParseSubredditData", "Unexpected error", e);
             handler.post(fetchSubredditListingDataListener::onFetchSubredditListingDataFail);
         }
     }
@@ -88,7 +88,7 @@ public class ParseSubredditData {
 
                 handler.post(() -> parseSubredditListingDataListener.onParseSubredditListingDataSuccess(subredditListingData, after));
             } catch (JSONException e) {
-                e.printStackTrace();
+                android.util.Log.e("ParseSubredditData", "Unexpected error", e);
                 handler.post(parseSubredditListingDataListener::onParseSubredditListingDataFail);
             }
         });

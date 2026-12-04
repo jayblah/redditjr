@@ -198,7 +198,7 @@ public class EditProfileService extends JobService {
                 jobFinished(parameters, false);
             }
         } catch (InterruptedException | ExecutionException | IOException e) {
-            e.printStackTrace();
+            android.util.Log.e("EditProfileService", "Unexpected error", e);
             handler.post(() -> EventBus.getDefault().post(new SubmitChangeBannerEvent(false, e.getLocalizedMessage())));
             jobFinished(parameters, false);
         }
@@ -220,7 +220,7 @@ public class EditProfileService extends JobService {
                 jobFinished(parameters, false);
             }
         } catch (InterruptedException | ExecutionException e) {
-            e.printStackTrace();
+            android.util.Log.e("EditProfileService", "Unexpected error", e);
             handler.post(() -> EventBus.getDefault().post(new SubmitChangeAvatarEvent(false, e.getLocalizedMessage())));
             jobFinished(parameters, false);
         }

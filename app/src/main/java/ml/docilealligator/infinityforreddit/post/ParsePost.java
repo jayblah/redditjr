@@ -39,7 +39,7 @@ public class ParsePost {
         try {
             return parsePostsSync(new JSONObject(response), nPosts, postFilter, readPostsList);
         } catch (JSONException e) {
-            e.printStackTrace();
+            android.util.Log.e("ParsePost", "Unexpected error", e);
             return null;
         }
     }
@@ -87,7 +87,7 @@ public class ParsePost {
 
             return newPosts;
         } catch (JSONException e) {
-            e.printStackTrace();
+            android.util.Log.e("ParsePost", "Unexpected error", e);
             return null;
         }
     }
@@ -100,7 +100,7 @@ public class ParsePost {
         try {
             return getLastItem(new JSONObject(response));
         } catch (JSONException e) {
-            e.printStackTrace();
+            android.util.Log.e("ParsePost", "Unexpected error", e);
             return null;
         }
     }
@@ -114,7 +114,7 @@ public class ParsePost {
             JSONObject object = response.getJSONObject(JSONUtils.DATA_KEY);
             return object.isNull(JSONUtils.AFTER_KEY) ? null : object.getString(JSONUtils.AFTER_KEY);
         } catch (JSONException e) {
-            e.printStackTrace();
+            android.util.Log.e("ParsePost", "Unexpected error", e);
             return null;
         }
     }
@@ -128,7 +128,7 @@ public class ParsePost {
             String duplicatesListing = new JSONArray(response).getJSONObject(1).toString();
             return parsePostsSync(duplicatesListing, -1, postFilter, readPostsList);
         } catch (JSONException e) {
-            e.printStackTrace();
+            android.util.Log.e("ParsePost", "Unexpected error", e);
             return null;
         }
     }
@@ -139,7 +139,7 @@ public class ParsePost {
             JSONObject object = new JSONArray(response).getJSONObject(1).getJSONObject(JSONUtils.DATA_KEY);
             return object.isNull(JSONUtils.AFTER_KEY) ? null : object.getString(JSONUtils.AFTER_KEY);
         } catch (JSONException e) {
-            e.printStackTrace();
+            android.util.Log.e("ParsePost", "Unexpected error", e);
             return null;
         }
     }
@@ -157,7 +157,7 @@ public class ParsePost {
                 Post post = parseBasicData(data);
                 handler.post(() -> parsePostListener.onParsePostSuccess(post));
             } catch (JSONException e) {
-                e.printStackTrace();
+                android.util.Log.e("ParsePost", "Unexpected error", e);
                 handler.post(parsePostListener::onParsePostFail);
             }
         });
@@ -174,7 +174,7 @@ public class ParsePost {
             JSONObject data = allData.getJSONObject(0).getJSONObject(JSONUtils.DATA_KEY);
             return parseBasicData(data);
         } catch (JSONException e) {
-            e.printStackTrace();
+            android.util.Log.e("ParsePost", "Unexpected error", e);
             return null;
         }
     }
@@ -1340,7 +1340,7 @@ public class ParsePost {
 
             return null;
         } catch (JSONException e) {
-            e.printStackTrace();
+            android.util.Log.e("ParsePost", "Unexpected error", e);
             return null;
         }
     }
