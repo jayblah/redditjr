@@ -65,7 +65,7 @@ import ml.docilealligator.infinityforreddit.utils.SharedPreferencesUtils;
 import ml.docilealligator.infinityforreddit.utils.Utils;
 import ml.docilealligator.infinityforreddit.viewmodels.ViewGalleryViewModel;
 
-public class ViewRedditGalleryImageOrGifFragment extends Fragment {
+public class ViewRedditGalleryImageOrGifFragment extends Fragment implements ToolbarStateFollower {
 
     public static final String EXTRA_REDDIT_GALLERY_MEDIA = "ERGM";
     public static final String EXTRA_SUBREDDIT_NAME = "ESN";
@@ -584,6 +584,14 @@ public class ViewRedditGalleryImageOrGifFragment extends Fragment {
      * swipe to it was still moving.
      */
     private void applyBars() {
+        applyToolbarState();
+    }
+
+    @Override
+    public void applyToolbarState() {
+        if (getView() == null) {
+            return;
+        }
         boolean hidden = activity.isActionBarHidden();
         binding.bottomAppBarMenuViewRedditGalleryImageOrGifFragment.setVisibility(hidden ? View.GONE : View.VISIBLE);
         binding.captionLayoutViewRedditGalleryImageOrGifFragment.setVisibility(hidden || !hasCaption ? View.GONE : View.VISIBLE);

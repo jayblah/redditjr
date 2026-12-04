@@ -38,6 +38,7 @@ import ml.docilealligator.infinityforreddit.SetAsWallpaperCallback;
 import ml.docilealligator.infinityforreddit.WallpaperSetter;
 import ml.docilealligator.infinityforreddit.apis.ImgurAPI;
 import ml.docilealligator.infinityforreddit.customviews.GallerySwipe;
+import ml.docilealligator.infinityforreddit.fragments.ToolbarStateFollower;
 import ml.docilealligator.infinityforreddit.customviews.MediaSwipeDetector;
 import ml.docilealligator.infinityforreddit.databinding.ActivityViewImgurMediaBinding;
 import ml.docilealligator.infinityforreddit.font.TextSize;
@@ -620,6 +621,7 @@ public class ViewImgurMediaActivity extends AppCompatActivity
 
     public void setActionBarHidden(boolean isActionBarHidden) {
         this.isActionBarHidden = isActionBarHidden;
+        ToolbarStateFollower.applyToAll(getSupportFragmentManager());
     }
 
     private class SectionsPagerAdapter extends FragmentStatePagerAdapter {

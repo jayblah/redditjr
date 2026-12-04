@@ -53,7 +53,7 @@ import ml.docilealligator.infinityforreddit.utils.SharedPreferencesUtils;
 import ml.docilealligator.infinityforreddit.utils.Utils;
 import ml.docilealligator.infinityforreddit.viewmodels.ViewGalleryViewModel;
 
-public class ViewImgurImageFragment extends Fragment {
+public class ViewImgurImageFragment extends Fragment implements ToolbarStateFollower {
 
     public static final String EXTRA_IMGUR_IMAGES = "EII";
     public static final String EXTRA_INDEX = "EI";
@@ -420,9 +420,16 @@ public class ViewImgurImageFragment extends Fragment {
         super.onResume();
         // Whether the bars are hidden is the screen's, not this page's: a page set up while the
         // reader had them hidden, or shown, has to follow what they did on another page.
-        boolean hidden = activity.isActionBarHidden();
-        MediaSystemUi.apply(activity.getWindow().getDecorView(), hidden);
-        binding.bottomNavigationViewImgurImageFragment.setVisibility(hidden ? View.GONE : View.VISIBLE);
+        MediaSystemUi.apply(activity.getWindow().getDecorView(), activity.isActionBarHidden());
+        applyToolbarState();
+    }
+
+    @Override
+    public void applyToolbarState() {
+        if (getView() == null) {
+            return;
+        }
+        binding.bottomNavigationViewImgurImageFragment.setVisibility(activity.isActionBarHidden() ? View.GONE : View.VISIBLE);
     }
 
     @Override
