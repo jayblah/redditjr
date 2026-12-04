@@ -23,9 +23,30 @@ public class SettingsSearchAdapter extends RecyclerView.Adapter<SettingsSearchAd
 
     private final OnItemClickListener mListener;
     private List<SettingsSearchItem> mFilteredItems = new ArrayList<>();
+    /** Ids of the settings opened from search before, most recent first. */
+    private List<String> mRecent = Collections.emptyList();
 
     public SettingsSearchAdapter(OnItemClickListener listener) {
         mListener = listener;
+    }
+
+    public void setRecent(List<String> recent) {
+        mRecent = recent;
+    }
+
+    /** [items] with the ones opened before first, most recent first, and the rest in their order. */
+    private List<SettingsSearchItem> recentFirst(List<SettingsSearchItem> items) {
+        List<SettingsSearchItem> sorted = new ArrayList<>(items);
+        if (!mRecent.isEmpty()) {
+            // Stable, so everything never opened keeps the order it had.
+            Collections.sort(sorted, (a, b) -> Integer.compare(recency(a), recency(b)));
+        }
+        return sorted;
+    }
+
+    private int recency(SettingsSearchItem item) {
+        int index = mRecent.indexOf(item.id);
+        return index < 0 ? Integer.MAX_VALUE : index;
     }
 
     public void filter(String query) {
@@ -34,7 +55,7 @@ public class SettingsSearchAdapter extends RecyclerView.Adapter<SettingsSearchAd
         String q = query == null ? "" : query.trim().toLowerCase(Locale.ROOT);
         List<SettingsSearchItem> all = SettingsSearchRegistry.getInstance().getItems();
         if (q.isEmpty()) {
-            mFilteredItems = new ArrayList<>(all);
+            mFilteredItems = recentFirst(all);
         } else {
             // Breadcrumbs name screens and section headings, so a query like "post" matches a
             // great many rows through their breadcrumb alone. Put the rows whose own title matches
@@ -47,8 +68,9 @@ public class SettingsSearchAdapter extends RecyclerView.Adapter<SettingsSearchAd
                 }
                 (item.titleLower.contains(q) ? titleMatches : otherMatches).add(item);
             }
-            titleMatches.addAll(otherMatches);
-            mFilteredItems = titleMatches;
+            List<SettingsSearchItem> ranked = recentFirst(titleMatches);
+            ranked.addAll(recentFirst(otherMatches));
+            mFilteredItems = ranked;
         }
         notifyDataSetChanged();
     }

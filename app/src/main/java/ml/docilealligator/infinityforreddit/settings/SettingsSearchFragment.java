@@ -7,6 +7,7 @@ import android.os.Handler;
 import android.os.Looper;
 import android.text.Editable;
 import android.text.TextWatcher;
+import android.content.SharedPreferences;
 import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -17,7 +18,10 @@ import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentManager;
 import androidx.preference.PreferenceFragmentCompat;
+import androidx.preference.PreferenceManager;
 import androidx.recyclerview.widget.LinearLayoutManager;
+import java.util.Collections;
+import java.util.List;
 import ml.docilealligator.infinityforreddit.R;
 import ml.docilealligator.infinityforreddit.activities.SettingsActivity;
 import ml.docilealligator.infinityforreddit.adapters.SettingsSearchAdapter;
@@ -31,6 +35,8 @@ public class SettingsSearchFragment extends Fragment {
     private FragmentSettingsSearchBinding binding;
     private SettingsActivity mActivity;
     private SettingsSearchAdapter mAdapter;
+    private SharedPreferences mPreferences;
+    private List<String> mRecent = Collections.emptyList();
     /** Until the index is built there are legitimately no results, which is not "no matches". */
     private boolean mIndexReady;
 
@@ -52,6 +58,9 @@ public class SettingsSearchFragment extends Fragment {
         super.onViewCreated(view, savedInstanceState);
 
         mAdapter = new SettingsSearchAdapter(this::openSettingsItem);
+        mPreferences = PreferenceManager.getDefaultSharedPreferences(mActivity);
+        mRecent = SettingsSearchHistory.load(mPreferences);
+        mAdapter.setRecent(mRecent);
 
         final FragmentSettingsSearchBinding binding = this.binding;
         if (binding == null) {
@@ -159,6 +168,8 @@ public class SettingsSearchFragment extends Fragment {
      * the back stack, so clear back to it rather than stacking a second copy above the results.
      */
     private void openSettingsItem(SettingsSearchItem item) {
+        mRecent = SettingsSearchHistory.record(mRecent, item.id);
+        SettingsSearchHistory.save(mPreferences, mRecent);
         FragmentManager fragmentManager = mActivity.getSupportFragmentManager();
 
         if (item.fragmentClass == MainPreferenceFragment.class) {
