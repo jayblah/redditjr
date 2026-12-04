@@ -59,6 +59,14 @@
         app:defaultValue="shown"
         app:entries="@array/settings_drawer_section_state"
         app:entryValues="@array/settings_drawer_section_state_values"
+        app:key="multireddits_section"
+        app:title="@string/settings_drawer_multireddits_section_title"
+        app:useSimpleSummaryProvider="true" />
+
+    <ml.docilealligator.infinityforreddit.customviews.preference.ThemedListPreference
+        app:defaultValue="shown"
+        app:entries="@array/settings_drawer_section_state"
+        app:entryValues="@array/settings_drawer_section_state_values"
         app:key="subscribed_subreddits_section"
         app:title="@string/settings_drawer_subscribed_section_title"
         app:useSimpleSummaryProvider="true" />

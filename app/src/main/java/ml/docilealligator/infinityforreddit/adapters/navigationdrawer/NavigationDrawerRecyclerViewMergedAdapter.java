@@ -15,6 +15,7 @@ import ml.docilealligator.infinityforreddit.activities.BaseActivity;
 import ml.docilealligator.infinityforreddit.customtheme.CustomThemeWrapper;
 import ml.docilealligator.infinityforreddit.feed.MainFeed;
 import ml.docilealligator.infinityforreddit.feed.MainFeedSettings;
+import ml.docilealligator.infinityforreddit.multireddit.MultiReddit;
 import ml.docilealligator.infinityforreddit.recentsubreddits.RecentSubreddits;
 import ml.docilealligator.infinityforreddit.subscribedsubreddit.SubscribedSubredditData;
 import ml.docilealligator.infinityforreddit.utils.SharedPreferencesUtils;
@@ -28,6 +29,7 @@ public class NavigationDrawerRecyclerViewMergedAdapter {
     private final PreferenceSectionRecyclerViewAdapter preferenceSectionRecyclerViewAdapter;
     private final RecentSubredditsSectionRecyclerViewAdapter recentSubredditsSectionRecyclerViewAdapter;
     private final SubredditListSectionRecyclerViewAdapter favoriteSubredditsSectionRecyclerViewAdapter;
+    private final SubredditListSectionRecyclerViewAdapter multiRedditsSectionRecyclerViewAdapter;
     private final SubredditListSectionRecyclerViewAdapter subscribedSubredditsRecyclerViewAdapter;
     private final AccountManagementSectionRecyclerViewAdapter accountManagementSectionRecyclerViewAdapter;
     private final ConcatAdapter mainPageConcatAdapter;
@@ -70,6 +72,9 @@ public class NavigationDrawerRecyclerViewMergedAdapter {
         favoriteSubredditsSectionRecyclerViewAdapter = new SubredditListSectionRecyclerViewAdapter(
                 glide, customThemeWrapper, navigationDrawerSharedPreferences,
                 DrawerSection.FAVORITES, R.string.favorites, itemClickListener);
+        multiRedditsSectionRecyclerViewAdapter = new SubredditListSectionRecyclerViewAdapter(
+                glide, customThemeWrapper, navigationDrawerSharedPreferences,
+                DrawerSection.MULTIREDDITS, R.string.multi_reddits, itemClickListener);
         subscribedSubredditsRecyclerViewAdapter = new SubredditListSectionRecyclerViewAdapter(
                 glide, customThemeWrapper, navigationDrawerSharedPreferences,
                 DrawerSection.SUBSCRIBED, R.string.subscriptions, itemClickListener);
@@ -94,6 +99,7 @@ public class NavigationDrawerRecyclerViewMergedAdapter {
                 preferenceSectionRecyclerViewAdapter,
                 recentSubredditsSectionRecyclerViewAdapter,
                 favoriteSubredditsSectionRecyclerViewAdapter,
+                multiRedditsSectionRecyclerViewAdapter,
                 subscribedSubredditsRecyclerViewAdapter);
     }
 
@@ -172,6 +178,10 @@ public class NavigationDrawerRecyclerViewMergedAdapter {
         favoriteSubredditsSectionRecyclerViewAdapter.setSubreddits(favoriteSubscribedSubreddits);
     }
 
+    public void setMultiReddits(List<MultiReddit> multiReddits) {
+        multiRedditsSectionRecyclerViewAdapter.setMultiReddits(multiReddits);
+    }
+
     public void setSubscribedSubreddits(List<SubscribedSubredditData> subscribedSubreddits) {
         subscribedSubredditsRecyclerViewAdapter.setSubreddits(subscribedSubreddits);
     }
@@ -194,6 +204,7 @@ public class NavigationDrawerRecyclerViewMergedAdapter {
                 navigationDrawerSharedPreferences.getBoolean(SharedPreferencesUtils.COLLAPSE_PREFERENCES_SECTION, false));
         recentSubredditsSectionRecyclerViewAdapter.setState(DrawerSection.RECENTS.read(navigationDrawerSharedPreferences));
         favoriteSubredditsSectionRecyclerViewAdapter.setState(DrawerSection.FAVORITES.read(navigationDrawerSharedPreferences));
+        multiRedditsSectionRecyclerViewAdapter.setState(DrawerSection.MULTIREDDITS.read(navigationDrawerSharedPreferences));
         subscribedSubredditsRecyclerViewAdapter.setState(DrawerSection.SUBSCRIBED.read(navigationDrawerSharedPreferences));
         preferenceSectionRecyclerViewAdapter.refreshVisibleRows(navigationDrawerSharedPreferences);
     }
@@ -203,6 +214,7 @@ public class NavigationDrawerRecyclerViewMergedAdapter {
         void onMenuLongClick(int stringId);
         void onFeedClick(MainFeed feed);
         void onSubscribedSubredditClick(String subredditName);
+        void onMultiRedditClick(MultiReddit multiReddit);
         void onRecentUserClick(String username);
         void onRecentPinToggle(String name, int type, boolean pin);
         void onRecentDismiss(String name, int type);

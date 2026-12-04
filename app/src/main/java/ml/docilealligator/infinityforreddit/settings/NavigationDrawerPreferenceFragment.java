@@ -85,6 +85,7 @@ public class NavigationDrawerPreferenceFragment extends ThemedPreferenceFragment
             SharedPreferencesUtils.COLLAPSE_PREFERENCES_SECTION,
             SharedPreferencesUtils.RECENT_SUBREDDITS_SECTION,
             SharedPreferencesUtils.FAVORITE_SUBREDDITS_SECTION,
+            SharedPreferencesUtils.MULTIREDDITS_SECTION,
             SharedPreferencesUtils.SUBSCRIBED_SUBREDDITS_SECTION,
             SharedPreferencesUtils.SHOW_THEME_TOGGLE_IN_NAVIGATION_DRAWER,
             SharedPreferencesUtils.SHOW_NSFW_TOGGLE_IN_NAVIGATION_DRAWER,

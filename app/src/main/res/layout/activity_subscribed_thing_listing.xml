@@ -71,7 +71,7 @@
             android:layout_height="wrap_content"
             app:layout_scrollFlags="scroll|enterAlways"
             app:tabGravity="fill"
-            app:tabMode="fixed"
+            app:tabMode="auto"
             app:tabIndicatorHeight="3dp"
             app:tabRippleColor="?attr/colorControlHighlight"
             app:tabUnboundedRipple="false" />

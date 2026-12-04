@@ -7,6 +7,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.StringRes;
 import androidx.recyclerview.widget.RecyclerView;
 import com.bumptech.glide.RequestManager;
+import androidx.annotation.Nullable;
 import java.util.ArrayList;
 import java.util.List;
 import jp.wasabeef.glide.transformations.RoundedCornersTransformation;
@@ -14,11 +15,12 @@ import ml.docilealligator.infinityforreddit.R;
 import ml.docilealligator.infinityforreddit.customtheme.CustomThemeWrapper;
 import ml.docilealligator.infinityforreddit.databinding.ItemNavDrawerMenuGroupTitleBinding;
 import ml.docilealligator.infinityforreddit.databinding.ItemNavDrawerSubscribedThingBinding;
+import ml.docilealligator.infinityforreddit.multireddit.MultiReddit;
 import ml.docilealligator.infinityforreddit.subscribedsubreddit.SubscribedSubredditData;
 
 /**
- * A titled list of subreddits in the navigation drawer, which can be shown, collapsed or hidden.
- * The favorites and the subscriptions are two of these.
+ * A titled list of subreddits or multireddits in the navigation drawer, which can be shown,
+ * collapsed or hidden. The favorites, the multireddits and the subscriptions are three of these.
  */
 public class SubredditListSectionRecyclerViewAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
 
@@ -33,7 +35,7 @@ public class SubredditListSectionRecyclerViewAdapter extends RecyclerView.Adapte
     @StringRes
     private final int titleRes;
     private DrawerSectionState state;
-    private ArrayList<SubscribedSubredditData> subreddits = new ArrayList<>();
+    private List<Row> rows = new ArrayList<>();
     private final NavigationDrawerRecyclerViewMergedAdapter.ItemClickListener itemClickListener;
 
     public SubredditListSectionRecyclerViewAdapter(RequestManager glide, CustomThemeWrapper customThemeWrapper,
@@ -55,8 +57,40 @@ public class SubredditListSectionRecyclerViewAdapter extends RecyclerView.Adapte
         notifyDataSetChanged();
     }
 
+    /** One line of the list: what it says, its icon and what a tap does. */
+    private static final class Row {
+        final String name;
+        @Nullable
+        final String iconUrl;
+        final Runnable onClick;
+
+        Row(String name, @Nullable String iconUrl, Runnable onClick) {
+            this.name = name;
+            this.iconUrl = iconUrl;
+            this.onClick = onClick;
+        }
+    }
+
     public void setSubreddits(List<SubscribedSubredditData> subreddits) {
-        this.subreddits = (ArrayList<SubscribedSubredditData>) subreddits;
+        List<Row> rows = new ArrayList<>(subreddits.size());
+        for (SubscribedSubredditData subreddit : subreddits) {
+            String name = subreddit.getName();
+            rows.add(new Row(name, subreddit.getIconUrl(), () -> itemClickListener.onSubscribedSubredditClick(name)));
+        }
+        setRows(rows);
+    }
+
+    public void setMultiReddits(List<MultiReddit> multiReddits) {
+        List<Row> rows = new ArrayList<>(multiReddits.size());
+        for (MultiReddit multiReddit : multiReddits) {
+            rows.add(new Row(multiReddit.getDisplayName(), multiReddit.getIconUrl(),
+                    () -> itemClickListener.onMultiRedditClick(multiReddit)));
+        }
+        setRows(rows);
+    }
+
+    private void setRows(List<Row> rows) {
+        this.rows = rows;
         notifyDataSetChanged();
     }
 
@@ -92,17 +126,16 @@ public class SubredditListSectionRecyclerViewAdapter extends RecyclerView.Adapte
                 // Kept, so it is still collapsed (or not) after a restart.
                 section.write(navigationDrawerSharedPreferences, state);
                 if (wasCollapsed) {
-                    notifyItemRangeInserted(holder.getBindingAdapterPosition() + 1, subreddits.size());
+                    notifyItemRangeInserted(holder.getBindingAdapterPosition() + 1, rows.size());
                 } else {
-                    notifyItemRangeRemoved(holder.getBindingAdapterPosition() + 1, subreddits.size());
+                    notifyItemRangeRemoved(holder.getBindingAdapterPosition() + 1, rows.size());
                 }
                 notifyItemChanged(holder.getBindingAdapterPosition());
             });
         } else if (holder instanceof SubredditViewHolder) {
-            SubscribedSubredditData subreddit = subreddits.get(position - 1);
-            String subredditName = subreddit.getName();
-            String iconUrl = subreddit.getIconUrl();
-            ((SubredditViewHolder) holder).binding.thingNameTextViewItemNavDrawerSubscribedThing.setText(subredditName);
+            Row row = rows.get(position - 1);
+            String iconUrl = row.iconUrl;
+            ((SubredditViewHolder) holder).binding.thingNameTextViewItemNavDrawerSubscribedThing.setText(row.name);
             if (iconUrl != null && !iconUrl.equals("")) {
                 glide.load(iconUrl)
                         .transform(new RoundedCornersTransformation(72, 0))
@@ -115,9 +148,7 @@ public class SubredditListSectionRecyclerViewAdapter extends RecyclerView.Adapte
                         .into(((SubredditViewHolder) holder).binding.thingIconGifImageViewItemNavDrawerSubscribedThing);
             }
 
-            holder.itemView.setOnClickListener(view -> {
-                itemClickListener.onSubscribedSubredditClick(subredditName);
-            });
+            holder.itemView.setOnClickListener(view -> row.onClick.run());
         }
     }
 
@@ -126,7 +157,7 @@ public class SubredditListSectionRecyclerViewAdapter extends RecyclerView.Adapte
         if (state == DrawerSectionState.HIDDEN) {
             return 0;
         }
-        return subreddits.isEmpty() ? 0 : (state == DrawerSectionState.COLLAPSED ? 1 : subreddits.size() + 1);
+        return rows.isEmpty() ? 0 : (state == DrawerSectionState.COLLAPSED ? 1 : rows.size() + 1);
     }
 
     @Override
