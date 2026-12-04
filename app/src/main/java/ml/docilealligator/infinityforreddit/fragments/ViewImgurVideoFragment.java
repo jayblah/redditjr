@@ -57,6 +57,11 @@ public class ViewImgurVideoFragment extends ViewVideoFragmentBase {
     }
 
     @Override
+    protected boolean isActionBarHidden() {
+        return imgurActivity().isActionBarHidden();
+    }
+
+    @Override
     protected int getTitleFormatRes() {
         return R.string.view_imgur_media_activity_video_label;
     }

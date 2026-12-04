@@ -2,6 +2,11 @@
 
 ---
 
+8.3.3.9.1.46 / 2026-12-04
+============
+**Fixed**
+* In a Reddit gallery or Imgur album, hiding the toolbar on one image and moving to the next left the toolbar showing there, so the next tap seemed to do nothing. Every page now follows whether the toolbar is hidden
+
 8.3.3.9.1.45 / 2026-12-04
 ============
 **Removed**

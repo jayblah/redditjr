@@ -59,6 +59,11 @@ public class ViewRedditGalleryVideoFragment extends ViewVideoFragmentBase {
     }
 
     @Override
+    protected boolean isActionBarHidden() {
+        return galleryActivity().isActionBarHidden();
+    }
+
+    @Override
     protected int getTitleFormatRes() {
         return R.string.view_reddit_gallery_activity_video_label;
     }

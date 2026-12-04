@@ -87,6 +87,7 @@ public class ViewRedditGalleryImageOrGifFragment extends Fragment {
     private Post.Gallery media;
     private boolean isDownloading = false;
     private boolean isFallback = false;
+    private boolean hasCaption = false;
     private Handler handler;
     private int currentRotation = 0; // Track current rotation in degrees (0, 90, 180, 270)
     private FragmentViewRedditGalleryImageOrGifBinding binding;
@@ -193,6 +194,7 @@ public class ViewRedditGalleryImageOrGifFragment extends Fragment {
         boolean captionIsEmpty = TextUtils.isEmpty(caption);
         boolean captionUrlIsEmpty = TextUtils.isEmpty(captionUrl);
         boolean captionTextOrUrlIsNotEmpty = !captionIsEmpty || !captionUrlIsEmpty;
+        hasCaption = captionTextOrUrlIsNotEmpty;
 
         binding.imageViewViewRedditGalleryImageOrGifFragment.setOnClickListener(view -> {
             if (activity.isActionBarHidden()) {
@@ -570,6 +572,11 @@ public class ViewRedditGalleryImageOrGifFragment extends Fragment {
         } else {
             activity.getWindow().getDecorView().setSystemUiVisibility(0);
         }
+        // Whether the bars are hidden is the screen's, not this page's. A page set up while the
+        // reader had them hidden, or shown, has to follow what they did on another page.
+        boolean hidden = activity.isActionBarHidden();
+        binding.bottomAppBarMenuViewRedditGalleryImageOrGifFragment.setVisibility(hidden ? View.GONE : View.VISIBLE);
+        binding.captionLayoutViewRedditGalleryImageOrGifFragment.setVisibility(hidden || !hasCaption ? View.GONE : View.VISIBLE);
     }
 
     @Override
