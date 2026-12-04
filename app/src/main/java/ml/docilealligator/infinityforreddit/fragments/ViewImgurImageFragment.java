@@ -45,6 +45,7 @@ import ml.docilealligator.infinityforreddit.customviews.GlideGifImageViewFactory
 import ml.docilealligator.infinityforreddit.databinding.FragmentViewImgurImageBinding;
 import ml.docilealligator.infinityforreddit.post.ImgurMedia;
 import ml.docilealligator.infinityforreddit.services.DownloadMediaService;
+import ml.docilealligator.infinityforreddit.utils.MediaSystemUi;
 import ml.docilealligator.infinityforreddit.utils.MediaFileNameUtils;
 import ml.docilealligator.infinityforreddit.utils.RotateButton;
 import ml.docilealligator.infinityforreddit.utils.ShareImageFile;
@@ -169,20 +170,11 @@ public class ViewImgurImageFragment extends Fragment {
 
         binding.imageViewViewImgurImageFragment.setOnClickListener(view -> {
             if (activity.isActionBarHidden()) {
-                activity.getWindow().getDecorView().setSystemUiVisibility(
-                        View.SYSTEM_UI_FLAG_LAYOUT_STABLE
-                                | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
-                                | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN);
+                MediaSystemUi.apply(activity.getWindow().getDecorView(), false);
                 activity.setActionBarHidden(false);
                 binding.bottomNavigationViewImgurImageFragment.setVisibility(View.VISIBLE);
             } else {
-                activity.getWindow().getDecorView().setSystemUiVisibility(
-                        View.SYSTEM_UI_FLAG_LAYOUT_STABLE
-                                | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
-                                | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
-                                | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION
-                                | View.SYSTEM_UI_FLAG_FULLSCREEN
-                                | View.SYSTEM_UI_FLAG_IMMERSIVE);
+                MediaSystemUi.apply(activity.getWindow().getDecorView(), true);
                 activity.setActionBarHidden(true);
                 binding.bottomNavigationViewImgurImageFragment.setVisibility(View.GONE);
             }
@@ -428,16 +420,7 @@ public class ViewImgurImageFragment extends Fragment {
         // Whether the bars are hidden is the screen's, not this page's: a page set up while the
         // reader had them hidden, or shown, has to follow what they did on another page.
         boolean hidden = activity.isActionBarHidden();
-        activity.getWindow().getDecorView().setSystemUiVisibility(hidden
-                ? View.SYSTEM_UI_FLAG_LAYOUT_STABLE
-                | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
-                | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
-                | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION
-                | View.SYSTEM_UI_FLAG_FULLSCREEN
-                | View.SYSTEM_UI_FLAG_IMMERSIVE
-                : View.SYSTEM_UI_FLAG_LAYOUT_STABLE
-                | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
-                | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN);
+        MediaSystemUi.apply(activity.getWindow().getDecorView(), hidden);
         binding.bottomNavigationViewImgurImageFragment.setVisibility(hidden ? View.GONE : View.VISIBLE);
     }
 

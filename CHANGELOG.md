@@ -2,6 +2,11 @@
 
 ---
 
+8.3.3.9.1.48 / 2026-12-04
+============
+**Changed**
+* Code cleanup with no change you should see: removed an unused post-detail view model, an unused switch row, an unused annotation and three unused icons, and the two gallery screens now share their tap-to-change code and the full-screen bar settings
+
 8.3.3.9.1.47 / 2026-12-04
 ============
 **Added**

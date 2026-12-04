@@ -1,5 +1,6 @@
 package ml.docilealligator.infinityforreddit.customviews
 
+import androidx.viewpager.widget.ViewPager
 import ml.docilealligator.infinityforreddit.customviews.MediaSwipeDetector.Direction
 
 /** What a swipe on the full-screen gallery does. */
@@ -42,6 +43,16 @@ object GallerySwipe {
      * What a tap does with Tap to Change Item on: the left half of the screen goes back and the
      * right half goes forward. At either end it does nothing, so the tap is left for the item.
      */
+    @JvmStatic
+    fun tapPage(pager: ViewPager, rawX: Float, width: Float, count: Int): Boolean {
+        val page = pager.currentItem
+        return when (tapAction(rawX, width, page, count)) {
+            Action.NEXT -> true.also { pager.setCurrentItem(page + 1, true) }
+            Action.PREVIOUS -> true.also { pager.setCurrentItem(page - 1, true) }
+            else -> false
+        }
+    }
+
     @JvmStatic
     fun tapAction(x: Float, width: Float, page: Int, count: Int): Action = when {
         width <= 0f -> Action.NONE

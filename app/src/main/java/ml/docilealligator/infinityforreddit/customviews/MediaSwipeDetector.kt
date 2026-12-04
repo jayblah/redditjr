@@ -43,6 +43,20 @@ class MediaSwipeDetector(
     private var startY = 0f
     private var tracking = false
 
+    /**
+     * Feeds [event] to this detector and then to [deliver], which is the activity's own
+     * `dispatchTouchEvent`. A tap this detector used is delivered as a cancel instead of the lift,
+     * so the views under it do not also act on it.
+     */
+    fun dispatch(event: MotionEvent, deliver: (MotionEvent) -> Boolean): Boolean {
+        if (onTouchEvent(event)) {
+            event.action = MotionEvent.ACTION_CANCEL
+            deliver(event)
+            return true
+        }
+        return deliver(event)
+    }
+
     /** Returns true when the event ended a tap that [tapListener] used: the views should not see it. */
     fun onTouchEvent(event: MotionEvent): Boolean {
         when (event.actionMasked) {
