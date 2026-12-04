@@ -54,6 +54,7 @@ import ml.docilealligator.infinityforreddit.Infinity;
 import ml.docilealligator.infinityforreddit.R;
 import ml.docilealligator.infinityforreddit.AppComponent;
 import ml.docilealligator.infinityforreddit.bottomsheetfragments.PlaybackSpeedBottomSheetFragment;
+import ml.docilealligator.infinityforreddit.utils.MediaSystemUi;
 import ml.docilealligator.infinityforreddit.utils.APIUtils;
 import ml.docilealligator.infinityforreddit.utils.RotateButton;
 import ml.docilealligator.infinityforreddit.utils.SharedPreferencesUtils;
@@ -141,21 +142,12 @@ public abstract class ViewVideoFragmentBase extends Fragment {
         binding.getPlayerView().setControllerVisibilityListener((PlayerView.ControllerVisibilityListener) visibility -> {
             switch (visibility) {
                 case View.GONE:
-                    activity.getWindow().getDecorView().setSystemUiVisibility(
-                            View.SYSTEM_UI_FLAG_LAYOUT_STABLE
-                                    | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
-                                    | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
-                                    | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION
-                                    | View.SYSTEM_UI_FLAG_FULLSCREEN
-                                    | View.SYSTEM_UI_FLAG_IMMERSIVE);
+                    MediaSystemUi.apply(activity.getWindow().getDecorView(), true);
                     setActionBarHidden(true);
                     binding.getBottomAppBar().setVisibility(View.GONE);
                     break;
                 case View.VISIBLE:
-                    activity.getWindow().getDecorView().setSystemUiVisibility(
-                            View.SYSTEM_UI_FLAG_LAYOUT_STABLE
-                                    | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
-                                    | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN);
+                    MediaSystemUi.apply(activity.getWindow().getDecorView(), false);
                     setActionBarHidden(false);
                     binding.getBottomAppBar().setVisibility(View.VISIBLE);
             }
@@ -466,16 +458,7 @@ public abstract class ViewVideoFragmentBase extends Fragment {
         // Whether the bars are hidden is the screen's, not this page's: a page set up while the
         // reader had them hidden, or shown, has to follow what they did on another page.
         boolean hidden = isActionBarHidden();
-        activity.getWindow().getDecorView().setSystemUiVisibility(hidden
-                ? View.SYSTEM_UI_FLAG_LAYOUT_STABLE
-                | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
-                | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
-                | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION
-                | View.SYSTEM_UI_FLAG_FULLSCREEN
-                | View.SYSTEM_UI_FLAG_IMMERSIVE
-                : View.SYSTEM_UI_FLAG_LAYOUT_STABLE
-                | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
-                | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN);
+        MediaSystemUi.apply(activity.getWindow().getDecorView(), hidden);
         binding.getBottomAppBar().setVisibility(hidden ? View.GONE : View.VISIBLE);
     }
 

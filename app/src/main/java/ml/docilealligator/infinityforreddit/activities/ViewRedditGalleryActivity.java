@@ -221,29 +221,13 @@ public class ViewRedditGalleryActivity extends AppCompatActivity
     }
 
     private boolean onMediaTap(float rawX) {
-        int page = binding.viewPagerViewRedditGalleryActivity.getCurrentItem();
-        float width = getWindow().getDecorView().getWidth();
-        switch (GallerySwipe.tapAction(rawX, width, page, gallery.size())) {
-            case NEXT:
-                binding.viewPagerViewRedditGalleryActivity.setCurrentItem(page + 1, true);
-                return true;
-            case PREVIOUS:
-                binding.viewPagerViewRedditGalleryActivity.setCurrentItem(page - 1, true);
-                return true;
-            default:
-                return false;
-        }
+        return GallerySwipe.tapPage(binding.viewPagerViewRedditGalleryActivity, rawX,
+                getWindow().getDecorView().getWidth(), gallery.size());
     }
 
     @Override
     public boolean dispatchTouchEvent(MotionEvent ev) {
-        if (swipeDetector.onTouchEvent(ev)) {
-            // A tap that changed the item: the views get a cancel instead of the lift.
-            ev.setAction(MotionEvent.ACTION_CANCEL);
-            super.dispatchTouchEvent(ev);
-            return true;
-        }
-        return super.dispatchTouchEvent(ev);
+        return swipeDetector.dispatch(ev, super::dispatchTouchEvent);
     }
 
     private void noteSwipeStart() {

@@ -441,13 +441,7 @@ public class ViewImgurMediaActivity extends AppCompatActivity
 
     @Override
     public boolean dispatchTouchEvent(MotionEvent ev) {
-        if (swipeDetector.onTouchEvent(ev)) {
-            // A tap that changed the item: the views get a cancel instead of the lift.
-            ev.setAction(MotionEvent.ACTION_CANCEL);
-            super.dispatchTouchEvent(ev);
-            return true;
-        }
-        return super.dispatchTouchEvent(ev);
+        return swipeDetector.dispatch(ev, super::dispatchTouchEvent);
     }
 
     private void noteSwipeStart() {
@@ -459,18 +453,8 @@ public class ViewImgurMediaActivity extends AppCompatActivity
         if (images == null) {
             return false;
         }
-        int page = binding.viewPagerViewImgurMediaActivity.getCurrentItem();
-        float width = getWindow().getDecorView().getWidth();
-        switch (GallerySwipe.tapAction(rawX, width, page, images.size())) {
-            case NEXT:
-                binding.viewPagerViewImgurMediaActivity.setCurrentItem(page + 1, true);
-                return true;
-            case PREVIOUS:
-                binding.viewPagerViewImgurMediaActivity.setCurrentItem(page - 1, true);
-                return true;
-            default:
-                return false;
-        }
+        return GallerySwipe.tapPage(binding.viewPagerViewImgurMediaActivity, rawX,
+                getWindow().getDecorView().getWidth(), images.size());
     }
 
     /** A swipe right with nothing before the current item closes the album. */
