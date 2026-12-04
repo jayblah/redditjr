@@ -20,10 +20,10 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 
 /**
- * Copying and resetting are the two places the classification is read for its own sake rather than
- * to route a single key, so what matters is that they agree with it exactly: everything an account
- * owns moves or goes, and nothing else is touched — not the app's own settings, not the account
- * being copied from, and not some third account that happens to share the file.
+ * Resetting is the one place the classification is read for its own sake rather than to route a
+ * single key, so what matters is that it agrees with it exactly: everything an account owns goes,
+ * and nothing else is touched — not the app's own settings and not some third account that happens
+ * to share the file.
  */
 @RunWith(RobolectricTestRunner::class)
 class AccountSettingsTest {
@@ -47,8 +47,8 @@ class AccountSettingsTest {
             preferences.edit().clear().commit()
         }
 
-        // A real database, not a mock: filters are per-account settings too, so a copy and a reset
-        // have to be answerable about them.
+        // A real database, not a mock: filters are per-account settings too, so a reset
+        // has to be answerable about them.
         database = Room.inMemoryDatabaseBuilder(context, RedditDataRoomDatabase::class.java)
             .allowMainThreadQueries()
             .build()
@@ -73,139 +73,6 @@ class AccountSettingsTest {
         context.getSharedPreferences(name, Context.MODE_PRIVATE)
 
     private fun key(accountName: String?, base: String) = AccountScope.key(accountName, base)
-
-    @Test
-    fun `a copy gives the destination what the source has`() {
-        defaultPreferences.edit()
-            .putString(key("alice", SharedPreferencesUtils.THEME_KEY), "2")
-            .putInt(key("alice", SharedPreferencesUtils.FONT_SIZE_KEY), 18)
-            .commit()
-        sortType.edit().putString(key("alice", "sort_type_best_post"), "top").commit()
-        nsfwAndSpoiler.edit().putBoolean(key("alice", SharedPreferencesUtils.NSFW_BASE), true).commit()
-
-        AccountSettings.copyBetweenAccounts(context, database, "alice", "bob")
-
-        assertEquals("2", defaultPreferences.getString(key("bob", SharedPreferencesUtils.THEME_KEY), null))
-        assertEquals(18, defaultPreferences.getInt(key("bob", SharedPreferencesUtils.FONT_SIZE_KEY), 0))
-        assertEquals("top", sortType.getString(key("bob", "sort_type_best_post"), null))
-        assertTrue(nsfwAndSpoiler.getBoolean(key("bob", SharedPreferencesUtils.NSFW_BASE), false))
-    }
-
-    @Test
-    fun `a copy runs one way`() {
-        defaultPreferences.edit()
-            .putString(key("alice", SharedPreferencesUtils.THEME_KEY), "2")
-            .putString(key("bob", SharedPreferencesUtils.THEME_KEY), "0")
-            .commit()
-
-        AccountSettings.copyBetweenAccounts(context, database, "alice", "bob")
-
-        assertEquals("the source is only ever read",
-            "2", defaultPreferences.getString(key("alice", SharedPreferencesUtils.THEME_KEY), null))
-    }
-
-    @Test
-    fun `a copy mirrors rather than merges`() {
-        defaultPreferences.edit()
-            .putString(key("alice", SharedPreferencesUtils.THEME_KEY), "2")
-            .putBoolean(key("bob", SharedPreferencesUtils.AMOLED_DARK_KEY), true)
-            .commit()
-
-        AccountSettings.copyBetweenAccounts(context, database, "alice", "bob")
-
-        assertFalse("alice has never set this, so bob must not keep having it",
-            defaultPreferences.contains(key("bob", SharedPreferencesUtils.AMOLED_DARK_KEY)))
-    }
-
-    @Test
-    fun `a copy leaves the app's own settings alone`() {
-        defaultPreferences.edit()
-            .putBoolean(SharedPreferencesUtils.APP_LOCK, true)
-            .putString(key("alice", SharedPreferencesUtils.THEME_KEY), "2")
-            .commit()
-
-        AccountSettings.copyBetweenAccounts(context, database, "alice", "bob")
-
-        assertTrue("app lock is global, and has no namespace to be caught by",
-            defaultPreferences.getBoolean(SharedPreferencesUtils.APP_LOCK, false))
-    }
-
-    @Test
-    fun `a copy leaves a third account alone`() {
-        defaultPreferences.edit()
-            .putString(key("alice", SharedPreferencesUtils.THEME_KEY), "2")
-            .putString(key("carol", SharedPreferencesUtils.THEME_KEY), "5")
-            .commit()
-
-        AccountSettings.copyBetweenAccounts(context, database, "alice", "bob")
-
-        assertEquals("5", defaultPreferences.getString(key("carol", SharedPreferencesUtils.THEME_KEY), null))
-    }
-
-    @Test
-    fun `a copy carries the link handler, which scopes its own key`() {
-        defaultPreferences.edit()
-            .putString(key("alice", SharedPreferencesUtils.LINK_HANDLER_BASE), "4")
-            .commit()
-
-        AccountSettings.copyBetweenAccounts(context, database, "alice", "bob")
-
-        assertEquals("4", defaultPreferences.getString(key("bob", SharedPreferencesUtils.LINK_HANDLER_BASE), null))
-    }
-
-    @Test
-    fun `anonymous can be copied onto`() {
-        defaultPreferences.edit()
-            .putString(key("alice", SharedPreferencesUtils.THEME_KEY), "2")
-            .commit()
-
-        AccountSettings.copyBetweenAccounts(context, database, "alice", Account.ANONYMOUS_ACCOUNT)
-
-        assertEquals("2", defaultPreferences.getString(key(null, SharedPreferencesUtils.THEME_KEY), null))
-    }
-
-    @Test
-    fun `copying an account onto itself changes nothing`() {
-        defaultPreferences.edit()
-            .putString(key("alice", SharedPreferencesUtils.THEME_KEY), "2")
-            .commit()
-
-        AccountSettings.copyBetweenAccounts(context, database, "alice", "alice")
-
-        assertEquals("the mirror would otherwise remove the source's keys before writing them",
-            "2", defaultPreferences.getString(key("alice", SharedPreferencesUtils.THEME_KEY), null))
-    }
-
-    @Test
-    fun `a copy carries the bottom app bar`() {
-        bottomAppBar.edit()
-            .putInt(key("alice", SharedPreferencesUtils.MAIN_ACTIVITY_BOTTOM_APP_BAR_FAB), 9)
-            .commit()
-
-        AccountSettings.copyBetweenAccounts(context, database, "alice", "bob")
-
-        assertEquals(9, bottomAppBar.getInt(
-            key("bob", SharedPreferencesUtils.MAIN_ACTIVITY_BOTTOM_APP_BAR_FAB), 0))
-    }
-
-    @Test
-    fun `a copy mirrors the filters too`() {
-        database.postFilterDao().insert(postFilter("NSFW", "alice"))
-        database.postFilterUsageDao().insert(
-            PostFilterUsage("NSFW", "alice", PostFilterUsage.HOME_TYPE, null))
-        database.commentFilterDao().insert(commentFilter("Rude", "alice"))
-        database.postFilterDao().insert(postFilter("bob's own", "bob"))
-
-        AccountSettings.copyBetweenAccounts(context, database, "alice", "bob")
-
-        val bobs = database.postFilterDao().getAllPostFilters("bob")
-        assertEquals(listOf("NSFW"), bobs.map { it.name })
-        assertEquals(listOf("Rude"), database.commentFilterDao().getAllCommentFilters("bob").map { it.name })
-        assertEquals("the usage follows the filter it belongs to",
-            1, database.postFilterUsageDao().getAllPostFilterUsage("NSFW", "bob").size)
-        assertEquals("the source keeps its own", 1,
-            database.postFilterDao().getAllPostFilters("alice").size)
-    }
 
     @Test
     fun `a reset takes the account's filters and nobody else's`() {

@@ -564,14 +564,6 @@
     <string name="settings_privacy_policy_title">Privacy Policy</string>
     <string name="settings_version_title">Reddit Jr.</string>
     <string name="settings_version_summary">Version %s</string>
-    <string name="settings_delete_all_subreddits_data_in_database_title">Delete All Subreddits</string>
-    <string name="settings_delete_all_users_data_in_database_title">Delete All Users</string>
-    <string name="settings_delete_all_sort_type_data_in_database_title">Delete All Sort Types</string>
-    <string name="settings_delete_all_post_layout_data_in_database_title">Delete All Post Layouts</string>
-    <string name="settings_delete_front_page_scrolled_positions_in_database_title">Delete All Front Page Scrolled Positions</string>
-    <string name="settings_delete_resume_state_title">Delete Resume Data</string>
-    <string name="settings_delete_read_posts_in_database_title">Delete All Read Posts</string>
-    <string name="settings_delete_user_tags_title">Delete All User Tags</string>
     <string name="settings_reset_all_settings_title">Reset All Settings</string>
     <string name="restart_app_see_changes">Restart the app to see the changes</string>
     <string name="app_will_restart">Going back after changing a value will cause the app to restart.</string>
@@ -609,8 +601,6 @@
     <string name="settings_group_account_posts">Account · Posts and comments</string>
     <string name="settings_group_account_navigation">Account · Navigation</string>
     <string name="settings_group_account_more">Account · More</string>
-    <string name="settings_account_settings_management_title">Account Settings Management</string>
-    <string name="settings_account_settings_management_summary">Copy another account\'s settings onto this one, put this one back to defaults, or delete what it has accumulated</string>
     <string name="settings_data_saving_and_downloads_title">Data saving and downloads</string>
     <string name="settings_data_saving_and_downloads_summary">Data saving mode, lower video resolutions, and where images, GIFs and videos are saved</string>
     <string name="settings_notifications_and_proxy_title">Notifications and proxy</string>
@@ -618,28 +608,6 @@
     <string name="settings_main_activity_fab_action_title">Floating Button on the Main Page</string>
     <string name="settings_other_activities_fab_action_title">Floating Button on Other Pages</string>
     <string name="settings_group_other">Other</string>
-    <string name="settings_copy_settings_from_account_title">Copy Settings from Another Account</string>
-    <string name="settings_copy_settings_from_account_summary">Give this account the settings another one has</string>
-    <string name="settings_copy_settings_from_account_no_other_summary">There is no other account to copy from</string>
-    <string name="settings_reset_account_settings_title">Reset All Account Settings</string>
-    <string name="settings_reset_account_settings_summary">Put this account back on the default settings</string>
-    <string name="copy_account_settings_confirmation">%1$s\'s settings and filters replace %2$s\'s. %1$s itself is not changed.\n\nThere is no undo — Global › Backup and Restore keeps a copy first. The app restarts when this is done.</string>
-    <string name="reset_account_settings_confirmation">%1$s goes back to the default settings, its post and comment filters included.\n\nThere is no undo — Global › Backup and Restore keeps a copy first. The app restarts when this is done.</string>
-    <string name="settings_delete_account_subreddits_summary">Forget this account\'s subscribed subreddits and favourites</string>
-    <string name="settings_delete_account_users_summary">Forget the users this account follows or has saved</string>
-    <string name="settings_delete_account_sort_types_summary">Forget the sort order each feed remembers</string>
-    <string name="settings_delete_account_post_layouts_summary">Forget the layout each feed remembers</string>
-    <string name="settings_delete_account_front_page_scrolled_position_summary">Forget where Home had been read up to</string>
-    <string name="settings_delete_account_resume_state_summary">Forget the screens and posts saved for Resume where I left off</string>
-    <string name="settings_delete_account_user_tags_summary">Forget the private tags put on other users</string>
-    <string name="delete_account_subreddits_confirmation">%1$s forgets which subreddits it is subscribed to and which of them are favourites. A signed-in account\'s list is Reddit\'s and comes back the next time subscriptions are refreshed; subreddits subscribed to while logged out are kept only in the app, and do not. Every other account keeps its own.</string>
-    <string name="delete_account_users_confirmation">%1$s forgets the users it follows and the users it has saved. Follows made while signed in are Reddit\'s and come back the next time subscriptions are refreshed; follows made while logged out, and saved users, are kept only in the app and do not. Every other account keeps its own.</string>
-    <string name="delete_account_sort_types_confirmation">%1$s forgets the sort order it has remembered for every feed. Every other account keeps its own.</string>
-    <string name="delete_account_post_layouts_confirmation">%1$s forgets the layout it has remembered for every feed. Every other account keeps its own.</string>
-    <string name="delete_account_front_page_scrolled_position_confirmation">%1$s forgets where it had been read up to in Home, so the feed opens at the top next time. Every other account keeps its own.</string>
-    <string name="delete_account_resume_state_confirmation">%1$s forgets the screens it had open and the posts cached to put them back, so the next launch opens on Home. The setting stays on and starts recording again from here. Every other account keeps its own.</string>
-    <string name="delete_account_read_posts_confirmation">%1$s forgets which posts it has read, so posts it has already seen stop being marked. Upvoted, downvoted, hidden and saved posts are left alone, and every other account keeps its own read history.</string>
-    <string name="delete_account_user_tags_confirmation">%1$s forgets every tag it has put on other users. Every other account keeps its own.</string>
     <string name="settings_device_title">Device</string>
     <string name="settings_device_summary">Foldable support, image decoding limit</string>
     <string name="settings_miscellaneous_title">Miscellaneous</string>
@@ -683,8 +651,6 @@
     <string name="settings_limit_history_size_helper">Minimum %1$d</string>
     <!-- One line, and the same shape before and after the count arrives: the row is the last in
          its group, and a summary that grows from nothing once measured moves the group's edge. -->
-    <string name="settings_read_posts_size_measuring">Size: … · Count: …</string>
-    <string name="settings_read_posts_size_summary">Size: %1$d KB · Count: %2$d</string>
     <string name="settings_mark_posts_as_read_after_voting_title">Mark Posts as Read After Voting</string>
     <string name="settings_mark_posts_as_read_on_scroll_title">Mark Posts as Read on Scroll</string>
     <string name="settings_hide_read_posts_automatically_title">Hide Read Posts Automatically</string>
@@ -1031,14 +997,6 @@
     <string name="override">Override</string>
 
 
-    <string name="delete_all_subreddits_success">Delete all subreddits successfully</string>
-    <string name="delete_all_users_success">Delete all users successfully</string>
-    <string name="delete_all_sort_types_success">Delete all sort types successfully</string>
-    <string name="delete_all_post_layouts_success">Delete all post layouts successfully</string>
-    <string name="delete_all_front_page_scrolled_positions_success">Delete all scrolled positions in front page successfully</string>
-    <string name="delete_resume_state_success">Resume data deleted</string>
-    <string name="delete_all_read_posts_success">Delete all read posts successfully</string>
-    <string name="delete_all_user_tags_success">User tags deleted</string>
     <string name="reset_all_settings_success">Reset all settings successfully</string>
     <string name="reset_all_settings_confirmation">Every account\'s settings and post and comment filters go back to the defaults, and so do the settings that belong to no account, such as the API keys, the download folders and the proxy. The security settings are left as they are.\n\nThere is no undo — a backup keeps a copy.</string>
 

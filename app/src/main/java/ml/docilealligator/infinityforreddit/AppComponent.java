@@ -95,7 +95,6 @@ import ml.docilealligator.infinityforreddit.services.DownloadRedditVideoService;
 import ml.docilealligator.infinityforreddit.services.EditProfileService;
 import ml.docilealligator.infinityforreddit.services.SubmitPostService;
 import ml.docilealligator.infinityforreddit.settings.APIKeysPreferenceFragment;
-import ml.docilealligator.infinityforreddit.settings.AccountSettingsManagementPreferenceFragment;
 import ml.docilealligator.infinityforreddit.settings.BackupAndRestorePreferenceFragment;
 import ml.docilealligator.infinityforreddit.settings.CommentPreferenceFragment;
 import ml.docilealligator.infinityforreddit.settings.CrashReportsFragment;
@@ -199,7 +198,6 @@ public interface AppComponent {
 
     void inject(MainPreferenceFragment mainPreferenceFragment);
 
-    void inject(AccountSettingsManagementPreferenceFragment accountSettingsManagementPreferenceFragment);
 
     void inject(AccountSavedThingActivity accountSavedThingActivity);
 

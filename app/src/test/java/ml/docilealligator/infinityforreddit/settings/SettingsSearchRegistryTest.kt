@@ -116,14 +116,6 @@ class SettingsSearchRegistryTest {
         assertEquals(context.getString(R.string.settings_secure_mode_summary), item.summary)
     }
 
-    /** Empty summaries exist in the XML and would otherwise match every query. */
-    @Test
-    fun treatsBlankSummaryAsAbsent() {
-        val item = itemTitled(R.string.settings_delete_read_posts_in_database_title)
-
-        assertNull(item.summary)
-    }
-
     /**
      * Preferences hidden until some other setting is on are revealed by setVisible() at runtime,
      * which the XML crawl cannot see -- indexing them would offer results that lead nowhere.

@@ -32,7 +32,6 @@ import ml.docilealligator.infinityforreddit.Infinity;
 import ml.docilealligator.infinityforreddit.R;
 import ml.docilealligator.infinityforreddit.account.Account;
 import ml.docilealligator.infinityforreddit.account.AccountScopedKeys;
-import ml.docilealligator.infinityforreddit.bottomsheetfragments.AccountChooserBottomSheetFragment;
 import ml.docilealligator.infinityforreddit.customtheme.CustomThemeWrapper;
 import ml.docilealligator.infinityforreddit.databinding.ActivitySettingsBinding;
 import ml.docilealligator.infinityforreddit.events.RecreateActivityEvent;
@@ -54,8 +53,7 @@ import org.greenrobot.eventbus.Subscribe;
 import org.greenrobot.eventbus.ThreadMode;
 
 public class SettingsActivity extends BaseActivity implements
-        PreferenceFragmentCompat.OnPreferenceStartFragmentCallback,
-        AccountChooserBottomSheetFragment.AccountChooserListener {
+        PreferenceFragmentCompat.OnPreferenceStartFragmentCallback {
 
     private static final String TITLE_STATE = "TS";
     /** The screens open above the settings root, by class name. See {@link #saveResumeState}. */
@@ -477,19 +475,6 @@ public class SettingsActivity extends BaseActivity implements
         binding.appbarLayoutSettingsActivity.setExpanded(true);
         setTitle(pref.getTitle());
         return true;
-    }
-
-    /**
-     * The account chooser reports to the activity hosting it, so pass the choice on to the settings
-     * screen that asked for it. One screen is showing at a time, which is what makes that
-     * unambiguous.
-     */
-    @Override
-    public void onAccountSelected(Account account) {
-        Fragment current = getSupportFragmentManager().findFragmentById(R.id.frame_layout_settings_activity);
-        if (current instanceof AccountChooserBottomSheetFragment.AccountChooserListener) {
-            ((AccountChooserBottomSheetFragment.AccountChooserListener) current).onAccountSelected(account);
-        }
     }
 
     @Override
