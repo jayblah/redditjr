@@ -2,6 +2,11 @@
 
 ---
 
+8.3.3.9.1.45 / 2026-12-04
+============
+**Removed**
+* Account Settings Management: copying another account's settings, resetting one account's settings, and the buttons that deleted one kind of stored data. To use one account's settings on another, back up and restore. Settings > Backup, restore and reset still resets everything
+
 8.3.3.9.1.44 / 2026-12-04
 ============
 **Added**

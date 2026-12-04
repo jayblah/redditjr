@@ -42,7 +42,6 @@ public class AccountChooserBottomSheetFragment extends LandscapeExpandedRoundedB
      * {@link ml.docilealligator.infinityforreddit.account.AccountDao} that lists accounts filters it
      * out, because it is a browsing mode rather than an account to choose.
      */
-    public static final String EXTRA_EXCLUDE_CURRENT_ACCOUNT = "EECA";
 
     @Inject
     RedditDataRoomDatabase redditDataRoomDatabase;
@@ -130,8 +129,7 @@ public class AccountChooserBottomSheetFragment extends LandscapeExpandedRoundedB
     }
 
     /**
-     * Fills the list, with every account or with every account but the one in use, per
-     * {@link #EXTRA_EXCLUDE_CURRENT_ACCOUNT}.
+     * Fills the list with every account.
      *
      * Reached from the biometric callback as well, which arrives whenever the fingerprint prompt
      * is answered -- possibly after the sheet has been dismissed or rotated away, at which point
@@ -145,13 +143,8 @@ public class AccountChooserBottomSheetFragment extends LandscapeExpandedRoundedB
         accountViewModel = new ViewModelProvider(this,
                 new AccountViewModel.Factory(executor, redditDataRoomDatabase)).get(AccountViewModel.class);
 
-        Bundle arguments = getArguments();
-        LiveData<List<Account>> accounts =
-                arguments != null && arguments.getBoolean(EXTRA_EXCLUDE_CURRENT_ACCOUNT, false)
-                        ? accountViewModel.getAccountsExceptCurrentAccountLiveData()
-                        : accountViewModel.getAllAccountsLiveData();
-
-        accounts.observe(getViewLifecycleOwner(), adapter::changeAccountsDataset);
+        accountViewModel.getAllAccountsLiveData()
+                .observe(getViewLifecycleOwner(), adapter::changeAccountsDataset);
     }
 
     @Override

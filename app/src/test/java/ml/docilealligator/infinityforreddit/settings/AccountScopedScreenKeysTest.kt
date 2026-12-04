@@ -43,24 +43,6 @@ class AccountScopedScreenKeysTest {
         "ThemedPreferenceCategory",
     )
 
-    /**
-     * Rows that carry a key but store nothing under it: they open a dialog or another activity, and
-     * the fragment finds them by key to hang a click listener on. Listed key by key rather than by
-     * widget type, because the same widget stores a value elsewhere on these same screens.
-     */
-    private val clickTargets = setOf(
-        "copy_settings_from_account",
-        "reset_account_settings",
-        "delete_account_subreddits",
-        "delete_account_users",
-        "delete_account_sort_types",
-        "delete_account_post_layouts",
-        "delete_account_front_page_scrolled_position",
-        "delete_account_resume_state",
-        "delete_account_read_posts",
-        "delete_account_user_tags",
-    )
-
     /** The screens under "This account" whose settings live in the default preferences file. */
     private val defaultFileScreens = listOf(
         R.xml.interface_preferences,
@@ -75,7 +57,6 @@ class AccountScopedScreenKeysTest {
         R.xml.comment_swipe_action_preferences,
         R.xml.sort_type_preferences,
         R.xml.miscellaneous_preferences,
-        R.xml.account_settings_management_preferences,
     )
 
     /** The per-account screens that name a file of their own, every key in which is scoped. */
@@ -143,9 +124,7 @@ class AccountScopedScreenKeysTest {
 
     @Test
     fun `the screens really do declare rows`() {
-        // Guards the tests above against passing because the XML was read as empty. Counted before
-        // the click targets are dropped: Account Settings Management is ten actions and no setting,
-        // which is a screen read correctly, not a screen read as nothing.
+        // Guards the tests above against passing because the XML was read as empty.
         for (screen in defaultFileScreens + ownFileScreens.keys) {
             if (keyedRowsIn(screen).isEmpty()) {
                 throw AssertionError("no keyed preferences read from ${context.resources.getResourceEntryName(screen)}")
@@ -224,11 +203,11 @@ class AccountScopedScreenKeysTest {
 
     /** The keys of the preferences in [screen] that store a value. */
     private fun valueKeysIn(screen: Int): List<String> =
-        keyedRowsIn(screen).filterNot { it in clickTargets }
+        keyedRowsIn(screen)
 
     /**
      * Every key on [screen] that is a row rather than a group or a link to another screen -- the
-     * ones that store a value, plus the [clickTargets] that only look as though they do.
+     * ones that store a value.
      */
     private fun keyedRowsIn(screen: Int): List<String> {
         val keys = mutableListOf<String>()

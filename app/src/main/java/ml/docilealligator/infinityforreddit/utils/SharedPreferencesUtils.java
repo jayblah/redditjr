@@ -147,16 +147,6 @@ public class SharedPreferencesUtils {
     public static final String SHOW_COMMENT_TOP_PADDING = "show_comment_top_padding";
     public static final String SHOW_ABSOLUTE_NUMBER_OF_VOTES = "show_absolute_number_of_votes";
     public static final String RESET_ALL_SETTINGS = "reset_all_settings";
-    public static final String COPY_SETTINGS_FROM_ACCOUNT = "copy_settings_from_account";
-    public static final String RESET_ACCOUNT_SETTINGS = "reset_account_settings";
-    public static final String DELETE_ACCOUNT_SUBREDDITS = "delete_account_subreddits";
-    public static final String DELETE_ACCOUNT_USERS = "delete_account_users";
-    public static final String DELETE_ACCOUNT_SORT_TYPES = "delete_account_sort_types";
-    public static final String DELETE_ACCOUNT_POST_LAYOUTS = "delete_account_post_layouts";
-    public static final String DELETE_ACCOUNT_FRONT_PAGE_SCROLLED_POSITION = "delete_account_front_page_scrolled_position";
-    public static final String DELETE_ACCOUNT_RESUME_STATE = "delete_account_resume_state";
-    public static final String DELETE_ACCOUNT_READ_POSTS = "delete_account_read_posts";
-    public static final String DELETE_ACCOUNT_USER_TAGS = "delete_account_user_tags";
     public static final String IMAGE_DOWNLOAD_LOCATION = "image_download_location";
     public static final String GIF_DOWNLOAD_LOCATION = "gif_download_location";
     public static final String VIDEO_DOWNLOAD_LOCATION = "video_download_location";

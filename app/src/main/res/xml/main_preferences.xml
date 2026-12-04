@@ -104,14 +104,9 @@
         app:title="@string/settings_miscellaneous_title"
         app:summary="@string/settings_miscellaneous_summary"
         app:fragment="ml.docilealligator.infinityforreddit.settings.MiscellaneousPreferenceFragment"
-        app:top="true" />
-
-    <ml.docilealligator.infinityforreddit.customviews.preference.ThemedPreferenceWithBackground
-        app:icon="@drawable/ic_settings_day_night_24dp"
-        app:title="@string/settings_account_settings_management_title"
-        app:summary="@string/settings_account_settings_management_summary"
-        app:fragment="ml.docilealligator.infinityforreddit.settings.AccountSettingsManagementPreferenceFragment"
+        app:top="true"
         app:bottom="true" />
+
 
     <ml.docilealligator.infinityforreddit.customviews.preference.ThemedPreferenceCategory
         app:title="@string/settings_group_global" />
