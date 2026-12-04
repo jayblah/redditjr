@@ -58,6 +58,7 @@ object AccountScopedKeys {
         "long_press_to_hide_toolbar_in_compact_layout",
         "post_compact_layout_toolbar_hidden_by_default",
         "swipe_vertically_through_gallery",
+        "tap_to_change_gallery_item",
 
         // Interface.
         "main_activity_fab_action", "other_activities_fab_action",

@@ -37,4 +37,15 @@ object GallerySwipe {
             Direction.DOWN -> Action.NONE
         }
     }
+
+    /**
+     * What a tap does with Tap to Change Item on: the left half of the screen goes back and the
+     * right half goes forward. At either end it does nothing, so the tap is left for the item.
+     */
+    @JvmStatic
+    fun tapAction(x: Float, width: Float, page: Int, count: Int): Action = when {
+        width <= 0f -> Action.NONE
+        x < width / 2 -> if (page > 0) Action.PREVIOUS else Action.NONE
+        else -> if (page < count - 1) Action.NEXT else Action.NONE
+    }
 }
