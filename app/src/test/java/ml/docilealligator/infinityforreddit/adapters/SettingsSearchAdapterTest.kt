@@ -104,4 +104,29 @@ class SettingsSearchAdapterTest {
         adapter.filter("lock")
         assertEquals(padded, adapter.itemCount)
     }
+
+    @Test
+    fun anEmptyQueryPutsWhatWasOpenedBeforeFirst() {
+        val items = SettingsSearchRegistry.getInstance().items
+        val first = items[items.size - 1]
+        val second = items[items.size / 2]
+        adapter.setRecent(listOf(first.id, second.id))
+
+        adapter.filter("")
+
+        assertEquals(listOf(first, second), adapter.filteredItems.take(2))
+        assertEquals(items.size, adapter.itemCount)
+    }
+
+    @Test
+    fun aQueryRanksWhatWasOpenedBeforeAboveTheRestOfItsGroup() {
+        adapter.filter("post")
+        val titleMatches = adapter.filteredItems.filter { it.titleLower.contains("post") }
+        val last = titleMatches.last()
+        adapter.setRecent(listOf(last.id))
+
+        adapter.filter("post")
+
+        assertEquals(last, adapter.filteredItems.first())
+    }
 }

@@ -2,6 +2,11 @@
 
 ---
 
+8.3.3.9.1.47 / 2026-12-04
+============
+**Added**
+* Settings search remembers the settings you open from it. With nothing typed, those come first, most recent first, and when you type they rank above the other matches
+
 8.3.3.9.1.46 / 2026-12-04
 ============
 **Fixed**

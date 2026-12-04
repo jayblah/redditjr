@@ -28,6 +28,10 @@ public class SettingsSearchItem {
      * so a query of "i" would stop matching titles containing "I".
      */
     public final String searchHaystack;
+    /**
+     * Names this row the same way in every language and every run, for {@link SettingsSearchHistory}.
+     */
+    public final String id;
     /** Lowercased title, so filtering can rank title matches without refolding per keystroke. */
     public final String titleLower;
 
@@ -41,6 +45,7 @@ public class SettingsSearchItem {
         this.fragmentClass = fragmentClass;
         this.fragmentTitle = fragmentTitle;
 
+        this.id = fragmentClass.getName() + "#" + (key == null ? "" : key);
         this.titleLower = title.toLowerCase(Locale.ROOT);
         StringBuilder haystack = new StringBuilder(title);
         if (summary != null) {
