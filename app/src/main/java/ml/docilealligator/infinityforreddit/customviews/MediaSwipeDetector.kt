@@ -31,11 +31,20 @@ class MediaSwipeDetector(
         fun onSwipe(direction: Direction)
     }
 
+    /** Called with the raw x of a tap on the media itself; return true if it was used. */
+    fun interface TapListener {
+        fun onTap(rawX: Float): Boolean
+    }
+
+    /** When set, a short press that barely moves is offered here before it reaches the views. */
+    var tapListener: TapListener? = null
+
     private var startX = 0f
     private var startY = 0f
     private var tracking = false
 
-    fun onTouchEvent(event: MotionEvent) {
+    /** Returns true when the event ended a tap that [tapListener] used: the views should not see it. */
+    fun onTouchEvent(event: MotionEvent): Boolean {
         when (event.actionMasked) {
             MotionEvent.ACTION_DOWN -> {
                 startX = event.rawX
@@ -45,13 +54,36 @@ class MediaSwipeDetector(
             }
             MotionEvent.ACTION_POINTER_DOWN, MotionEvent.ACTION_CANCEL -> tracking = false
             MotionEvent.ACTION_UP -> {
-                if (!tracking) return
+                if (!tracking) return false
                 tracking = false
-                if (event.eventTime - event.downTime > MAX_DURATION_MS) return
-                val minimum = MIN_DISTANCE_DP * root().resources.displayMetrics.density
-                directionOf(event.rawX - startX, event.rawY - startY, minimum)?.let { listener.onSwipe(it) }
+                if (event.eventTime - event.downTime > MAX_DURATION_MS) return false
+                val density = root().resources.displayMetrics.density
+                val dx = event.rawX - startX
+                val dy = event.rawY - startY
+                val slop = TAP_SLOP_DP * density
+                if (abs(dx) <= slop && abs(dy) <= slop) {
+                    return event.eventTime - event.downTime <= TAP_MAX_MS &&
+                        !onControl(root(), startX.toInt(), startY.toInt()) &&
+                        tapListener?.onTap(event.rawX) == true
+                }
+                directionOf(dx, dy, MIN_DISTANCE_DP * density)?.let { listener.onSwipe(it) }
             }
         }
+        return false
+    }
+
+    /** Whether the deepest clickable view under the finger is a control rather than the media. */
+    private fun onControl(view: View, x: Int, y: Int): Boolean {
+        val bounds = Rect()
+        if (!view.isShown || !view.getGlobalVisibleRect(bounds) || !bounds.contains(x, y)) return false
+        if (view is ViewGroup) {
+            for (i in view.childCount - 1 downTo 0) {
+                if (onControl(view.getChildAt(i), x, y)) return true
+            }
+        }
+        if (!view.isClickable) return false
+        return !(view is SubsamplingScaleImageView || view is ZoomableGifImageView ||
+            view.javaClass.name.startsWith("androidx.media3.ui.PlayerView"))
     }
 
     /** Whether the view under the finger needs the drag for itself. */
@@ -72,6 +104,8 @@ class MediaSwipeDetector(
     companion object {
         private const val MIN_DISTANCE_DP = 80
         private const val MAX_DURATION_MS = 800
+        private const val TAP_SLOP_DP = 12
+        private const val TAP_MAX_MS = 300
         private const val ZOOMED = 1.05f
 
         /** The direction of a drag, or null for one too short or too diagonal to mean anything. */

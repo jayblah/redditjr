@@ -156,4 +156,10 @@
         app:summary="@string/settings_gallery_vertical_swipe_summary"
         app:title="@string/settings_gallery_vertical_swipe_title" />
 
+    <ml.docilealligator.infinityforreddit.customviews.preference.ThemedSwitchPreference
+        app:defaultValue="false"
+        app:key="tap_to_change_gallery_item"
+        app:summary="@string/settings_gallery_tap_summary"
+        app:title="@string/settings_gallery_tap_title" />
+
 </PreferenceScreen>

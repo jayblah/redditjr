@@ -213,12 +213,36 @@ public class ViewRedditGalleryActivity extends AppCompatActivity
             binding.haulerViewViewRedditGalleryActivity.setDragEnabled(false);
         }
 
+        if (sharedPreferences.getBoolean(SharedPreferencesUtils.GALLERY_TAP_TO_CHANGE, false)) {
+            swipeDetector.setTapListener(this::onMediaTap);
+        }
+
         setupViewPager(savedInstanceState);
+    }
+
+    private boolean onMediaTap(float rawX) {
+        int page = binding.viewPagerViewRedditGalleryActivity.getCurrentItem();
+        float width = getWindow().getDecorView().getWidth();
+        switch (GallerySwipe.tapAction(rawX, width, page, gallery.size())) {
+            case NEXT:
+                binding.viewPagerViewRedditGalleryActivity.setCurrentItem(page + 1, true);
+                return true;
+            case PREVIOUS:
+                binding.viewPagerViewRedditGalleryActivity.setCurrentItem(page - 1, true);
+                return true;
+            default:
+                return false;
+        }
     }
 
     @Override
     public boolean dispatchTouchEvent(MotionEvent ev) {
-        swipeDetector.onTouchEvent(ev);
+        if (swipeDetector.onTouchEvent(ev)) {
+            // A tap that changed the item: the views get a cancel instead of the lift.
+            ev.setAction(MotionEvent.ACTION_CANCEL);
+            super.dispatchTouchEvent(ev);
+            return true;
+        }
         return super.dispatchTouchEvent(ev);
     }
 

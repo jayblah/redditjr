@@ -274,6 +274,7 @@ public class SharedPreferencesUtils {
     public static final String HIDE_POST_TYPE_INDICATOR = "hide_post_type_indicator";
     public static final String HIDE_IMAGE_COUNT_IN_GALLERY = "hide_image_count_in_gallery";
     public static final String GALLERY_VERTICAL_SWIPE = "swipe_vertically_through_gallery";
+    public static final String GALLERY_TAP_TO_CHANGE = "tap_to_change_gallery_item";
     public static final String HIDE_POST_FLAIR = "hide_post_flair";
     public static final String HIDE_SUBREDDIT_AND_USER_PREFIX = "hide_subreddit_and_user_prefix";
     public static final String HIDE_THE_NUMBER_OF_VOTES = "hide_the_number_of_votes";

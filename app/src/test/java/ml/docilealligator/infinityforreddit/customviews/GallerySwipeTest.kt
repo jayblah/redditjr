@@ -70,4 +70,16 @@ class GallerySwipeTest {
         assertEquals(Action.COMMENTS, sideways(Direction.UP, dragDismisses = false))
         assertEquals(Action.NONE, sideways(Direction.DOWN, dragDismisses = false))
     }
+
+    @Test
+    fun tapLeftGoesBackAndRightGoesOn() {
+        assertEquals(Action.PREVIOUS, GallerySwipe.tapAction(100f, 1000f, 2, 5))
+        assertEquals(Action.NEXT, GallerySwipe.tapAction(900f, 1000f, 2, 5))
+    }
+
+    @Test
+    fun tapDoesNothingPastEitherEnd() {
+        assertEquals(Action.NONE, GallerySwipe.tapAction(100f, 1000f, 0, 5))
+        assertEquals(Action.NONE, GallerySwipe.tapAction(900f, 1000f, 4, 5))
+    }
 }

@@ -37,6 +37,7 @@ import ml.docilealligator.infinityforreddit.R;
 import ml.docilealligator.infinityforreddit.SetAsWallpaperCallback;
 import ml.docilealligator.infinityforreddit.WallpaperSetter;
 import ml.docilealligator.infinityforreddit.apis.ImgurAPI;
+import ml.docilealligator.infinityforreddit.customviews.GallerySwipe;
 import ml.docilealligator.infinityforreddit.customviews.MediaSwipeDetector;
 import ml.docilealligator.infinityforreddit.databinding.ActivityViewImgurMediaBinding;
 import ml.docilealligator.infinityforreddit.font.TextSize;
@@ -133,6 +134,10 @@ public class ViewImgurMediaActivity extends AppCompatActivity
         super.onCreate(savedInstanceState);
 
         ((Infinity) getApplication()).getAppComponent().inject(this);
+
+        if (sharedPreferences.getBoolean(SharedPreferencesUtils.GALLERY_TAP_TO_CHANGE, false)) {
+            swipeDetector.setTapListener(this::onMediaTap);
+        }
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
             getWindow().setDecorFitsSystemWindows(false);
@@ -436,12 +441,36 @@ public class ViewImgurMediaActivity extends AppCompatActivity
 
     @Override
     public boolean dispatchTouchEvent(MotionEvent ev) {
-        swipeDetector.onTouchEvent(ev);
+        if (swipeDetector.onTouchEvent(ev)) {
+            // A tap that changed the item: the views get a cancel instead of the lift.
+            ev.setAction(MotionEvent.ACTION_CANCEL);
+            super.dispatchTouchEvent(ev);
+            return true;
+        }
         return super.dispatchTouchEvent(ev);
     }
 
     private void noteSwipeStart() {
         swipeAtStart = binding.viewPagerViewImgurMediaActivity.getCurrentItem() == 0;
+    }
+
+    private boolean onMediaTap(float rawX) {
+        ArrayList<ImgurMedia> images = mImages;
+        if (images == null) {
+            return false;
+        }
+        int page = binding.viewPagerViewImgurMediaActivity.getCurrentItem();
+        float width = getWindow().getDecorView().getWidth();
+        switch (GallerySwipe.tapAction(rawX, width, page, images.size())) {
+            case NEXT:
+                binding.viewPagerViewImgurMediaActivity.setCurrentItem(page + 1, true);
+                return true;
+            case PREVIOUS:
+                binding.viewPagerViewImgurMediaActivity.setCurrentItem(page - 1, true);
+                return true;
+            default:
+                return false;
+        }
     }
 
     /** A swipe right with nothing before the current item closes the album. */

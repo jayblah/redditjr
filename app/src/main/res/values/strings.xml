@@ -913,6 +913,8 @@
     <string name="post_layout_media_focused">Media Focused</string>
     <string name="settings_category_gallery_viewer_title">Gallery Viewer</string>
     <string name="settings_gallery_vertical_swipe_title">Swipe Up and Down Through a Gallery</string>
+    <string name="settings_gallery_tap_title">Tap to Change Item</string>
+    <string name="settings_gallery_tap_summary">Tap the left side of the screen for the previous item and the right side for the next one. Tapping no longer shows or hides the toolbar</string>
     <string name="settings_gallery_vertical_swipe_summary">Swipe up for the next image and down for the previous one. Swipe left on any image, or up on the last one, to open the comments. Swipe right to close the gallery</string>
 
     <string name="elapsed_time_just_now">Just Now</string>

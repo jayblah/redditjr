@@ -2,6 +2,11 @@
 
 ---
 
+8.3.3.9.1.43 / 2026-12-04
+============
+**Added**
+* Settings > Post > Gallery Viewer > Tap to Change Item: tap the left side of a gallery for the previous item and the right side for the next one
+
 8.3.3.9.1.40 / 2026-11-30
 ============
 **Added**
