@@ -28,11 +28,9 @@ import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentManager;
 import androidx.fragment.app.FragmentStatePagerAdapter;
 import androidx.lifecycle.ViewModelProvider;
-import app.futured.hauler.DragDirection;
 import com.google.gson.Gson;
-import ml.docilealligator.infinityforreddit.customviews.GallerySwipe;
 import ml.docilealligator.infinityforreddit.fragments.ToolbarStateFollower;
-import ml.docilealligator.infinityforreddit.utils.MediaClose;
+import ml.docilealligator.infinityforreddit.customviews.MediaGestures;
 import ml.docilealligator.infinityforreddit.customviews.MediaSwipeDetector;
 import ml.docilealligator.infinityforreddit.font.TextSize;
 import ml.docilealligator.infinityforreddit.utils.PostComments;
@@ -55,6 +53,7 @@ import ml.docilealligator.infinityforreddit.resume.Restorable;
 import ml.docilealligator.infinityforreddit.resume.ResumeLaunchExtras;
 import ml.docilealligator.infinityforreddit.resume.ResumeState;
 import ml.docilealligator.infinityforreddit.services.DownloadMediaService;
+import ml.docilealligator.infinityforreddit.utils.MediaSystemUi;
 import ml.docilealligator.infinityforreddit.utils.SharedPreferencesUtils;
 import ml.docilealligator.infinityforreddit.utils.Utils;
 import ml.docilealligator.infinityforreddit.viewmodels.ViewGalleryViewModel;
@@ -93,15 +92,7 @@ public class ViewRedditGalleryActivity extends AppCompatActivity
     // extras, so this needs no network of its own.
     private int resumePage = -1;
     private final MediaSwipeDetector swipeDetector = new MediaSwipeDetector(
-            () -> getWindow().getDecorView(), this::noteSwipeStart, this::onMediaSwipe);
-    // Settings > Post > Gallery Viewer: up and down change the item instead of sideways.
-    private boolean verticalSwipe;
-    // Whether dragging the pager up or down is handled by the view that drags the screen away.
-    private boolean haulerDismisses;
-    // Where the pager stood when a finger went down. By the time it lifts, the swipe itself may have
-    // paged, and arriving at an end must not count as going past it.
-    private boolean swipeAtStart;
-    private boolean swipeAtEnd;
+            () -> getWindow().getDecorView(), null, this::onMediaSwipe);
     private ActivityViewRedditGalleryBinding binding;
     ViewGalleryViewModel viewGalleryViewModel;
 
@@ -155,8 +146,7 @@ public class ViewRedditGalleryActivity extends AppCompatActivity
 
         binding = ActivityViewRedditGalleryBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
-        MediaClose.bind(this, sharedPreferences);
-        MediaClose.setShown(this, !isActionBarHidden);
+        MediaSystemUi.apply(getWindow().getDecorView(), isActionBarHidden);
 
         EventBus.getDefault().register(this);
 
@@ -166,7 +156,7 @@ public class ViewRedditGalleryActivity extends AppCompatActivity
             @NonNull
             @Override
             public WindowInsetsCompat onApplyWindowInsets(@NonNull View v, @NonNull WindowInsetsCompat insets) {
-                Insets allInsets = Utils.getInsets(insets, false, false);
+                Insets allInsets = MediaSystemUi.stableInsets(insets);
 
                 viewGalleryViewModel.setInsets(allInsets);
                 return WindowInsetsCompat.CONSUMED;
@@ -201,41 +191,14 @@ public class ViewRedditGalleryActivity extends AppCompatActivity
         subredditName = post.getSubredditName();
         isNsfw = post.isNSFW();
 
-        // Settings > Post > Gallery Viewer.
-        verticalSwipe = sharedPreferences.getBoolean(SharedPreferencesUtils.GALLERY_VERTICAL_SWIPE, false);
-        binding.viewPagerViewRedditGalleryActivity.setVertical(verticalSwipe);
-        if (!verticalSwipe && sharedPreferences.getBoolean(SharedPreferencesUtils.SWIPE_VERTICALLY_TO_GO_BACK_FROM_MEDIA, true)) {
-            haulerDismisses = true;
-            binding.haulerViewViewRedditGalleryActivity.setOnDragDismissedListener(dragDirection -> {
-                if (dragDirection == DragDirection.UP) {
-                    showComments();
-                } else {
-                    finish();
-                    overridePendingTransition(0, R.anim.slide_out_down);
-                }
-            });
-        } else {
-            // Also with vertical swiping, where an up or down drag changes the item.
-            binding.haulerViewViewRedditGalleryActivity.setDragEnabled(false);
-        }
-
-        if (sharedPreferences.getBoolean(SharedPreferencesUtils.GALLERY_TAP_TO_CHANGE, false)) {
-            swipeDetector.setTapListener(this::onMediaTap);
-        }
+        swipeDetector.setTapListener(this::onMediaTap);
 
         setupViewPager(savedInstanceState);
     }
 
-    private boolean onMediaTap(float rawX) {
-        return GallerySwipe.tapPage(binding.viewPagerViewRedditGalleryActivity, rawX,
-                getWindow().getDecorView().getWidth(), gallery.size(), true, action -> {
-                    if (action == GallerySwipe.Action.CLOSE) {
-                        MediaClose.close(this);
-                    } else {
-                        showComments();
-                    }
-                    return kotlin.Unit.INSTANCE;
-                });
+    private boolean onMediaTap(float rawX, float rawY) {
+        return MediaGestures.onTap(this, binding.viewPagerViewRedditGalleryActivity, rawX,
+                gallery.size(), true, this::showComments);
     }
 
     @Override
@@ -243,33 +206,8 @@ public class ViewRedditGalleryActivity extends AppCompatActivity
         return swipeDetector.dispatch(ev, super::dispatchTouchEvent);
     }
 
-    private void noteSwipeStart() {
-        int page = binding.viewPagerViewRedditGalleryActivity.getCurrentItem();
-        swipeAtStart = page == 0;
-        swipeAtEnd = page == gallery.size() - 1;
-    }
-
     private void onMediaSwipe(MediaSwipeDetector.Direction direction) {
-        if (isFinishing()) {
-            return;
-        }
-        int page = binding.viewPagerViewRedditGalleryActivity.getCurrentItem();
-        switch (GallerySwipe.actionFor(direction, verticalSwipe, swipeAtStart, swipeAtEnd, haulerDismisses)) {
-            case NEXT:
-                binding.viewPagerViewRedditGalleryActivity.setCurrentItem(page + 1, true);
-                break;
-            case PREVIOUS:
-                binding.viewPagerViewRedditGalleryActivity.setCurrentItem(page - 1, true);
-                break;
-            case CLOSE:
-                MediaClose.close(this);
-                break;
-            case COMMENTS:
-                showComments();
-                break;
-            case NONE:
-                break;
-        }
+        MediaGestures.onSwipe(this, direction, true, this::showComments);
     }
 
     private void showComments() {
@@ -452,7 +390,7 @@ public class ViewRedditGalleryActivity extends AppCompatActivity
 
     public void setActionBarHidden(boolean isActionBarHidden) {
         this.isActionBarHidden = isActionBarHidden;
-        MediaClose.setShown(this, !isActionBarHidden);
+        MediaSystemUi.apply(getWindow().getDecorView(), isActionBarHidden);
         ToolbarStateFollower.applyToAll(getSupportFragmentManager());
     }
 

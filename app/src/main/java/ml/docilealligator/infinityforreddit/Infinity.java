@@ -35,7 +35,6 @@ import ml.docilealligator.infinityforreddit.postfilter.PostFilterBlockRecorder;
 import ml.docilealligator.infinityforreddit.randomsubreddit.RandomSubredditRepository;
 import ml.docilealligator.infinityforreddit.reminder.ReminderManager;
 import ml.docilealligator.infinityforreddit.resume.ResumeState;
-import ml.docilealligator.infinityforreddit.update.UpdateUi;
 import ml.docilealligator.infinityforreddit.user.UserTags;
 import ml.docilealligator.infinityforreddit.utils.APIUtils;
 import ml.docilealligator.infinityforreddit.utils.SharedPreferencesUtils;
@@ -212,7 +211,6 @@ public class Infinity extends Application implements DefaultLifecycleObserver {
                 // The stack has settled with this screen on top. onActivityPaused below records
                 // it one transition too early to be right on its own; see onActivityResumed.
                 ResumeState.onActivityResumed(Infinity.this);
-                UpdateUi.onActivityResumed(activity);
             }
 
             @Override
@@ -317,7 +315,6 @@ public class Infinity extends Application implements DefaultLifecycleObserver {
     @Override
     public void onStart(@NonNull LifecycleOwner owner) {
         canStartLockScreenActivity = true;
-        UpdateUi.appOpened();
 
         // Opportunistic and cheap: the cadence inside decides whether anything is actually
         // fetched, and a list a few days stale still picks, because every pick is validated

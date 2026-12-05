@@ -31,9 +31,9 @@ class MediaSwipeDetector(
         fun onSwipe(direction: Direction)
     }
 
-    /** Called with the raw x of a tap on the media itself; return true if it was used. */
+    /** Called with where a tap on the media itself landed, in screen pixels; return true if it was used. */
     fun interface TapListener {
-        fun onTap(rawX: Float): Boolean
+        fun onTap(rawX: Float, rawY: Float): Boolean
     }
 
     /** When set, a short press that barely moves is offered here before it reaches the views. */
@@ -78,7 +78,7 @@ class MediaSwipeDetector(
                 if (abs(dx) <= slop && abs(dy) <= slop) {
                     return event.eventTime - event.downTime <= TAP_MAX_MS &&
                         !onControl(root(), startX.toInt(), startY.toInt()) &&
-                        tapListener?.onTap(event.rawX) == true
+                        tapListener?.onTap(event.rawX, event.rawY) == true
                 }
                 directionOf(dx, dy, MIN_DISTANCE_DP * density)?.let { listener.onSwipe(it) }
             }
@@ -107,7 +107,7 @@ class MediaSwipeDetector(
         if (!view.isShown || !view.getGlobalVisibleRect(bounds) || !bounds.contains(x, y)) {
             return false
         }
-        if (view is DefaultTimeBar || view is MovableFloatingActionButton) return true
+        if (view is DefaultTimeBar) return true
         if (view is SubsamplingScaleImageView) {
             return view.isReady && view.scale > view.minScale * ZOOMED
         }

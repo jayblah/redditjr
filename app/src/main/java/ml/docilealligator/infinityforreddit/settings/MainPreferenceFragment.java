@@ -62,7 +62,7 @@ public class MainPreferenceFragment extends ThemedPreferenceFragmentCompat {
         Preference checkForUpdatesPreference = findPreference("check_for_updates");
         if (checkForUpdatesPreference != null) {
             checkForUpdatesPreference.setOnPreferenceClickListener(preference -> {
-                ml.docilealligator.infinityforreddit.update.UpdateUi.check(mActivity, true);
+                ml.docilealligator.infinityforreddit.update.UpdateUi.check(mActivity);
                 return true;
             });
         }

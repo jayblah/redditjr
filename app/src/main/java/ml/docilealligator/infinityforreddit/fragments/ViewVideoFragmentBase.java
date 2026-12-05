@@ -54,7 +54,6 @@ import ml.docilealligator.infinityforreddit.Infinity;
 import ml.docilealligator.infinityforreddit.R;
 import ml.docilealligator.infinityforreddit.AppComponent;
 import ml.docilealligator.infinityforreddit.bottomsheetfragments.PlaybackSpeedBottomSheetFragment;
-import ml.docilealligator.infinityforreddit.utils.MediaSystemUi;
 import ml.docilealligator.infinityforreddit.utils.APIUtils;
 import ml.docilealligator.infinityforreddit.utils.RotateButton;
 import ml.docilealligator.infinityforreddit.utils.SharedPreferencesUtils;
@@ -142,14 +141,10 @@ public abstract class ViewVideoFragmentBase extends Fragment implements ToolbarS
         binding.getPlayerView().setControllerVisibilityListener((PlayerView.ControllerVisibilityListener) visibility -> {
             switch (visibility) {
                 case View.GONE:
-                    MediaSystemUi.apply(activity.getWindow().getDecorView(), true);
                     setActionBarHidden(true);
-                    binding.getBottomAppBar().setVisibility(View.GONE);
                     break;
                 case View.VISIBLE:
-                    MediaSystemUi.apply(activity.getWindow().getDecorView(), false);
                     setActionBarHidden(false);
-                    binding.getBottomAppBar().setVisibility(View.VISIBLE);
             }
         });
 
@@ -458,7 +453,6 @@ public abstract class ViewVideoFragmentBase extends Fragment implements ToolbarS
         }
         // Whether the bars are hidden is the screen's, not this page's: a page set up while the
         // reader had them hidden, or shown, has to follow what they did on another page.
-        MediaSystemUi.apply(activity.getWindow().getDecorView(), isActionBarHidden());
         applyToolbarState();
     }
 

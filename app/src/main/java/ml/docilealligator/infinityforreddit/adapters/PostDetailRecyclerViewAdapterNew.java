@@ -563,6 +563,7 @@ public class PostDetailRecyclerViewAdapterNew extends RecyclerView.Adapter<Recyc
                         if (mPost != null) {
                             intent.putExtra(ViewVideoActivity.EXTRA_IS_NSFW, mPost.isNSFW());
                             intent.putExtra(ViewVideoActivity.EXTRA_POST, mPost);
+                            intent.putExtra(PostComments.EXTRA_OPENED_FROM_POST, true);
                         }
                         if (postTitle != null && !postTitle.isEmpty()) {
                             intent.putExtra(ViewVideoActivity.EXTRA_POST_TITLE, postTitle);
@@ -1779,6 +1780,7 @@ public class PostDetailRecyclerViewAdapterNew extends RecyclerView.Adapter<Recyc
                     intent.putExtra(ViewVideoActivity.EXTRA_VIDEO_DOWNLOAD_URL, post.getVideoDownloadUrl());
                 }
                 intent.putExtra(ViewVideoActivity.EXTRA_POST, post);
+                intent.putExtra(PostComments.EXTRA_OPENED_FROM_POST, true);
                 if (videoProgress > 0) {
                     intent.putExtra(ViewVideoActivity.EXTRA_PROGRESS_SECONDS, videoProgress);
                 }
@@ -1813,6 +1815,7 @@ public class PostDetailRecyclerViewAdapterNew extends RecyclerView.Adapter<Recyc
                     intent.putExtra(ViewVideoActivity.EXTRA_ID, post.getId());
                     intent.putExtra(ViewVideoActivity.EXTRA_VIDEO_DOWNLOAD_URL, post.getMp4Variant());
                     intent.putExtra(ViewVideoActivity.EXTRA_POST, post);
+                    intent.putExtra(PostComments.EXTRA_OPENED_FROM_POST, true);
                     intent.putExtra(ViewVideoActivity.EXTRA_IS_NSFW, post.isNSFW());
                     mActivity.startActivity(intent);
                 } else {

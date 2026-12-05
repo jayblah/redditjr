@@ -451,7 +451,6 @@ Tekrar denemek için tıklayın."</string>
     <string name="settings_swap_tap_and_long_title">"Yorumlarda Dokunmayı ve Uzun Dokunmayı Değiştirme"</string>
     <string name="settings_swipe_to_go_back_title">"Geri Dönmek İçin Sağa Kaydır"</string>
     <string name="settings_swipe_to_go_back_summary">"Tüm Sayfalara Uygulanamaz"</string>
-    <string name="settings_swipe_vertically_to_go_back_from_media_title">"Resim ve Gif'ten Geri Dönmek İçin Dikey Kaydır"</string>
     <string name="settings_lock_jump_to_next_top_level_comment_button_title">"Bir Sonraki En İyi Yorumlar Düğmesine Geçmeyi Kilitle"</string>
     <string name="settings_lock_toolbar_title">"Araç Çubuğunu Kilitle"</string>
     <string name="settings_swipe_up_to_hide_jump_to_next_top_level_comment_button_title">"Gizlemek İçin Yukarı Kaydır ve Sonraki En İyi Yorumlar Düğmesine Git"</string>

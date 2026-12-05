@@ -4,10 +4,8 @@ import android.content.Context;
 import android.content.SharedPreferences;
 import android.os.Handler;
 import android.os.Looper;
-import android.os.SystemClock;
 import android.util.AttributeSet;
 import android.view.Display;
-import android.view.HapticFeedbackConstants;
 import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
@@ -17,40 +15,8 @@ import com.google.android.material.floatingactionbutton.FloatingActionButton;
 import ml.docilealligator.infinityforreddit.customviews.slidr.widget.SliderPanel;
 import ml.docilealligator.infinityforreddit.utils.SharedPreferencesUtils;
 
-/**
- * A floating action button that can be moved. Where it has been left is kept, once for each
- * orientation, under the keys of its [PositionKeys].
- *
- * It moves in one of two ways. By default a press that drags far enough carries it along, and a
- * long press runs its long-click action as well. With {@link #setHoldToDrag} a quick tap clicks it
- * and nothing else does: holding it for a moment lifts it, and it then follows the finger until
- * the finger leaves the screen.
- */
 public class MovableFloatingActionButton extends FloatingActionButton implements View.OnTouchListener {
     private final static float CLICK_DRAG_TOLERANCE = 50;
-    private final static long HOLD_MS = 300;
-
-    /** The preference keys a button keeps its position under. */
-    public interface PositionKeys {
-        String x(@Nullable Display display, boolean portrait);
-
-        String y(@Nullable Display display, boolean portrait);
-    }
-
-    private static final PositionKeys POST_DETAIL_KEYS = new PositionKeys() {
-        @Override
-        public String x(@Nullable Display display, boolean portrait) {
-            return portrait ? SharedPreferencesUtils.getPostDetailFabPortraitX(display)
-                    : SharedPreferencesUtils.getPostDetailFabLandscapeX(display);
-        }
-
-        @Override
-        public String y(@Nullable Display display, boolean portrait) {
-            return portrait ? SharedPreferencesUtils.getPostDetailFabPortraitY(display)
-                    : SharedPreferencesUtils.getPostDetailFabLandscapeY(display);
-        }
-    };
-
     private long downTime = 0;
     private boolean moved = false;
     private boolean longClicked = false;
@@ -63,19 +29,8 @@ public class MovableFloatingActionButton extends FloatingActionButton implements
     @Nullable
     private SharedPreferences postDetailsSharedPreferences;
     private boolean portrait;
-    private PositionKeys positionKeys = POST_DETAIL_KEYS;
     @Nullable
     private SliderPanel sliderPanel;
-
-    private boolean holdToDrag;
-    /** Hold to drag: the button has been lifted and is following the finger. */
-    private boolean dragging;
-    /** Hold to drag: the finger moved before the hold finished, so this press is not a tap or a drag. */
-    private boolean slipped;
-    private final Runnable lift = () -> {
-        dragging = true;
-        performHapticFeedback(HapticFeedbackConstants.LONG_PRESS);
-    };
 
     public MovableFloatingActionButton(Context context) {
         super(context);
@@ -106,16 +61,9 @@ public class MovableFloatingActionButton extends FloatingActionButton implements
         });
     }
 
-    /** Whether holding the button, instead of dragging it at once, is what picks it up. */
-    public void setHoldToDrag(boolean holdToDrag) {
-        this.holdToDrag = holdToDrag;
-    }
-
     @Override
     public boolean onTouch(View view, MotionEvent motionEvent) {
-        if (holdToDrag) {
-            return onTouchHoldToDrag(motionEvent);
-        }
+        ViewGroup.MarginLayoutParams layoutParams = (ViewGroup.MarginLayoutParams) view.getLayoutParams();
 
         int action = motionEvent.getAction();
         if (action == MotionEvent.ACTION_DOWN) {
@@ -156,8 +104,20 @@ public class MovableFloatingActionButton extends FloatingActionButton implements
                 }
             }
 
-            float newX = clampX(motionEvent.getRawX() + dX);
-            float newY = clampY(motionEvent.getRawY() + dY);
+            int viewWidth = view.getWidth();
+            int viewHeight = view.getHeight();
+
+            View viewParent = (View) view.getParent();
+            int parentWidth = viewParent.getWidth();
+            int parentHeight = viewParent.getHeight();
+
+            float newX = motionEvent.getRawX() + dX;
+            newX = Math.max(layoutParams.leftMargin, newX); // Don't allow the FAB past the left hand side of the parent
+            newX = Math.min(parentWidth - viewWidth - layoutParams.rightMargin, newX); // Don't allow the FAB past the right hand side of the parent
+
+            float newY = motionEvent.getRawY() + dY;
+            newY = Math.max(layoutParams.topMargin, newY); // Don't allow the FAB past the top of the parent
+            newY = Math.min(parentHeight - viewHeight - layoutParams.bottomMargin, newY); // Don't allow the FAB past the bottom of the parent
 
             saveCoordinates(newX, newY);
 
@@ -196,113 +156,67 @@ public class MovableFloatingActionButton extends FloatingActionButton implements
         }
     }
 
-    private boolean onTouchHoldToDrag(MotionEvent motionEvent) {
-        switch (motionEvent.getActionMasked()) {
-            case MotionEvent.ACTION_DOWN:
-                downTime = SystemClock.uptimeMillis();
-                downRawX = motionEvent.getRawX();
-                downRawY = motionEvent.getRawY();
-                dX = getX() - downRawX;
-                dY = getY() - downRawY;
-                dragging = false;
-                slipped = false;
-                // Whatever is under this button, a pager or a drag-to-dismiss, is not to take the
-                // gesture over once it is a drag of this.
-                if (getParent() != null) {
-                    getParent().requestDisallowInterceptTouchEvent(true);
-                }
-                if (sliderPanel != null) {
-                    sliderPanel.lock();
-                }
-                postDelayed(lift, HOLD_MS);
-                return true;
-            case MotionEvent.ACTION_MOVE:
-                if (!dragging) {
-                    if (Math.abs(motionEvent.getRawX() - downRawX) >= CLICK_DRAG_TOLERANCE
-                            || Math.abs(motionEvent.getRawY() - downRawY) >= CLICK_DRAG_TOLERANCE) {
-                        // Moving on before the hold finished is a swipe that began here.
-                        slipped = true;
-                        removeCallbacks(lift);
-                    }
-                    return true;
-                }
-                setX(clampX(motionEvent.getRawX() + dX));
-                setY(clampY(motionEvent.getRawY() + dY));
-                return true;
-            case MotionEvent.ACTION_UP:
-                removeCallbacks(lift);
-                if (sliderPanel != null) {
-                    sliderPanel.unlock();
-                }
-                if (dragging) {
-                    dragging = false;
-                    saveCoordinates(getX(), getY());
-                } else if (!slipped && SystemClock.uptimeMillis() - downTime < HOLD_MS) {
-                    performClick();
-                }
-                return true;
-            default:
-                removeCallbacks(lift);
-                dragging = false;
-                if (sliderPanel != null) {
-                    sliderPanel.unlock();
-                }
-                return true;
-        }
-    }
-
-    /** Keeps the button from going past the left or right side of its parent, margins included. */
-    private float clampX(float x) {
-        ViewGroup.MarginLayoutParams layoutParams = (ViewGroup.MarginLayoutParams) getLayoutParams();
-        int parentWidth = ((View) getParent()).getWidth();
-        return Math.min(parentWidth - getWidth() - layoutParams.rightMargin, Math.max(layoutParams.leftMargin, x));
-    }
-
-    /** Keeps the button from going past the top or bottom of its parent, margins included. */
-    private float clampY(float y) {
-        ViewGroup.MarginLayoutParams layoutParams = (ViewGroup.MarginLayoutParams) getLayoutParams();
-        int parentHeight = ((View) getParent()).getHeight();
-        return Math.min(parentHeight - getHeight() - layoutParams.bottomMargin, Math.max(layoutParams.topMargin, y));
-    }
-
     private void setPositionEnsureVisibility(float newX, float newY) {
-        setX(clampX(newX));
-        setY(clampY(newY));
+        ViewGroup.MarginLayoutParams layoutParams = (ViewGroup.MarginLayoutParams) getLayoutParams();
+        View viewParent = (View) getParent();
+        int parentWidth = viewParent.getWidth();
+        int parentHeight = viewParent.getHeight();
+        int viewWidth = getWidth();
+        int viewHeight = getHeight();
+
+        newX = Math.max(layoutParams.leftMargin, newX); // Don't allow the FAB past the left hand side of the parent
+        newX = Math.min(parentWidth - viewWidth - layoutParams.rightMargin, newX); // Don't allow the FAB past the right hand side of the parent
+
+        newY = Math.max(layoutParams.topMargin, newY); // Don't allow the FAB past the top of the parent
+        newY = Math.min(parentHeight - viewHeight - layoutParams.bottomMargin, newY); // Don't allow the FAB past the bottom of the parent
+
+        setX(newX);
+        setY(newY);
     }
 
     public void bindRequiredData(@Nullable Display display, SharedPreferences postDetailsSharedPreferences, boolean portrait) {
-        bindRequiredData(display, postDetailsSharedPreferences, portrait, POST_DETAIL_KEYS);
-    }
-
-    public void bindRequiredData(@Nullable Display display, SharedPreferences sharedPreferences, boolean portrait,
-                                 PositionKeys positionKeys) {
         this.display = display;
-        this.postDetailsSharedPreferences = sharedPreferences;
+        this.postDetailsSharedPreferences = postDetailsSharedPreferences;
         this.portrait = portrait;
-        this.positionKeys = positionKeys;
     }
 
-    /** Puts the button where it was left, if it was ever moved. */
     public void setCoordinates() {
         if (postDetailsSharedPreferences == null) {
             return;
         }
 
-        String xKey = positionKeys.x(display, portrait);
-        String yKey = positionKeys.y(display, portrait);
-        if (postDetailsSharedPreferences.contains(xKey) && postDetailsSharedPreferences.contains(yKey)) {
-            setPositionEnsureVisibility(postDetailsSharedPreferences.getFloat(xKey, 0),
-                    postDetailsSharedPreferences.getFloat(yKey, 0));
+        if (portrait) {
+            if (postDetailsSharedPreferences.contains(SharedPreferencesUtils.getPostDetailFabPortraitX(display))
+                    && postDetailsSharedPreferences.contains(SharedPreferencesUtils.getPostDetailFabPortraitY(display))) {
+                setPositionEnsureVisibility(postDetailsSharedPreferences.getFloat(SharedPreferencesUtils.getPostDetailFabPortraitX(display), 0),
+                        postDetailsSharedPreferences.getFloat(SharedPreferencesUtils.getPostDetailFabPortraitY(display), 0));
+            }
+        } else {
+            if (postDetailsSharedPreferences.contains(SharedPreferencesUtils.getPostDetailFabLandscapeX(display))
+                    && postDetailsSharedPreferences.contains(SharedPreferencesUtils.getPostDetailFabLandscapeY(display))) {
+                setPositionEnsureVisibility(postDetailsSharedPreferences.getFloat(SharedPreferencesUtils.getPostDetailFabLandscapeX(display), 0),
+                        postDetailsSharedPreferences.getFloat(SharedPreferencesUtils.getPostDetailFabLandscapeY(display), 0));
+            }
         }
     }
 
     public void resetCoordinates() {
-        if (postDetailsSharedPreferences != null) {
-            postDetailsSharedPreferences
-                    .edit()
-                    .remove(positionKeys.x(display, portrait))
-                    .remove(positionKeys.y(display, portrait))
-                    .apply();
+        if (portrait) {
+            if (postDetailsSharedPreferences != null) {
+                postDetailsSharedPreferences
+                        .edit()
+                        .remove(SharedPreferencesUtils.getPostDetailFabPortraitX(display))
+                        .remove(SharedPreferencesUtils.getPostDetailFabPortraitY(display))
+                        .apply();
+            }
+        } else {
+            if (postDetailsSharedPreferences != null) {
+                postDetailsSharedPreferences
+                        .edit()
+                        .remove(SharedPreferencesUtils.getPostDetailFabLandscapeX(display))
+                        .remove(SharedPreferencesUtils.getPostDetailFabLandscapeY(display))
+                        .apply();
+            }
         }
 
         setTranslationX(0);
@@ -314,9 +228,14 @@ public class MovableFloatingActionButton extends FloatingActionButton implements
             return;
         }
 
-        postDetailsSharedPreferences.edit()
-                .putFloat(positionKeys.x(display, portrait), x)
-                .putFloat(positionKeys.y(display, portrait), y)
-                .apply();
+        if (portrait) {
+            postDetailsSharedPreferences.edit().putFloat(SharedPreferencesUtils.getPostDetailFabPortraitX(display), x)
+                    .putFloat(SharedPreferencesUtils.getPostDetailFabPortraitY(display), y)
+                    .apply();
+        } else {
+            postDetailsSharedPreferences.edit().putFloat(SharedPreferencesUtils.getPostDetailFabLandscapeX(display), x)
+                    .putFloat(SharedPreferencesUtils.getPostDetailFabLandscapeY(display), y)
+                    .apply();
+        }
     }
 }

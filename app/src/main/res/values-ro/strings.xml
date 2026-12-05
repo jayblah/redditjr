@@ -450,7 +450,6 @@ Apasă pentru reîncărcare."</string>
     <string name="settings_swap_tap_and_long_title">"Schimbă atingerea și apăsarea lungă în comentarii"</string>
     <string name="settings_swipe_to_go_back_title">"Glisează spre drepta pentru a te întoarce"</string>
     <string name="settings_swipe_to_go_back_summary">"Nu se aplică tuturor paginilor"</string>
-    <string name="settings_swipe_vertically_to_go_back_from_media_title">"Glisează pe Vertical pentru a te Întoarce de la Imagine și Gif"</string>
     <string name="settings_lock_jump_to_next_top_level_comment_button_title">"Blochează butonul „Mergi la următorul comentariu de top”"</string>
     <string name="settings_lock_toolbar_title">"Blochează bara de instrumente"</string>
     <string name="settings_swipe_up_to_hide_jump_to_next_top_level_comment_button_title">"Glisează în sus pentru a ascunde butonul „Mergi la următorul comentariu de top”"</string>

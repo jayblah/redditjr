@@ -443,7 +443,6 @@ Naciśnij, aby spróbować ponownie."</string>
     <string name="settings_swap_tap_and_long_title">"Zamień kliknięcie i przytrzymanie w komentarzach"</string>
     <string name="settings_swipe_to_go_back_title">"Przesuń w prawo aby wrócić"</string>
     <string name="settings_swipe_to_go_back_summary">"Nie ma zastosowania do wszystkich stron"</string>
-    <string name="settings_swipe_vertically_to_go_back_from_media_title">"Przesuń w pionie, aby wrócić z obrazu i GIF-u"</string>
     <string name="settings_lock_jump_to_next_top_level_comment_button_title">"Zablokuj Skok do następnego przycisku komentarza na poziomie Top"</string>
     <string name="settings_lock_toolbar_title">"Zablokuj pasek narzędzi"</string>
     <string name="settings_swipe_up_to_hide_jump_to_next_top_level_comment_button_title">"Przesuń w górę, aby ukryć przycisk przejścia do następnego komentarza poziomu Top"</string>

@@ -450,7 +450,6 @@
     <string name="settings_swap_tap_and_long_title">"在评论中交换点击和长按功能"</string>
     <string name="settings_swipe_to_go_back_title">"向右滑动返回"</string>
     <string name="settings_swipe_to_go_back_summary">"不应用到所有页面"</string>
-    <string name="settings_swipe_vertically_to_go_back_from_media_title">"垂直滑动退出图片和动图界面"</string>
     <string name="settings_lock_jump_to_next_top_level_comment_button_title">"锁定跳转到下一个顶层评论按钮"</string>
     <string name="settings_lock_toolbar_title">"锁定工具栏"</string>
     <string name="settings_swipe_up_to_hide_jump_to_next_top_level_comment_button_title">"向上滑动以隐藏跳转到下一个顶层评论按钮"</string>

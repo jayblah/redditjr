@@ -450,7 +450,6 @@
     <string name="settings_swap_tap_and_long_title">"Prohodit ťuknutí a podržení v komentářích"</string>
     <string name="settings_swipe_to_go_back_title">"Posunutí doleva pro návrat zpět"</string>
     <string name="settings_swipe_to_go_back_summary">"Nevztahuje se na všechny stránky"</string>
-    <string name="settings_swipe_vertically_to_go_back_from_media_title">"Posunout vertikálně pro návrat zpět z obrázku a GIFu"</string>
     <string name="settings_lock_jump_to_next_top_level_comment_button_title">"Uzamknout tlačítko ke skoku na další komentář nejvyšší úrovně"</string>
     <string name="settings_lock_toolbar_title">"Uzamknout panel nástrojů"</string>
     <string name="settings_swipe_up_to_hide_jump_to_next_top_level_comment_button_title">"Posunutí nahoru pro skrytí skoku na další komentář nejvyšší úrovně"</string>

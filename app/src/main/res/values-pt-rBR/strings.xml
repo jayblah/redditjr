@@ -451,7 +451,6 @@ Toque para tentar de novo."</string>
     <string name="settings_swap_tap_and_long_title">"Toque deslizante e toque longo nos comentários"</string>
     <string name="settings_swipe_to_go_back_title">"Deslizar para Direita para Retornar"</string>
     <string name="settings_swipe_to_go_back_summary">"Não se aplica a toda página"</string>
-    <string name="settings_swipe_vertically_to_go_back_from_media_title">"Deslize verticalmente para voltar da imagem e GIF"</string>
     <string name="settings_lock_jump_to_next_top_level_comment_button_title">"Bloquear Botão de Avanço para Próximo Comentário Mais Votado"</string>
     <string name="settings_lock_toolbar_title">"Bloquear a barra de ferramentas"</string>
     <string name="settings_swipe_up_to_hide_jump_to_next_top_level_comment_button_title">"Deslizar para Cima para Ocultar o Botão de Avanço para Próximo Comentário Mais Votado"</string>

@@ -443,7 +443,6 @@ Nhấn để thử lại."</string>
     <string name="settings_swap_tap_and_long_title">"Đổi chỗ Nhấn và Nhấn giữ trong các bình luận"</string>
     <string name="settings_swipe_to_go_back_title">"Vuối phải để quay lại"</string>
     <string name="settings_swipe_to_go_back_summary">"Không áp dụng cho tất cả trang"</string>
-    <string name="settings_swipe_vertically_to_go_back_from_media_title">"Vuốt dọc để quay lại từ phương tiện"</string>
     <string name="settings_lock_jump_to_next_top_level_comment_button_title">"Khoá nút Nhảy đến bình luận cấp trên cùng tiếp theo"</string>
     <string name="settings_lock_toolbar_title">"Khóa thanh công cụ"</string>
     <string name="settings_swipe_up_to_hide_jump_to_next_top_level_comment_button_title">"Vuốt lên để ẩn nút Nhảy đến bình luận cấp trên cùng tiếp theo"</string>

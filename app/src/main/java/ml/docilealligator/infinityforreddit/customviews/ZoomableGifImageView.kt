@@ -14,10 +14,9 @@ import com.otaliastudios.zoom.ZoomImageView
  *  - Single taps are forwarded to the view's OnClickListener. BigImageView sets that listener on
  *    the GIF view to toggle the toolbar, so without this a tap would do nothing.
  *  - While the user is pinching (two fingers) or panning a zoomed-in GIF, parent views (the
- *    swipe-to-dismiss HaulerView, the gallery ViewPager and the NestedScrollView) are asked to
- *    stop intercepting touches, mirroring what SubsamplingScaleImageView already does for static
- *    images. At rest (zoom == 1, one finger) the parents keep their gestures, so swipe-to-dismiss
- *    and paging between gallery items still work.
+ *    gallery ViewPager, for one) are asked to stop intercepting touches, mirroring what
+ *    SubsamplingScaleImageView already does for static images. At rest (zoom == 1, one finger) the
+ *    parents keep their gestures, so paging between gallery items still works.
  */
 class ZoomableGifImageView(context: Context) : ZoomImageView(context) {
 

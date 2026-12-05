@@ -449,7 +449,6 @@
     <string name="settings_swap_tap_and_long_title">"コメントでタップと長押しの操作を入れ替え"</string>
     <string name="settings_swipe_to_go_back_title">"右スワイプで前の画面に戻る"</string>
     <string name="settings_swipe_to_go_back_summary">"一部のページでは動作しません"</string>
-    <string name="settings_swipe_vertically_to_go_back_from_media_title">"縦方向にスワイプして画像やGIF動画の画面から戻る"</string>
     <string name="settings_lock_jump_to_next_top_level_comment_button_title">"次の最上位コメントへ移動ボタンを常に表示"</string>
     <string name="settings_lock_toolbar_title">"ツールバーを固定"</string>
     <string name="settings_swipe_up_to_hide_jump_to_next_top_level_comment_button_title">"次の最上位コメントへ移動ボタンを上スクロールで非表示(OFF=下スクロールで非表示)"</string>

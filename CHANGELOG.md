@@ -2,6 +2,17 @@
 
 ---
 
+8.3.3.9.1.60 / 2026-12-05
+============
+**Changed**
+* The same gestures in every media viewer, whether gallery, album, image, gif or video: swipe up opens the comments, swipe down closes it. A tap on the left side of the screen goes back and a tap on the right goes forward; on the first item the left tap closes the viewer, and on the last item (or a single image or video) the right tap opens the comments. A tap in the middle shows or hides the toolbar
+* The toolbar no longer slides when it is shown or hidden. It followed the system bars as they animated in and out, and the gallery switched between two different full-screen modes. It is now there or it is not
+
+**Removed**
+* The close button for media viewers, and its settings
+* The automatic check for updates when the app opens. "Check for updates now" in About remains
+* The settings Tap to Change Item, Swipe Up and Down Through a Gallery, and Swipe Vertically to Go Back From Image and Gif. Tapping the sides and swiping up and down always work this way now. Swiping sideways between gallery items still works
+
 8.3.3.9.1.59 / 2026-12-05
 ============
 **Fixed**

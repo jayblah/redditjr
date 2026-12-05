@@ -17,7 +17,7 @@ A personal fork of [Continuum](https://github.com/cygnusx-1-org/continuum), an a
 - **NATO and binary decoder.** Comments and post bodies that spell something in the NATO phonetic alphabet or in 8-bit binary get the decoded text added below the paragraph, with links to copy it and to search for it. Turn it off in `Settings > Comment > Decode NATO and binary`.
 - **One feed on the main page.** No tabs. Home, Popular and All are at the top of the navigation drawer.
 - **Built-in themes and fonts only.** Light, dark and AMOLED. There are no custom themes, Material You or custom fonts. Text sizes are set in `Settings > Text size`, with a preview.
-- **In-app updates.** The app checks the [latest release](https://github.com/jayblah/redditjr/releases/latest) of this repository every time it opens, and offers to download and install it. Turn it off in `Settings > About > Check for updates automatically`, or check by hand with `Check for updates now`.
+- **In-app updates.** Check the [latest release](https://github.com/jayblah/redditjr/releases/latest) of this repository from `Settings > About > Check for updates now`, and the app offers to download and install it.
 - **Installs beside Continuum.** The application ID is `io.github.jayblah.redditjr` and the app is named Reddit Jr., so it does not replace or share data with Continuum.
 
 Everything else is Continuum. The removed features were deleted rather than hidden, so expect merge conflicts where upstream changes them.

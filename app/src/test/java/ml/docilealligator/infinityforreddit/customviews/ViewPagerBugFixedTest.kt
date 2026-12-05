@@ -108,28 +108,6 @@ class ViewPagerBugFixedTest {
         assertEquals(0, pager.currentItem)
     }
 
-    @Test
-    fun `a vertical pager leaves every drag to its owner`() {
-        pager.setVertical(true)
-        startOn(1)
-        swipeUp()
-        swipeDown()
-        swipeLeft()
-        swipeRight()
-        assertEquals(1, pager.currentItem)
-    }
-
-    @Test
-    fun `a vertical pager shows one page in place and stacks the others above and below`() {
-        pager.setVertical(true)
-        startOn(1)
-        val tops = (0 until pager.childCount).map { pager.getChildAt(it) }.map {
-            assertEquals(pager.scrollX.toFloat(), it.left + it.translationX, 0.5f)
-            it.translationY
-        }
-        assertEquals(listOf(-height, 0f, height), tops.sorted())
-    }
-
     /**
      * What the gallery's real page does: SubsamplingScaleImageView takes every touch, asks its parents
      * to leave it alone as soon as the finger lands, and lets go only when the finger moves sideways.

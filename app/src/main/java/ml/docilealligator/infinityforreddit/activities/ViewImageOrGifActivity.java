@@ -20,6 +20,10 @@ import android.view.Menu;
 import android.view.MenuItem;
 import android.view.MotionEvent;
 import android.view.View;
+import android.view.ViewGroup;
+import androidx.core.view.WindowInsetsCompat;
+import androidx.core.view.ViewCompat;
+import androidx.core.graphics.Insets;
 import android.widget.FrameLayout;
 import android.widget.Toast;
 import androidx.annotation.NonNull;
@@ -56,10 +60,8 @@ import ml.docilealligator.infinityforreddit.asynctasks.CopyImageFile;
 import ml.docilealligator.infinityforreddit.asynctasks.SaveGIFToFile;
 import ml.docilealligator.infinityforreddit.bottomsheetfragments.SetAsWallpaperBottomSheetFragment;
 import ml.docilealligator.infinityforreddit.customviews.GlideGifImageViewFactory;
+import ml.docilealligator.infinityforreddit.customviews.MediaGestures;
 import ml.docilealligator.infinityforreddit.customviews.MediaSwipeDetector;
-import ml.docilealligator.infinityforreddit.customviews.slidr.Slidr;
-import ml.docilealligator.infinityforreddit.customviews.slidr.model.SlidrConfig;
-import ml.docilealligator.infinityforreddit.customviews.slidr.model.SlidrPosition;
 import ml.docilealligator.infinityforreddit.databinding.ActivityViewImageOrGifBinding;
 import ml.docilealligator.infinityforreddit.events.FinishViewMediaActivityEvent;
 import ml.docilealligator.infinityforreddit.font.TextSize;
@@ -70,7 +72,6 @@ import ml.docilealligator.infinityforreddit.utils.MediaFileNameUtils;
 import ml.docilealligator.infinityforreddit.utils.PostComments;
 import ml.docilealligator.infinityforreddit.utils.RotateButton;
 import ml.docilealligator.infinityforreddit.utils.ShareImageFile;
-import ml.docilealligator.infinityforreddit.utils.MediaClose;
 import ml.docilealligator.infinityforreddit.utils.MediaSystemUi;
 import ml.docilealligator.infinityforreddit.utils.ImageLimits;
 import ml.docilealligator.infinityforreddit.utils.SharedPreferencesUtils;
@@ -135,22 +136,22 @@ public class ViewImageOrGifActivity extends AppCompatActivity
 
         binding = ActivityViewImageOrGifBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
-        MediaClose.bind(this, mSharedPreferences);
 
         EventBus.getDefault().register(this);
 
-        getWindow().getDecorView().setSystemUiVisibility(
-                View.SYSTEM_UI_FLAG_LAYOUT_STABLE
-                        | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
-                        | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN);
+        MediaSystemUi.apply(getWindow().getDecorView(), false);
+        ViewCompat.setOnApplyWindowInsetsListener(binding.getRoot(), (v, insets) -> {
+            Insets bars = MediaSystemUi.stableInsets(insets);
+            ViewGroup.MarginLayoutParams params =
+                    (ViewGroup.MarginLayoutParams) binding.bottomNavigationViewImageOrGifActivity.getLayoutParams();
+            params.bottomMargin = bars.bottom;
+            params.setMarginStart(bars.left);
+            params.setMarginEnd(bars.right);
+            binding.bottomNavigationViewImageOrGifActivity.setLayoutParams(params);
+            return WindowInsetsCompat.CONSUMED;
+        });
 
-        if (mSharedPreferences.getBoolean(SharedPreferencesUtils.SWIPE_VERTICALLY_TO_GO_BACK_FROM_MEDIA, true)) {
-            // With a post behind the picture a swipe up goes to its comments, so only a swipe down
-            // is left to dismiss.
-            SlidrPosition position = getIntent().hasExtra(EXTRA_COMMENTS_POST_ID_KEY)
-                    ? SlidrPosition.TOP : SlidrPosition.VERTICAL;
-            Slidr.attach(this, new SlidrConfig.Builder().position(position).distanceThreshold(0.125f).build());
-        }
+        swipeDetector.setTapListener(this::onMediaTap);
 
         glide = Glide.with(this);
 
@@ -338,15 +339,13 @@ public class ViewImageOrGifActivity extends AppCompatActivity
 
     @Override
     public boolean dispatchTouchEvent(MotionEvent ev) {
-        swipeDetector.onTouchEvent(ev);
-        return super.dispatchTouchEvent(ev);
+        return swipeDetector.dispatch(ev, super::dispatchTouchEvent);
     }
 
     private void setBarsHidden(boolean hidden) {
         isActionBarHidden = hidden;
         MediaSystemUi.apply(getWindow().getDecorView(), hidden);
         binding.bottomNavigationViewImageOrGifActivity.setVisibility(hidden ? View.GONE : View.VISIBLE);
-        MediaClose.setShown(this, !hidden);
     }
 
     /** A tap on the image: shown or hidden, and kept for the next viewer, as for galleries and video. */
@@ -355,16 +354,25 @@ public class ViewImageOrGifActivity extends AppCompatActivity
         mSharedPreferences.edit().putBoolean(SharedPreferencesUtils.GALLERY_TOOLBAR_HIDDEN, isActionBarHidden).apply();
     }
 
-    private void onMediaSwipe(MediaSwipeDetector.Direction direction) {
-        if (isFinishing()) {
-            return;
-        }
-        String postId = getIntent().getStringExtra(EXTRA_COMMENTS_POST_ID_KEY);
-        if (direction == MediaSwipeDetector.Direction.RIGHT) {
-            MediaClose.close(this);
-        } else if (direction == MediaSwipeDetector.Direction.UP && postId != null) {
+    /** The post the picture belongs to, which a swipe up or a tap on the right goes to the comments of. */
+    @Nullable
+    private String commentsPostId() {
+        return getIntent().getStringExtra(EXTRA_COMMENTS_POST_ID_KEY);
+    }
+
+    private void showComments() {
+        String postId = commentsPostId();
+        if (postId != null && !isFinishing()) {
             PostComments.show(this, postId, null);
         }
+    }
+
+    private boolean onMediaTap(float rawX, float rawY) {
+        return MediaGestures.onTap(this, null, rawX, 1, commentsPostId() != null, this::showComments);
+    }
+
+    private void onMediaSwipe(MediaSwipeDetector.Direction direction) {
+        MediaGestures.onSwipe(this, direction, commentsPostId() != null, this::showComments);
     }
 
     @Override

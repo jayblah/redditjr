@@ -455,8 +455,6 @@
     <string name="settings_hide_subreddit_icon_summary">Hide the subreddit icon in the header of a subreddit page, so the name and Join button start at the left</string>
     <string name="settings_hide_subreddit_banner_title">Hide Subreddit Banner</string>
     <string name="settings_hide_subreddit_banner_summary">Hide the banner image at the top of a subreddit page and use the space for content</string>
-    <string name="settings_auto_check_for_updates_title">Check for updates automatically</string>
-    <string name="settings_auto_check_for_updates_summary">Look for a new Reddit Jr. release on GitHub each time the app opens</string>
     <string name="settings_include_prereleases_title">Include pre-release versions</string>
     <string name="settings_include_prereleases_summary">Also offer test builds, such as 8.3.3.9.1.8-beta.1, before they become a full release</string>
     <string name="settings_check_for_updates_title">Check for updates now</string>
@@ -516,7 +514,6 @@
     <string name="settings_swap_tap_and_long_title">Swap Tap and Long Press in Comments</string>
     <string name="settings_swipe_to_go_back_title">Swipe Right to Go Back</string>
     <string name="settings_swipe_to_go_back_summary">Does Not Apply to All Pages</string>
-    <string name="settings_swipe_vertically_to_go_back_from_media_title">Swipe Vertically to Go Back From Image and Gif</string>
     <string name="settings_lock_jump_to_next_top_level_comment_button_title">Lock Jump to Next Top-level Comment Button</string>
     <string name="settings_lock_toolbar_title">Lock Toolbar</string>
     <string name="settings_swipe_up_to_hide_jump_to_next_top_level_comment_button_title">Swipe Up to Hide Jump to Next Top-level Comment Button</string>
@@ -871,11 +868,6 @@
     <string name="post_layout_compact_2">Compact Layout</string>
     <string name="post_layout_card_3">Card Top</string>
     <string name="post_layout_media_focused">Media Focused</string>
-    <string name="settings_category_gallery_viewer_title">Gallery Viewer</string>
-    <string name="settings_gallery_vertical_swipe_title">Swipe Up and Down Through a Gallery</string>
-    <string name="settings_gallery_tap_title">Tap to Change Item</string>
-    <string name="settings_gallery_tap_summary">Tap the left side of the screen for the previous item and the right side for the next one. Tapping no longer shows or hides the toolbar</string>
-    <string name="settings_gallery_vertical_swipe_summary">Swipe up for the next image and down for the previous one. Swipe left on any image, or up on the last one, to open the comments. Swipe right to close the gallery</string>
 
     <string name="elapsed_time_just_now">Just Now</string>
     <string name="elapsed_time_a_minute_ago">1 Minute</string>
@@ -1109,11 +1101,6 @@
     <string name="this_is_a_nsfw_subreddit">This is a NSFW subreddit.</string>
     <string name="this_post_contains_sensitive_content">This post contains NSFW content.</string>
     <string name="dismiss">Dismiss</string>
-    <string name="content_description_close_media">Close</string>
-    <string name="settings_media_close_button_title">Close button in media viewers</string>
-    <string name="settings_media_close_button_summary">A small button to leave an image, gallery or video. Press and hold it to move it.</string>
-    <string name="settings_media_close_button_reset_title">Reset close button position</string>
-    <string name="settings_media_close_button_reset_done">The close button is back in the top-right corner</string>
     <string name="leave">Leave</string>
 
     <string name="go_to_subreddit">Go to Subreddit</string>

@@ -440,7 +440,6 @@
     <string name="settings_swap_tap_and_long_title">"Taabo Isku Bedel ah oo Riix dheer xagga faallooyinka"</string>
     <string name="settings_swipe_to_go_back_title">"Ku dhufo midig si aad dib ugu noqoto"</string>
     <string name="settings_swipe_to_go_back_summary">"kuma khusayso boggaga oo dhan"</string>
-    <string name="settings_swipe_vertically_to_go_back_from_media_title">"Si toos ah u mari si aad uga noqotid sawirka iyo Gif"</string>
     <string name="settings_lock_jump_to_next_top_level_comment_button_title">"Quful U bood badhanka faallooyinka heerka sare ee xiga"</string>
     <string name="settings_lock_toolbar_title">"Quful shaxda qalabka"</string>
     <string name="settings_swipe_up_to_hide_jump_to_next_top_level_comment_button_title">"U dhufo si aad u qariso U bood badhanka faallooyinka heerka sare ee xiga"</string>

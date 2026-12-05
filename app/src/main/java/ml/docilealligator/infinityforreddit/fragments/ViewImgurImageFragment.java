@@ -45,7 +45,6 @@ import ml.docilealligator.infinityforreddit.customviews.GlideGifImageViewFactory
 import ml.docilealligator.infinityforreddit.databinding.FragmentViewImgurImageBinding;
 import ml.docilealligator.infinityforreddit.post.ImgurMedia;
 import ml.docilealligator.infinityforreddit.services.DownloadMediaService;
-import ml.docilealligator.infinityforreddit.utils.MediaSystemUi;
 import ml.docilealligator.infinityforreddit.utils.MediaFileNameUtils;
 import ml.docilealligator.infinityforreddit.utils.RotateButton;
 import ml.docilealligator.infinityforreddit.utils.ShareImageFile;
@@ -168,17 +167,8 @@ public class ViewImgurImageFragment extends Fragment implements ToolbarStateFoll
 
         loadImage();
 
-        binding.imageViewViewImgurImageFragment.setOnClickListener(view -> {
-            if (activity.isActionBarHidden()) {
-                MediaSystemUi.apply(activity.getWindow().getDecorView(), false);
-                activity.rememberActionBarHidden(false);
-                binding.bottomNavigationViewImgurImageFragment.setVisibility(View.VISIBLE);
-            } else {
-                MediaSystemUi.apply(activity.getWindow().getDecorView(), true);
-                activity.rememberActionBarHidden(true);
-                binding.bottomNavigationViewImgurImageFragment.setVisibility(View.GONE);
-            }
-        });
+        binding.imageViewViewImgurImageFragment.setOnClickListener(
+                view -> activity.rememberActionBarHidden(!activity.isActionBarHidden()));
 
         binding.loadImageErrorLinearLayoutViewImgurImageFragment.setOnClickListener(view -> {
             binding.progressBarViewImgurImageFragment.setVisibility(View.VISIBLE);
@@ -420,7 +410,6 @@ public class ViewImgurImageFragment extends Fragment implements ToolbarStateFoll
         super.onResume();
         // Whether the bars are hidden is the screen's, not this page's: a page set up while the
         // reader had them hidden, or shown, has to follow what they did on another page.
-        MediaSystemUi.apply(activity.getWindow().getDecorView(), activity.isActionBarHidden());
         applyToolbarState();
     }
 

@@ -212,8 +212,7 @@ class AccountScopedScreenKeysTest {
     private fun keyedRowsIn(screen: Int): List<String> {
         val keys = mutableListOf<String>()
         forEachStartTag(screen) { tag, parser ->
-            if (tag !in containerTypes && attributeOf(parser, "fragment") == null
-                && attributeOf(parser, "persistent") != "false") {
+            if (tag !in containerTypes && attributeOf(parser, "fragment") == null) {
                 attributeOf(parser, "key")?.let(keys::add)
             }
         }
