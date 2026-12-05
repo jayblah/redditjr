@@ -2,6 +2,11 @@
 
 ---
 
+8.3.3.9.1.53 / 2026-12-05
+============
+**Added**
+* With Tap to Change Item on, tapping the left side of the first gallery or album image closes it, and tapping the right side of the last Reddit gallery image opens the comments
+
 8.3.3.9.1.52 / 2026-12-04
 ============
 **Fixed**
