@@ -2,6 +2,11 @@
 
 ---
 
+8.3.3.9.1.59 / 2026-12-05
+============
+**Fixed**
+* The automatic update check now runs whenever the app is opened or brought back from the background, not only when the app starts from scratch, which Android rarely does. An update found while a screen was closing is shown on the next one. Choosing Later keeps it quiet until the app is next started
+
 8.3.3.9.1.58 / 2026-12-05
 ============
 **Added**
