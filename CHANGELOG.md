@@ -2,6 +2,12 @@
 
 ---
 
+8.3.3.9.1.62 / 2026-12-05
+============
+**Fixed**
+* Swiping up (or tapping the right side on the last item) in a media viewer opened from the feed now opens the post the way tapping the post does, so swiping between the posts either side of it works. It opened the post on its own before
+* Tapping a gif in a gallery no longer flicks the toolbar off and back on. The gif viewer clicked twice for one tap
+
 8.3.3.9.1.61 / 2026-12-05
 ============
 **Changed**

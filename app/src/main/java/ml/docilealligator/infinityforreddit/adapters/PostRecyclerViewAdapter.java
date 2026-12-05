@@ -106,6 +106,7 @@ import ml.docilealligator.infinityforreddit.user.UserMarks;
 import ml.docilealligator.infinityforreddit.utils.ImageHostUtils;
 import ml.docilealligator.infinityforreddit.utils.NewWindowUtils;
 import ml.docilealligator.infinityforreddit.utils.ImageLimits;
+import ml.docilealligator.infinityforreddit.utils.PostComments;
 import ml.docilealligator.infinityforreddit.utils.SharedPreferencesUtils;
 import ml.docilealligator.infinityforreddit.utils.ShortClipHostUtils;
 import ml.docilealligator.infinityforreddit.utils.UserMarkIcon;
@@ -3493,7 +3494,7 @@ public class PostRecyclerViewAdapter extends PagingDataAdapter<Post, RecyclerVie
                     intent.putExtra(ViewVideoActivity.EXTRA_PROGRESS_SECONDS, videoProgress);
                 }
                 intent.putExtra(ViewVideoActivity.EXTRA_IS_NSFW, post.isNSFW());
-                mActivity.startActivity(intent);
+                mActivity.startActivity(forComments(intent, post));
             } else if (post.getPostType() == Post.IMAGE_TYPE) {
                 if (peekMedia) {
                     mActivity.setShouldTrackFullscreenMediaPeekTouchEvent(true);
@@ -3513,7 +3514,7 @@ public class PostRecyclerViewAdapter extends PagingDataAdapter<Post, RecyclerVie
                     intent.putExtra(ViewImageOrGifActivity.EXTRA_COMMENTS_POST_ID_KEY, post.getId());
                     intent.putExtra(ViewImageOrGifActivity.EXTRA_SUBREDDIT_OR_USERNAME_KEY, post.getSubredditName());
                     intent.putExtra(ViewImageOrGifActivity.EXTRA_IS_NSFW, post.isNSFW());
-                    mActivity.startActivity(intent);
+                    mActivity.startActivity(forComments(intent, post));
                 } else {
                     mActivity.startActivity(albumIntent);
                 }
@@ -3531,7 +3532,7 @@ public class PostRecyclerViewAdapter extends PagingDataAdapter<Post, RecyclerVie
                     intent.putExtra(ViewVideoActivity.EXTRA_VIDEO_DOWNLOAD_URL, post.getMp4Variant());
                     intent.putExtra(ViewVideoActivity.EXTRA_POST, post);
                     intent.putExtra(ViewVideoActivity.EXTRA_IS_NSFW, post.isNSFW());
-                    mActivity.startActivity(intent);
+                    mActivity.startActivity(forComments(intent, post));
                 } else {
                     Intent intent = new Intent(mActivity, ViewImageOrGifActivity.class);
                     intent.putExtra(ViewImageOrGifActivity.EXTRA_FILE_NAME_KEY, post.getSubredditName()
@@ -3542,7 +3543,7 @@ public class PostRecyclerViewAdapter extends PagingDataAdapter<Post, RecyclerVie
                     intent.putExtra(ViewImageOrGifActivity.EXTRA_COMMENTS_POST_ID_KEY, post.getId());
                     intent.putExtra(ViewImageOrGifActivity.EXTRA_SUBREDDIT_OR_USERNAME_KEY, post.getSubredditName());
                     intent.putExtra(ViewImageOrGifActivity.EXTRA_IS_NSFW, post.isNSFW());
-                    mActivity.startActivity(intent);
+                    mActivity.startActivity(forComments(intent, post));
                 }
             } else if (post.getPostType() == Post.LINK_TYPE || post.getPostType() == Post.NO_PREVIEW_LINK_TYPE) {
                 if (peekMedia) {
@@ -3574,13 +3575,32 @@ public class PostRecyclerViewAdapter extends PagingDataAdapter<Post, RecyclerVie
                 Intent intent = new Intent(mActivity, ViewRedditGalleryActivity.class);
                 intent.putExtra(ViewRedditGalleryActivity.EXTRA_POST, post);
                 intent.putExtra(ViewRedditGalleryActivity.EXTRA_GALLERY_ITEM_INDEX, galleryItemIndex);
-                mActivity.startActivity(intent);
+                mActivity.startActivity(forComments(intent, post));
             } else {
                 // Text posts have no media viewer (they can still carry a preview image). Releasing
                 // the guard lets the holder's click handler open the post detail instead of stalling.
                 canStartActivity = true;
             }
         }
+    }
+
+    /**
+     * Marks a media viewer opened from this feed, so the comments it opens are those of a tap on the
+     * post: on the feed's own list, with the posts either side to swipe to. Otherwise they would be
+     * the post alone.
+     */
+    private Intent forComments(Intent viewerIntent, Post post) {
+        int position = -1;
+        ItemSnapshotList<Post> items = snapshot();
+        for (int i = 0; i < items.size(); i++) {
+            Post item = items.get(i);
+            if (item != null && item.getId().equals(post.getId())) {
+                position = i;
+                break;
+            }
+        }
+        return viewerIntent.putExtra(PostComments.EXTRA_FEED_CONTEXT,
+                PostComments.feedContext(position, mFragment.getPostFragmentId(), mFragment.getIsNsfwSubreddit()));
     }
 
     public void setCanPlayVideo(boolean canPlayVideo) {
