@@ -433,7 +433,6 @@
     <string name="settings_time_format_title">"Vremenski format"</string>
     <string name="settings_category_post_title">"Objava"</string>
     <string name="settings_default_post_layout">"Zadani raspored objave"</string>
-    <string name="settings_default_post_layout_unfolded">"Zadani izgled objava za rasklopljeni sklopivi uređaj"</string>
     <string name="settings_default_link_post_layout">"Zadani izgled objave veze"</string>
     <string name="settings_show_divider_in_compact_layout">"Prikaži razdjelnik u Kompaktnom rasporedu"</string>
     <string name="settings_post_compact_thumbnail_size">"Veličina sličice"</string>
@@ -508,8 +507,6 @@
     <string name="settings_credits_national_flags_summary">"Ikonu napravio Freepik na www.flaticon.com"</string>
     <string name="settings_group_global">"Globalno"</string>
     <string name="settings_group_other">"Ostalo"</string>
-    <string name="settings_device_title">"uređaj"</string>
-    <string name="settings_device_summary">"Preklopivi nosač, ograničenje dekodiranja slike"</string>
     <string name="settings_miscellaneous_title">"Razno"</string>
     <string name="settings_respect_subreddit_recommended_comment_sort_type_title">"Poštuj tip sortiranja komentara preporučen na podredditu"</string>
     <string name="settings_respect_subreddit_recommended_comment_sort_type_summary">"Tip sortiranja komentara neće biti spremljen"</string>
@@ -590,7 +587,6 @@
     <string name="settings_app_lock_title">"Zaključavanje aplikacije"</string>
     <string name="settings_app_lock_summary">"Zahtijevaj autentifikaciju prije korištenja aplikacije"</string>
     <string name="settings_app_lock_timeout_title">"Istek vremena zaključavanja aplikacije"</string>
-    <string name="settings_enable_fold_support_title">"Omogući podršku za sklopivi telefon"</string>
     <string name="settings_default_playback_speed_title">"Zadana brzina reprodukcije"</string>
     <string name="settings_link_handler_value_external_browser">"Vanjska aplikacija"</string>
     <string name="settings_link_handler_value_custom_tab">"Prilagođena kartica"</string>
@@ -611,9 +607,6 @@
     <string name="settings_disable_profile_avatar_animation_title">"Onemogući animaciju avatara profila"</string>
     <string name="settings_show_user_prefix_title">"Prikaži korisnički prefiks"</string>
     <string name="settings_hide_upvote_ratio_title">"Sakrij omjer glasova za"</string>
-    <string name="settings_miscellaneous_dangerous_group_title">"Opasno"</string>
-    <string name="settings_post_feed_max_resolution_warning_title">"Povećaj vrijednost za prikaz pregleda u višoj rezoluciji, ali bi se aplikacija mogla neočekivano srušiti."</string>
-    <string name="settings_post_feed_max_resolution_title">"Pregled feeda objave maks. razlučivost (širina * visina)"</string>
     <string name="settings_reddit_video_default_resolution">"Reddit Zadana razlučivost videa"</string>
     <string name="settings_redgifs_video_default_resolution">"Redgifs Zadana razlučivost videa"</string>
     <string name="settings_mlb_video_default_bitrate">"MLB Video zadana brzina prijenosa"</string>

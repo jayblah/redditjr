@@ -44,8 +44,7 @@ class AccountScopedKeysTest {
         // storage grant; notifications are one schedule for the whole process.
         for (key in listOf(SharedPreferencesUtils.APP_LOCK, SharedPreferencesUtils.SECURE_MODE,
             SharedPreferencesUtils.CLIENT_ID_PREF_KEY, SharedPreferencesUtils.IMAGE_DOWNLOAD_LOCATION,
-            SharedPreferencesUtils.ENABLE_NOTIFICATION_KEY, SharedPreferencesUtils.ENABLE_FOLD_SUPPORT,
-            SharedPreferencesUtils.POST_FEED_MAX_RESOLUTION)) {
+            SharedPreferencesUtils.ENABLE_NOTIFICATION_KEY)) {
             assertFalse(key, AccountScopedKeys.isScoped(AccountScopedKeys.DEFAULT_PREFERENCES, key))
         }
     }

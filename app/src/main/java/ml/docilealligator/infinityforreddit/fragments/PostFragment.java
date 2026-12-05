@@ -68,7 +68,6 @@ import ml.docilealligator.infinityforreddit.databinding.FragmentPostBinding;
 import ml.docilealligator.infinityforreddit.events.ChangeAnonymousSubredditSubscriptionEvent;
 import ml.docilealligator.infinityforreddit.events.ChangeAutoplayVideoControllerUIEvent;
 import ml.docilealligator.infinityforreddit.events.ChangeDefaultPostLayoutEvent;
-import ml.docilealligator.infinityforreddit.events.ChangeDefaultPostLayoutUnfoldedEvent;
 import ml.docilealligator.infinityforreddit.events.ChangeNetworkStatusEvent;
 import ml.docilealligator.infinityforreddit.events.ChangePostHistorySettingsEvent;
 import ml.docilealligator.infinityforreddit.events.ChangeSavePostFeedScrolledPositionEvent;
@@ -226,7 +225,6 @@ public class PostFragment extends PostFragmentBase implements FragmentCommunicat
     private boolean resumePending;
     private boolean resumeWhereILeftOff;
     // The fold-support setting this feed's layout was last resolved with.
-    private boolean foldSupportEnabled;
     @Nullable
     private String resumeFeedKey;
     @Nullable
@@ -359,15 +357,8 @@ public class PostFragment extends PostFragmentBase implements FragmentCommunicat
         postType = getArguments().getInt(EXTRA_POST_TYPE);
 
         int defaultPostLayout;
-        foldSupportEnabled = mSharedPreferences.getBoolean(SharedPreferencesUtils.ENABLE_FOLD_SUPPORT, false);
-        boolean isTablet = getResources().getBoolean(R.bool.isTablet);
-        if (foldSupportEnabled && isTablet) {
-            defaultPostLayout = SharedPreferencesUtils.getInt(mSharedPreferences,
-                    SharedPreferencesUtils.DEFAULT_POST_LAYOUT_UNFOLDED_KEY, "0");
-        } else {
-            defaultPostLayout = SharedPreferencesUtils.getInt(mSharedPreferences,
-                    SharedPreferencesUtils.DEFAULT_POST_LAYOUT_KEY, "0");
-        }
+        defaultPostLayout = SharedPreferencesUtils.getInt(mSharedPreferences,
+                SharedPreferencesUtils.DEFAULT_POST_LAYOUT_KEY, "0");
         savePostFeedScrolledPosition = mSharedPreferences.getBoolean(SharedPreferencesUtils.SAVE_FRONT_PAGE_SCROLLED_POSITION, false);
         resumeWhereILeftOff = mSharedPreferences.getBoolean(SharedPreferencesUtils.RESUME_WHERE_I_LEFT_OFF, false);
         resumeFeedScope = getArguments().getString(EXTRA_RESUME_FEED_SCOPE);
@@ -1093,29 +1084,6 @@ public class PostFragment extends PostFragmentBase implements FragmentCommunicat
                         // mid-session, only a feed to start recording. Turning it off clears the
                         // key, which is what stops the writes.
                         mPostViewModel.setResumeRequest(resumeFeedKey, false, 0);
-                    }
-                });
-
-        // Fold support picks which default layout a tablet shows and how many columns it gets, both
-        // settled when the feed was built.
-        SharedPreferencesLiveDataKt.booleanLiveData(mSharedPreferences,
-                        SharedPreferencesUtils.ENABLE_FOLD_SUPPORT, false)
-                .observe(getViewLifecycleOwner(), foldEnabled -> {
-                    if (foldEnabled == foldSupportEnabled) {
-                        // Including the emission on registration, the value onCreateView read.
-                        return;
-                    }
-                    foldSupportEnabled = foldEnabled;
-                    if (!getResources().getBoolean(R.bool.isTablet)) {
-                        return;
-                    }
-                    if (followsDefaultPostLayout()) {
-                        changePostLayout(SharedPreferencesUtils.getInt(mSharedPreferences, foldEnabled
-                                ? SharedPreferencesUtils.DEFAULT_POST_LAYOUT_UNFOLDED_KEY
-                                : SharedPreferencesUtils.DEFAULT_POST_LAYOUT_KEY, "0"), true);
-                    } else {
-                        // Its own layout stays, but the column count is re-read.
-                        changePostLayout(postLayout, true);
                     }
                 });
 
@@ -2087,23 +2055,9 @@ public class PostFragment extends PostFragmentBase implements FragmentCommunicat
 
     @Subscribe
     public void onChangeDefaultPostLayoutEvent(ChangeDefaultPostLayoutEvent changeDefaultPostLayoutEvent) {
-        // An unfolded tablet shows the unfolded default instead, so this one is not its to apply.
-        if (!usesUnfoldedPostLayout() && followsDefaultPostLayout()) {
+        if (followsDefaultPostLayout()) {
             changePostLayout(changeDefaultPostLayoutEvent.defaultPostLayout, true);
         }
-    }
-
-    @Subscribe
-    public void onChangeDefaultPostLayoutUnfoldedEvent(ChangeDefaultPostLayoutUnfoldedEvent event) {
-        if (usesUnfoldedPostLayout() && followsDefaultPostLayout()) {
-            changePostLayout(event.defaultPostLayoutUnfolded, true);
-        }
-    }
-
-    /** Whether this feed shows the unfolded default post layout: a tablet with fold support on. */
-    private boolean usesUnfoldedPostLayout() {
-        return getResources().getBoolean(R.bool.isTablet)
-                && mSharedPreferences.getBoolean(SharedPreferencesUtils.ENABLE_FOLD_SUPPORT, false);
     }
 
     /**

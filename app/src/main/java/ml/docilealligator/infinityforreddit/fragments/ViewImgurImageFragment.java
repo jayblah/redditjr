@@ -49,6 +49,7 @@ import ml.docilealligator.infinityforreddit.utils.MediaSystemUi;
 import ml.docilealligator.infinityforreddit.utils.MediaFileNameUtils;
 import ml.docilealligator.infinityforreddit.utils.RotateButton;
 import ml.docilealligator.infinityforreddit.utils.ShareImageFile;
+import ml.docilealligator.infinityforreddit.utils.ImageLimits;
 import ml.docilealligator.infinityforreddit.utils.SharedPreferencesUtils;
 import ml.docilealligator.infinityforreddit.utils.Utils;
 import ml.docilealligator.infinityforreddit.viewmodels.ViewGalleryViewModel;
@@ -103,8 +104,7 @@ public class ViewImgurImageFragment extends Fragment implements ToolbarStateFoll
         // factory rather than through the subsampling view; the strategy is what keeps that decode
         // down to the same resolution budget the feed uses.
         binding.imageViewViewImgurImageFragment.setImageViewFactory(new GlideGifImageViewFactory(
-                new SaveMemoryCenterInisdeDownsampleStrategy(SharedPreferencesUtils.getInt(
-                        mSharedPreferences, SharedPreferencesUtils.POST_FEED_MAX_RESOLUTION, "5000000"))));
+                new SaveMemoryCenterInisdeDownsampleStrategy(ImageLimits.MAX_PIXELS)));
 
         binding.imageViewViewImgurImageFragment.setImageLoaderCallback(new ImageLoader.Callback() {
             @Override

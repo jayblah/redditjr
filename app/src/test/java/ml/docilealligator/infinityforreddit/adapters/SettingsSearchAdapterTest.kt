@@ -108,8 +108,11 @@ class SettingsSearchAdapterTest {
     @Test
     fun anEmptyQueryPutsWhatWasOpenedBeforeFirst() {
         val items = SettingsSearchRegistry.getInstance().items
-        val first = items[items.size - 1]
-        val second = items[items.size / 2]
+        // Rows that share an id (the same setting listed on two screens) are one entry to the history,
+        // so the two picked here must each have an id of their own.
+        val unique = items.filter { item -> items.count { it.id == item.id } == 1 }
+        val first = unique[unique.size - 1]
+        val second = unique[unique.size / 2]
         adapter.setRecent(listOf(first.id, second.id))
 
         adapter.filter("")

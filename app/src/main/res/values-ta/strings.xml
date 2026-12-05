@@ -439,7 +439,6 @@
     <string name="settings_time_format_title">"நேர வடிவம்"</string>
     <string name="settings_category_post_title">"இடுகை"</string>
     <string name="settings_default_post_layout">"இயல்புநிலை இடுகை தளவமைப்பு"</string>
-    <string name="settings_default_post_layout_unfolded">"மடிக்கக்கூடிய அன்ஃபோல்டிற்கான இயல்புநிலை இடுகை தளவமைப்பு"</string>
     <string name="settings_default_link_post_layout">"இயல்புநிலை இணைப்பு இடுகை தளவமைப்பு"</string>
     <string name="settings_show_divider_in_compact_layout">"வகுப்பானைக் காட்டு"</string>
     <string name="settings_post_compact_thumbnail_size">"சிறுபட அளவு"</string>
@@ -514,8 +513,6 @@
     <string name="settings_credits_national_flags_summary">"www.flaticon.com இலிருந்து Freepik ஆல் உருவாக்கப்பட்ட ஐகான்"</string>
     <string name="settings_group_global">"குளோபல்"</string>
     <string name="settings_group_other">"மற்றவை"</string>
-    <string name="settings_device_title">"சாதனம்"</string>
-    <string name="settings_device_summary">"மடிக்கக்கூடிய ஆதரவு, படத்தின் டிகோடிங் வரம்பு"</string>
     <string name="settings_miscellaneous_title">"இதர"</string>
     <string name="settings_respect_subreddit_recommended_comment_sort_type_title">"மரியாதை சப்ரெடிட் பரிந்துரைக்கப்பட்ட கருத்து வரிசைப்படுத்தல் வகை"</string>
     <string name="settings_respect_subreddit_recommended_comment_sort_type_summary">"இயக்கப்பட்டிருக்கும் போது, கருத்து வரிசைப்படுத்தலைச் சேமித்தல் இயக்கப்படும்போது, ஒரு வரிசையைத் தேர்ந்தெடுக்கும் வரை பயன்படுத்தப்படும், முடக்கப்பட்டிருக்கும்போது பயன்படுத்தப்படாது, மேலும் கருத்துரை வரிசைப்படுத்தலைச் சேமித்தல் முடக்கப்பட்டிருக்கும்போது இயக்கப்படும்போது பயன்படுத்தப்படும்"</string>
@@ -596,7 +593,6 @@
     <string name="settings_app_lock_title">"செயலி பூட்டு"</string>
     <string name="settings_app_lock_summary">"பயன்பாட்டைப் பயன்படுத்துவதற்கு முன் அங்கீகாரம் தேவை"</string>
     <string name="settings_app_lock_timeout_title">"செயலி பூட்டு நேரமுடிந்தது"</string>
-    <string name="settings_enable_fold_support_title">"மடிப்பு தொலைபேசி ஆதரவை இயக்கவும்"</string>
     <string name="settings_default_playback_speed_title">"இயல்புநிலை பின்னணி வேகம்"</string>
     <string name="settings_link_handler_value_external_browser">"வெளிப்புற உலாவி"</string>
     <string name="settings_link_handler_value_custom_tab">"தனிப்பயன் கீற்று"</string>
@@ -617,9 +613,6 @@
     <string name="settings_disable_profile_avatar_animation_title">"சுயவிவர அவதார் அனிமேஷனை முடக்கு"</string>
     <string name="settings_show_user_prefix_title">"பயனர் முன்னொட்டைக் காட்டு"</string>
     <string name="settings_hide_upvote_ratio_title">"ஆதரவு விகிதத்தை மறை"</string>
-    <string name="settings_miscellaneous_dangerous_group_title">"ஆபத்தானது"</string>
-    <string name="settings_post_feed_max_resolution_warning_title">"உயர் தெளிவுத்திறனில் முன்னோட்டங்களைக் காட்ட மதிப்பை அதிகரிக்கவும், ஆனால் பயன்பாடு எதிர்பாராதவிதமாக செயலிழக்கக்கூடும்."</string>
-    <string name="settings_post_feed_max_resolution_title">"போஸ்ட் ஃபீட் முன்னோட்டம் அதிகபட்ச தெளிவுத்திறன் (அகலம் * உயரம்)"</string>
     <string name="settings_reddit_video_default_resolution">"Reddit வீடியோ இயல்புநிலை தீர்மானம்"</string>
     <string name="settings_redgifs_video_default_resolution">"Redgifs வீடியோ இயல்புநிலை தீர்மானம்"</string>
     <string name="settings_mlb_video_default_bitrate">"MLB வீடியோ இயல்புநிலை பிட்ரேட்"</string>

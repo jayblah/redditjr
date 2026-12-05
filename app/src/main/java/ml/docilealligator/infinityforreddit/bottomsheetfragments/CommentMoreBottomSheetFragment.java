@@ -32,6 +32,7 @@ import ml.docilealligator.infinityforreddit.post.FetchRemovedPost;
 import ml.docilealligator.infinityforreddit.post.Post;
 import ml.docilealligator.infinityforreddit.thing.MediaMetadata;
 import ml.docilealligator.infinityforreddit.utils.ShareScreenshotUtilsKt;
+import ml.docilealligator.infinityforreddit.utils.ImageLimits;
 import ml.docilealligator.infinityforreddit.utils.SharedPreferencesUtils;
 import ml.docilealligator.infinityforreddit.utils.TextToSpeechHelper;
 import ml.docilealligator.infinityforreddit.utils.Utils;
@@ -206,8 +207,7 @@ public class CommentMoreBottomSheetFragment extends LandscapeExpandedRoundedBott
                         java.util.Objects.requireNonNull(activity.getDefaultSharedPreferences().getString(SharedPreferencesUtils.TIME_FORMAT_KEY,
                                 SharedPreferencesUtils.TIME_FORMAT_DEFAULT_VALUE)),
                         new SaveMemoryCenterInisdeDownsampleStrategy(
-                                SharedPreferencesUtils.getInt(activity.getDefaultSharedPreferences(),
-                                        SharedPreferencesUtils.POST_FEED_MAX_RESOLUTION, "5000000"))
+                                ImageLimits.MAX_PIXELS)
                 );
             });
         }

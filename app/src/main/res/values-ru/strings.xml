@@ -441,7 +441,6 @@
     <string name="settings_time_format_title">"Формат времени"</string>
     <string name="settings_category_post_title">"Пост"</string>
     <string name="settings_default_post_layout">"Вид поста по умолчанию"</string>
-    <string name="settings_default_post_layout_unfolded">"Макет публикации по умолчанию для складного развернутого"</string>
     <string name="settings_default_link_post_layout">"Вид поста со ссылками по умолчанию"</string>
     <string name="settings_show_divider_in_compact_layout">"Показывать разделитель"</string>
     <string name="settings_post_compact_thumbnail_size">"Размер миниатюры"</string>
@@ -519,8 +518,6 @@
     <string name="settings_credits_national_flags_summary">"Значок создан Freepik из www.flaticon.com"</string>
     <string name="settings_group_global">"Глобальный"</string>
     <string name="settings_group_other">"Другое"</string>
-    <string name="settings_device_title">"Устройство"</string>
-    <string name="settings_device_summary">"Складная поддержка, ограничение декодирования изображений"</string>
     <string name="settings_miscellaneous_title">"Прочее"</string>
     <string name="settings_respect_subreddit_recommended_comment_sort_type_title">"Учитывать рекомендуемый тип сортировки сабреддита"</string>
     <string name="settings_respect_subreddit_recommended_comment_sort_type_summary">"Тип сортировки комментариев не будет сохранен"</string>
@@ -601,7 +598,6 @@
     <string name="settings_app_lock_title">"Блокировка приложения"</string>
     <string name="settings_app_lock_summary">"Перед использованием приложения требуется аутентификация"</string>
     <string name="settings_app_lock_timeout_title">"Время ожидания блокировки приложения"</string>
-    <string name="settings_enable_fold_support_title">"Включить поддержку складного телефона"</string>
     <string name="settings_default_playback_speed_title">"Скорость воспроизведения по умолчанию"</string>
     <string name="settings_link_handler_value_external_browser">"Внешний браузер"</string>
     <string name="settings_link_handler_value_custom_tab">"Пользовательская вкладка"</string>
@@ -622,9 +618,6 @@
     <string name="settings_disable_profile_avatar_animation_title">"Отключить анимацию аватара профиля"</string>
     <string name="settings_show_user_prefix_title">"Показать префикс пользователя"</string>
     <string name="settings_hide_upvote_ratio_title">"Скрыть соотношение голосов"</string>
-    <string name="settings_miscellaneous_dangerous_group_title">"Опасно"</string>
-    <string name="settings_post_feed_max_resolution_warning_title">"Можно увеличивать это значение, чтобы показывать предварительный просмотр в более высоком разрешении, но приложение может аварийно закрываться."</string>
-    <string name="settings_post_feed_max_resolution_title">"Максимальное разрешение предросмотра постов (ширина × высота)"</string>
     <string name="settings_reddit_video_default_resolution">"Разрешение видео Reddit по умолчанию"</string>
     <string name="settings_redgifs_video_default_resolution">"Redgifs Разрешение видео по умолчанию"</string>
     <string name="settings_mlb_video_default_bitrate">"Битрейт видео MLB по умолчанию"</string>

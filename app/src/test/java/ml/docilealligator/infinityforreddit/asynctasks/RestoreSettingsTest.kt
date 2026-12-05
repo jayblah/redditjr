@@ -194,7 +194,7 @@ class RestoreSettingsTest {
     fun `this device's own download folders and times are not replaced`() {
         defaultPreferences.edit()
             .putString(SharedPreferencesUtils.IMAGE_DOWNLOAD_LOCATION, "content://tablet/tree/images")
-            .putLong(SharedPreferencesUtils.LAST_UPDATE_CHECK_TIME, 5L)
+            .putLong(SharedPreferencesUtils.LAST_FOREGROUND_TIME, 5L)
             .commit()
         val database = realDatabase()
         try {
@@ -211,7 +211,7 @@ class RestoreSettingsTest {
                 defaultPreferences.getString(SharedPreferencesUtils.IMAGE_DOWNLOAD_LOCATION, null))
             assertFalse("a folder this device never chose is not taken from the phone",
                 defaultPreferences.contains(SharedPreferencesUtils.GIF_DOWNLOAD_LOCATION))
-            assertEquals(5L, defaultPreferences.getLong(SharedPreferencesUtils.LAST_UPDATE_CHECK_TIME, 0L))
+            assertEquals(5L, defaultPreferences.getLong(SharedPreferencesUtils.LAST_FOREGROUND_TIME, 0L))
             assertEquals("2", defaultPreferences.getString(SharedPreferencesUtils.THEME_KEY, null))
         } finally {
             database.close()

@@ -60,6 +60,7 @@ import ml.docilealligator.infinityforreddit.thing.ReplyNotificationsToggle;
 import ml.docilealligator.infinityforreddit.thing.SaveThing;
 import ml.docilealligator.infinityforreddit.thing.SortType;
 import ml.docilealligator.infinityforreddit.utils.SharedPreferencesLiveDataKt;
+import ml.docilealligator.infinityforreddit.utils.ImageLimits;
 import ml.docilealligator.infinityforreddit.utils.SharedPreferencesUtils;
 import ml.docilealligator.infinityforreddit.utils.SwipeActionLevels;
 import ml.docilealligator.infinityforreddit.utils.SwipeActionPreferences;
@@ -291,8 +292,7 @@ public class CommentsListingFragment extends Fragment implements FragmentCommuni
                     .observe(getViewLifecycleOwner(), value -> rebuildAdapterIfSettingsChanged());
         }
         for (String key : new String[]{SharedPreferencesUtils.TIME_FORMAT_KEY,
-                SharedPreferencesUtils.EMBEDDED_MEDIA_TYPE, SharedPreferencesUtils.DATA_SAVING_MODE,
-                SharedPreferencesUtils.POST_FEED_MAX_RESOLUTION}) {
+                SharedPreferencesUtils.EMBEDDED_MEDIA_TYPE, SharedPreferencesUtils.DATA_SAVING_MODE}) {
             SharedPreferencesLiveDataKt.stringLiveData(mSharedPreferences, key, "")
                     .observe(getViewLifecycleOwner(), value -> rebuildAdapterIfSettingsChanged());
         }
@@ -443,7 +443,7 @@ public class CommentsListingFragment extends Fragment implements FragmentCommuni
                 SharedPreferencesUtils.getInt(mSharedPreferences, SharedPreferencesUtils.EMBEDDED_MEDIA_TYPE, "15"),
                 Objects.requireNonNull(mSharedPreferences.getString(SharedPreferencesUtils.DATA_SAVING_MODE,
                         SharedPreferencesUtils.DATA_SAVING_MODE_OFF)),
-                SharedPreferencesUtils.getInt(mSharedPreferences, SharedPreferencesUtils.POST_FEED_MAX_RESOLUTION, "5000000"));
+                ImageLimits.MAX_PIXELS);
     }
 
     /**

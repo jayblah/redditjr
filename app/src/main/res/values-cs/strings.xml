@@ -442,7 +442,6 @@
     <string name="settings_time_format_title">"Formát času"</string>
     <string name="settings_category_post_title">"Příspěvek"</string>
     <string name="settings_default_post_layout">"Výchozí rozložení příspěvků"</string>
-    <string name="settings_default_post_layout_unfolded">"Výchozí rozvržení příspěvků pro rozložený skládací telefon"</string>
     <string name="settings_default_link_post_layout">"Výchozí rozložení příspěvků"</string>
     <string name="settings_show_divider_in_compact_layout">"Zobrazit oddělovač"</string>
     <string name="settings_post_compact_thumbnail_size">"Velikost miniatury"</string>
@@ -520,8 +519,6 @@ Automatické přehrávání videí je zakázáno."</string>
     <string name="settings_credits_national_flags_summary">"Ikonu vytvořil Freepik z www.flaticon.com"</string>
     <string name="settings_group_global">"Globální"</string>
     <string name="settings_group_other">"Ostatní"</string>
-    <string name="settings_device_title">"Zařízení"</string>
-    <string name="settings_device_summary">"Skládací podpora, limit dekódování obrazu"</string>
     <string name="settings_miscellaneous_title">"Různé"</string>
     <string name="settings_respect_subreddit_recommended_comment_sort_type_title">"Respektovat doporučené řazení komentářů subredditu"</string>
     <string name="settings_respect_subreddit_recommended_comment_sort_type_summary">"Typ řazení komentářů nebude uložen"</string>
@@ -602,7 +599,6 @@ Automatické přehrávání videí je zakázáno."</string>
     <string name="settings_app_lock_title">"Zámek aplikace"</string>
     <string name="settings_app_lock_summary">"Vyžadovat ověření před použitím aplikace"</string>
     <string name="settings_app_lock_timeout_title">"Vypršení zámku aplikace"</string>
-    <string name="settings_enable_fold_support_title">"Povolit podporu ohebných telefonů"</string>
     <string name="settings_default_playback_speed_title">"Výchozí rychlost přehrávání"</string>
     <string name="settings_link_handler_value_external_browser">"Externí prohlížeč"</string>
     <string name="settings_link_handler_value_custom_tab">"Vlastní záložka"</string>
@@ -623,9 +619,6 @@ Automatické přehrávání videí je zakázáno."</string>
     <string name="settings_disable_profile_avatar_animation_title">"Zakázat animaci avatara profilu"</string>
     <string name="settings_show_user_prefix_title">"Zobrazit předponu uživatele"</string>
     <string name="settings_hide_upvote_ratio_title">"Skrýt poměr hlasů pro"</string>
-    <string name="settings_miscellaneous_dangerous_group_title">"Nebezpečné"</string>
-    <string name="settings_post_feed_max_resolution_warning_title">"Zvyš hodnotu pro zobrazení náhledů ve vyšším rozlišení. Může to způsobit náhlé pády aplikace."</string>
-    <string name="settings_post_feed_max_resolution_title">"Maximální rozlišení zdroje příspěvků (šířka * výška)"</string>
     <string name="settings_reddit_video_default_resolution">"Výchozí rozlišení videa"</string>
     <string name="settings_redgifs_video_default_resolution">"Redgifs Výchozí rozlišení videa"</string>
     <string name="settings_mlb_video_default_bitrate">"Výchozí bitová rychlost videa MLB"</string>
