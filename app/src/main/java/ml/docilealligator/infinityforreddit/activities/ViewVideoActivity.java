@@ -109,6 +109,8 @@ import ml.docilealligator.infinityforreddit.services.DownloadRedditVideoService;
 import ml.docilealligator.infinityforreddit.utils.APIUtils;
 import ml.docilealligator.infinityforreddit.utils.MediaFileNameUtils;
 import ml.docilealligator.infinityforreddit.utils.RotateButton;
+import ml.docilealligator.infinityforreddit.utils.MediaClose;
+import ml.docilealligator.infinityforreddit.utils.MediaSystemUi;
 import ml.docilealligator.infinityforreddit.utils.SharedPreferencesUtils;
 import ml.docilealligator.infinityforreddit.utils.Utils;
 import ml.docilealligator.infinityforreddit.videoautoplay.DurationAwareSeekPlayer;
@@ -321,6 +323,7 @@ public class ViewVideoActivity extends AppCompatActivity
 
         binding = new ViewVideoActivityBindingAdapter(ActivityViewVideoZoomableBinding.inflate(getLayoutInflater()));
         setContentView(binding.getRoot());
+        MediaClose.bind(this);
 
         EventBus.getDefault().register(this);
 
@@ -504,23 +507,10 @@ public class ViewVideoActivity extends AppCompatActivity
         {
             playerControlView = findViewById(R.id.player_control_view_view_video_activity);
             playerControlView.addVisibilityListener(visibility -> {
-                switch (visibility) {
-                    case View.GONE:
-
-                        getWindow().getDecorView().setSystemUiVisibility(
-                                View.SYSTEM_UI_FLAG_LAYOUT_STABLE
-                                        | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
-                                        | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
-                                        | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION
-                                        | View.SYSTEM_UI_FLAG_FULLSCREEN
-                                        | View.SYSTEM_UI_FLAG_IMMERSIVE);
-                        break;
-                    case View.VISIBLE:
-
-                        getWindow().getDecorView().setSystemUiVisibility(
-                                View.SYSTEM_UI_FLAG_LAYOUT_STABLE
-                                        | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
-                                        | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN);
+                if (visibility == View.GONE || visibility == View.VISIBLE) {
+                    boolean hidden = visibility == View.GONE;
+                    MediaSystemUi.apply(getWindow().getDecorView(), hidden);
+                    MediaClose.setShown(this, !hidden);
                 }
             });
             playerControlView.setPlayer(new DurationAwareSeekPlayer(player));

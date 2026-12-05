@@ -2,6 +2,15 @@
 
 ---
 
+8.3.3.9.1.54 / 2026-12-05
+============
+**Added**
+* A round close button in the top corner of every full-screen viewer (single image, video, Reddit gallery, Imgur album). It shows and hides with the toolbar
+* The single image viewer remembers whether the toolbar was hidden, as galleries and video already do
+
+**Changed**
+* Tap to Change Item uses three zones: the left 30% goes back, the right 30% goes forward, and the middle shows or hides the toolbar
+
 8.3.3.9.1.53 / 2026-12-05
 ============
 **Added**

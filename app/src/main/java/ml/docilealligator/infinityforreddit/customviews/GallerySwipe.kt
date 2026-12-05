@@ -8,6 +8,9 @@ object GallerySwipe {
 
     enum class Action { NONE, NEXT, PREVIOUS, CLOSE, COMMENTS }
 
+    /** The share of the screen width each side zone takes; the middle takes the rest. */
+    private const val SIDE_ZONE = 0.3f
+
     /**
      * With [vertical] swiping, up and down change the item, a swipe right closes the gallery and a
      * swipe left opens the comments from any item. Without it the pager changes the item sideways by itself, a swipe right on the first
@@ -40,10 +43,11 @@ object GallerySwipe {
     }
 
     /**
-     * What a tap does with Tap to Change Item on: the left half of the screen goes back and the
-     * right half goes forward. Past either end it leaves the item, as swiping on past it does: a
-     * tap on the left of the first item closes the gallery and, where the gallery has comments, a
-     * tap on the right of the last one opens them.
+     * What a tap does with Tap to Change Item on. The screen is three zones: the left goes back, the
+     * right goes forward, and the middle is none of the gallery's business, so it reaches the item,
+     * which shows or hides the toolbar as it does with the setting off. Past either end the sides
+     * leave the item, as swiping on past it does: a tap on the left of the first item closes the
+     * gallery and, where the gallery has comments, a tap on the right of the last one opens them.
      */
     @JvmStatic
     fun tapPage(
@@ -68,7 +72,9 @@ object GallerySwipe {
     @JvmStatic
     fun tapAction(x: Float, width: Float, page: Int, count: Int, hasComments: Boolean): Action = when {
         width <= 0f -> Action.NONE
-        x < width / 2 -> if (page > 0) Action.PREVIOUS else Action.CLOSE
-        else -> if (page < count - 1) Action.NEXT else if (hasComments) Action.COMMENTS else Action.NONE
+        x < width * SIDE_ZONE -> if (page > 0) Action.PREVIOUS else Action.CLOSE
+        x > width * (1 - SIDE_ZONE) ->
+            if (page < count - 1) Action.NEXT else if (hasComments) Action.COMMENTS else Action.NONE
+        else -> Action.NONE
     }
 }

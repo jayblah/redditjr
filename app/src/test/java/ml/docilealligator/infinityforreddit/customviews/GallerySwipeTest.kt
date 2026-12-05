@@ -78,6 +78,15 @@ class GallerySwipeTest {
     }
 
     @Test
+    fun tapInTheMiddleIsLeftForTheToolbar() {
+        for (page in 0..4) {
+            assertEquals(Action.NONE, GallerySwipe.tapAction(500f, 1000f, page, 5, true))
+        }
+        assertEquals(Action.NONE, GallerySwipe.tapAction(301f, 1000f, 0, 5, true))
+        assertEquals(Action.NONE, GallerySwipe.tapAction(699f, 1000f, 4, 5, true))
+    }
+
+    @Test
     fun tapPastEitherEndLeavesTheGallery() {
         assertEquals(Action.CLOSE, GallerySwipe.tapAction(100f, 1000f, 0, 5, true))
         assertEquals(Action.COMMENTS, GallerySwipe.tapAction(900f, 1000f, 4, 5, true))
