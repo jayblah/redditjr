@@ -323,7 +323,7 @@ public class ViewVideoActivity extends AppCompatActivity
 
         binding = new ViewVideoActivityBindingAdapter(ActivityViewVideoZoomableBinding.inflate(getLayoutInflater()));
         setContentView(binding.getRoot());
-        MediaClose.bind(this);
+        MediaClose.bind(this, mSharedPreferences);
 
         EventBus.getDefault().register(this);
 
@@ -1152,6 +1152,7 @@ public class ViewVideoActivity extends AppCompatActivity
                     int rootWidth = binding.getRoot().getWidth();
                     boolean inEdgeGestureZone = ev.getX() < leftGestureInset
                             || (rootWidth > 0 && ev.getX() > rootWidth - rightGestureInset);
+                    closeButtonTouch = MediaClose.isTouching(this, ev);
                     scrubGestureRejected = isTouchInsideControls(ev) || inEdgeGestureZone;
                     break;
                 case MotionEvent.ACTION_POINTER_DOWN:
@@ -1167,7 +1168,7 @@ public class ViewVideoActivity extends AppCompatActivity
                     break;
                 case MotionEvent.ACTION_MOVE:
                     // Pan while zoomed in (single finger, not mid-pinch).
-                    if (scaleFactor > 1.0f && !scaling && ev.getPointerCount() == 1) {
+                    if (scaleFactor > 1.0f && !scaling && ev.getPointerCount() == 1 && !closeButtonTouch) {
                         float dx = ev.getX() - lastTouchX;
                         float dy = ev.getY() - lastTouchY;
                         if (!isDragging
@@ -1298,7 +1299,13 @@ public class ViewVideoActivity extends AppCompatActivity
         setSwipeToDismissEnabled(scaleFactor <= 1.0f);
     }
 
+    /** The gesture in progress began on the close button, which moves itself. */
+    private boolean closeButtonTouch;
+
     private boolean isTouchInsideControls(MotionEvent ev) {
+        if (MediaClose.isTouching(this, ev)) {
+            return true;
+        }
         if (playerControlView == null || !playerControlView.isVisible()) {
             return false;
         }

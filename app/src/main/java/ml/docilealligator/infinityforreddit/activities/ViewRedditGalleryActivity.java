@@ -155,7 +155,7 @@ public class ViewRedditGalleryActivity extends AppCompatActivity
 
         binding = ActivityViewRedditGalleryBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
-        MediaClose.bind(this);
+        MediaClose.bind(this, sharedPreferences);
         MediaClose.setShown(this, !isActionBarHidden);
 
         EventBus.getDefault().register(this);

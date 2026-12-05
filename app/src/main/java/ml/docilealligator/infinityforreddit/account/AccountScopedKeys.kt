@@ -101,7 +101,7 @@ object AccountScopedKeys {
         "pull_to_refresh",
         "swipe_between_posts", "tab_switching_sensitivity", "swipe_right_to_go_back_sensitivity",
         "swipe_action_sensitivity_in_comments", "navigation_drawer_swipe_area",
-        "swipe_vertically_to_go_back_from_media", "lock_jump_to_next_top_level_comment_button",
+        "swipe_vertically_to_go_back_from_media", "media_close_button", "lock_jump_to_next_top_level_comment_button",
         "swipe_up_to_hide_jump_to_next_top_level_comments_button", "swap_tap_and_long_in_comments",
         "long_press_post_non_media_area", "long_press_post_media",
         "enable_swipe_action", "swipe_left_action", "swipe_right_action",

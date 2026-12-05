@@ -81,6 +81,19 @@
         app:key="swipe_vertically_to_go_back_from_media"
         app:title="@string/settings_swipe_vertically_to_go_back_from_media_title" />
 
+    <ml.docilealligator.infinityforreddit.customviews.preference.ThemedSwitchPreference
+        app:defaultValue="true"
+        app:key="media_close_button"
+        app:summary="@string/settings_media_close_button_summary"
+        app:title="@string/settings_media_close_button_title" />
+
+    <!-- An action, not a setting: nothing is stored under this key. -->
+    <ml.docilealligator.infinityforreddit.customviews.preference.ThemedPreference
+        android:persistent="false"
+        app:dependency="media_close_button"
+        app:key="media_close_button_reset_position"
+        app:title="@string/settings_media_close_button_reset_title" />
+
     <ml.docilealligator.infinityforreddit.customviews.preference.ThemedPreferenceCategory
         app:title="@string/settings_category_comment_title" />
 

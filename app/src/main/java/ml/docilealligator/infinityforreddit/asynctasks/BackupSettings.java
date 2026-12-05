@@ -61,8 +61,8 @@ public class BackupSettings {
     /**
      * Settings that only mean something on the device that wrote them, so a backup does not carry
      * them and a restore leaves this device's own alone: a download folder is a permission this
-     * device was granted on one folder of its own storage, and the last-open time is bookkeeping about
-     * this device's last run. Restored onto another device the folders would point where nothing may
+     * device was granted on one folder of its own storage, the close button's position is where it was left on
+     * this device's own screen, and the last-open time is bookkeeping about this device's last run. Restored onto another device the folders would point where nothing may
      * be written, and downloads would fail without saying why.
      */
     static final Set<String> DEVICE_BOUND_KEYS = Collections.unmodifiableSet(new HashSet<>(Arrays.asList(
@@ -70,6 +70,10 @@ public class BackupSettings {
             SharedPreferencesUtils.GIF_DOWNLOAD_LOCATION,
             SharedPreferencesUtils.VIDEO_DOWNLOAD_LOCATION,
             SharedPreferencesUtils.NSFW_DOWNLOAD_LOCATION,
+            SharedPreferencesUtils.MEDIA_CLOSE_BUTTON_PORTRAIT_X,
+            SharedPreferencesUtils.MEDIA_CLOSE_BUTTON_PORTRAIT_Y,
+            SharedPreferencesUtils.MEDIA_CLOSE_BUTTON_LANDSCAPE_X,
+            SharedPreferencesUtils.MEDIA_CLOSE_BUTTON_LANDSCAPE_Y,
             SharedPreferencesUtils.LAST_FOREGROUND_TIME)));
 
     public static void backupSettings(Context context, Executor executor, Handler handler,

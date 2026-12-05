@@ -2,6 +2,15 @@
 
 ---
 
+8.3.3.9.1.58 / 2026-12-05
+============
+**Added**
+* Press and hold the close button in a media viewer, then drag, to move it. It stays where you leave it, separately for portrait and landscape, and cannot be dragged under the status bar or navigation bar
+* Settings > Gestures and Buttons: Close Button in Media Viewers turns the button off, and Reset Close Button Position puts it back in the top-right corner
+
+**Changed**
+* The close button is a smaller floating button, the same kind the post screen uses
+
 8.3.3.9.1.57 / 2026-12-05
 ============
 **Changed**

@@ -135,7 +135,7 @@ public class ViewImageOrGifActivity extends AppCompatActivity
 
         binding = ActivityViewImageOrGifBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
-        MediaClose.bind(this);
+        MediaClose.bind(this, mSharedPreferences);
 
         EventBus.getDefault().register(this);
 
