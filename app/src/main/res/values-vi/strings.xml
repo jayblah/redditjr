@@ -512,7 +512,6 @@ Tự động phát video bị tắt."</string>
     <string name="settings_credits_national_flags_summary">"Biểu tượng được tạo bởi Freepik từ www.flaticon.com"</string>
     <string name="settings_group_global">"Toàn cầu"</string>
     <string name="settings_group_other">"Khác"</string>
-    <string name="settings_miscellaneous_title">"Khác"</string>
     <string name="settings_respect_subreddit_recommended_comment_sort_type_title">"Tôn trọng loại sắp xếp bình luận được subreddit khuyên dùng"</string>
     <string name="settings_respect_subreddit_recommended_comment_sort_type_summary">"Loại sắp xếp bình luận sẽ không được lưu"</string>
     <string name="settings_post_filter_title">"Bộ lọc bài đăng"</string>
@@ -635,7 +634,6 @@ Tự động phát video bị tắt."</string>
     <string name="settings_post_filter_summary">"Tạo và quản lý bộ lọc ẩn bài viết"</string>
     <string name="settings_comment_filter_summary">"Tạo và quản lý bộ lọc ẩn bình luận"</string>
     <string name="settings_sort_type_summary">"Loại sắp xếp mặc định và phạm vi thời gian cho các tài khoản con, người dùng và bình luận"</string>
-    <string name="settings_miscellaneous_summary">"Xử lý liên kết, trình duyệt, lịch sử tìm kiếm và ngôn ngữ"</string>
     <string name="settings_api_keys_title">"Khóa API"</string>
     <string name="settings_api_keys_summary">"Nhập khóa API của riêng bạn, bao gồm ID khách hàng của bạn"</string>
     <string name="settings_enable_api_key_overrides_title">"Kích hoạt ghi đè"</string>

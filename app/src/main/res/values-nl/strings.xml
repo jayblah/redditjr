@@ -515,7 +515,6 @@ Automatisch afspelen van video is uitgeschakeld."</string>
     <string name="settings_credits_national_flags_summary">"Icoon gemaakt door Freepik van www.flaticon.com"</string>
     <string name="settings_group_global">"Wereldwijd"</string>
     <string name="settings_group_other">"Overige"</string>
-    <string name="settings_miscellaneous_title">"Diversen"</string>
     <string name="settings_respect_subreddit_recommended_comment_sort_type_title">"Respecteer Subreddit Aanbevolen Sorteertype voor Reacties"</string>
     <string name="settings_respect_subreddit_recommended_comment_sort_type_summary">"Het sorteertype voor reacties wordt niet opgeslagen"</string>
     <string name="settings_post_filter_title">"Berichtenfilter"</string>
@@ -638,7 +637,6 @@ Automatisch afspelen van video is uitgeschakeld."</string>
     <string name="settings_post_filter_summary">"Maak en beheer filters die berichten verbergen"</string>
     <string name="settings_comment_filter_summary">"Maak en beheer filters die opmerkingen verbergen"</string>
     <string name="settings_sort_type_summary">"Standaard sorteertype en tijdbereik voor subreddits, gebruikers en opmerkingen"</string>
-    <string name="settings_miscellaneous_summary">"Linkverwerking, browser, zoekgeschiedenis en taal"</string>
     <string name="settings_api_keys_title">"API-sleutels"</string>
     <string name="settings_api_keys_summary">"Je eigen API-sleutels invoeren, inclusief je client-ID"</string>
     <string name="settings_enable_api_key_overrides_title">"Overschrijvingen inschakelen"</string>

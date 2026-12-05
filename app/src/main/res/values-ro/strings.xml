@@ -519,7 +519,6 @@ Redarea automată a videoclipurilor este dezactivată."</string>
     <string name="settings_credits_national_flags_summary">"Pictogramă realizată de Freepik din www.flaticon.com"</string>
     <string name="settings_group_global">"Global"</string>
     <string name="settings_group_other">"Altele"</string>
-    <string name="settings_miscellaneous_title">"Diverse"</string>
     <string name="settings_respect_subreddit_recommended_comment_sort_type_title">"Respectă Tipul Recomandat de Subreddit pentru Sortarea Comentariilor"</string>
     <string name="settings_respect_subreddit_recommended_comment_sort_type_summary">"Tipul de sortare a comentariilor nu va fi salvat"</string>
     <string name="settings_post_filter_title">"Filtru de Postări"</string>
@@ -642,7 +641,6 @@ Redarea automată a videoclipurilor este dezactivată."</string>
     <string name="settings_post_filter_summary">"Creează și gestionează filtre care ascund postările"</string>
     <string name="settings_comment_filter_summary">"Creează și gestionează filtre care ascund comentariile"</string>
     <string name="settings_sort_type_summary">"Tipul de sortare implicit și intervalul de timp pentru subreddite, utilizatori și comentarii"</string>
-    <string name="settings_miscellaneous_summary">"Gestionarea linkurilor, browser, istoric de căutare și limbă"</string>
     <string name="settings_api_keys_title">"Chei API"</string>
     <string name="settings_api_keys_summary">"Introdu propriile chei API, inclusiv ID-ul tău de client"</string>
     <string name="settings_enable_api_key_overrides_title">"Activare suprascrieri"</string>

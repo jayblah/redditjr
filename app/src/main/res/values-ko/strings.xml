@@ -516,7 +516,6 @@
     <string name="settings_credits_national_flags_summary">"www.flaticon.com의 Freepik에서 만든 아이콘"</string>
     <string name="settings_group_global">"글로벌"</string>
     <string name="settings_group_other">"기타"</string>
-    <string name="settings_miscellaneous_title">"기타"</string>
     <string name="settings_respect_subreddit_recommended_comment_sort_type_title">"Respect Subreddit 권장 댓글 정렬 유형 기본적으로"</string>
     <string name="settings_respect_subreddit_recommended_comment_sort_type_summary">"Save Comment Sort가 활성화된 경우 정렬을 선택할 때까지 활성화된 경우 사용되며, 비활성화된 경우에는 사용되지 않으며 Save Comment Sort가 비활성화된 경우 활성화된 경우 사용됩니다."</string>
     <string name="settings_post_filter_title">"포스트 필터"</string>
@@ -639,7 +638,6 @@
     <string name="settings_post_filter_summary">"게시물을 숨기는 필터 생성 및 관리"</string>
     <string name="settings_comment_filter_summary">"댓글을 숨기는 필터 생성 및 관리"</string>
     <string name="settings_sort_type_summary">"하위 레딧, 사용자 및 댓글에 대한 기본 정렬 유형 및 시간 범위"</string>
-    <string name="settings_miscellaneous_summary">"링크 처리, 브라우저, 검색 기록 및 언어"</string>
     <string name="settings_api_keys_title">"API 키"</string>
     <string name="settings_api_keys_summary">"클라이언트 ID를 포함하여 자신만의 API 키를 입력하세요."</string>
     <string name="settings_enable_api_key_overrides_title">"재정의 활성화"</string>

@@ -599,6 +599,8 @@
     <string name="settings_group_account_appearance">Account · Appearance</string>
     <string name="settings_group_account_posts">Account · Posts and Comments</string>
     <string name="settings_group_account_navigation">Account · Navigation</string>
+    <string name="settings_links_title">Links</string>
+    <string name="settings_links_summary">Link handling, browser, and the domain for shared links</string>
     <string name="settings_group_account_more">Account · More</string>
     <string name="settings_data_saving_and_downloads_title">Data saving and downloads</string>
     <string name="settings_data_saving_and_downloads_summary">Data saving mode, lower video resolutions, and where images, GIFs and videos are saved</string>
@@ -607,7 +609,6 @@
     <string name="settings_main_activity_fab_action_title">Floating Button on the Main Page</string>
     <string name="settings_other_activities_fab_action_title">Floating Button on Other Pages</string>
     <string name="settings_group_other">Other</string>
-    <string name="settings_miscellaneous_title">Miscellaneous</string>
     <string name="settings_respect_subreddit_recommended_comment_sort_type_title">Respect Subreddit Recommended Comment Sort Type By Default</string>
     <string name="settings_respect_subreddit_recommended_comment_sort_type_summary">Used when enabled until you pick a sort when Save Comment Sort is enabled, not used when disabled, and used when enabled when Save Comment Sort is disabled</string>
     <string name="settings_post_filter_title">Post Filter</string>
@@ -784,7 +785,6 @@
     <string name="settings_post_filter_summary">Create and manage filters that hide posts</string>
     <string name="settings_comment_filter_summary">Create and manage filters that hide comments</string>
     <string name="settings_sort_type_summary">Default sort type and time range for subreddits, users, and comments</string>
-    <string name="settings_miscellaneous_summary">Link handling, browser, search history, and language</string>
 
     <!-- API keys-->
     <string name="settings_api_keys_title">API Keys</string>

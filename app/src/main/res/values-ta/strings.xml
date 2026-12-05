@@ -513,7 +513,6 @@
     <string name="settings_credits_national_flags_summary">"www.flaticon.com இலிருந்து Freepik ஆல் உருவாக்கப்பட்ட ஐகான்"</string>
     <string name="settings_group_global">"குளோபல்"</string>
     <string name="settings_group_other">"மற்றவை"</string>
-    <string name="settings_miscellaneous_title">"இதர"</string>
     <string name="settings_respect_subreddit_recommended_comment_sort_type_title">"மரியாதை சப்ரெடிட் பரிந்துரைக்கப்பட்ட கருத்து வரிசைப்படுத்தல் வகை"</string>
     <string name="settings_respect_subreddit_recommended_comment_sort_type_summary">"இயக்கப்பட்டிருக்கும் போது, கருத்து வரிசைப்படுத்தலைச் சேமித்தல் இயக்கப்படும்போது, ஒரு வரிசையைத் தேர்ந்தெடுக்கும் வரை பயன்படுத்தப்படும், முடக்கப்பட்டிருக்கும்போது பயன்படுத்தப்படாது, மேலும் கருத்துரை வரிசைப்படுத்தலைச் சேமித்தல் முடக்கப்பட்டிருக்கும்போது இயக்கப்படும்போது பயன்படுத்தப்படும்"</string>
     <string name="settings_post_filter_title">"இடுகை வடிகட்டி"</string>
@@ -636,7 +635,6 @@
     <string name="settings_post_filter_summary">"இடுகைகளை மறைக்கும் வடிப்பான்களை உருவாக்கி நிர்வகிக்கவும்"</string>
     <string name="settings_comment_filter_summary">"கருத்துகளை மறைக்கும் வடிப்பான்களை உருவாக்கி நிர்வகிக்கவும்"</string>
     <string name="settings_sort_type_summary">"சப்ரெடிட்கள், பயனர்கள் மற்றும் கருத்துகளுக்கான இயல்புநிலை வகை மற்றும் நேர வரம்பு"</string>
-    <string name="settings_miscellaneous_summary">"இணைப்பு கையாளுதல், உலாவி, தேடல் வரலாறு மற்றும் மொழி"</string>
     <string name="settings_api_keys_title">"API சாவிகள்"</string>
     <string name="settings_api_keys_summary">"உங்கள் கிளையண்ட் ஐடி உட்பட உங்களின் சொந்த API சாவிகளை உள்ளிடவும்"</string>
     <string name="settings_enable_api_key_overrides_title">"மேலெழுதலை இயக்கு"</string>

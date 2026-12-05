@@ -512,7 +512,6 @@
     <string name="settings_credits_national_flags_summary">"Εικονίδιο έγινε από τον Freepik από www.flaticon.com"</string>
     <string name="settings_group_global">"Παγκόσμια"</string>
     <string name="settings_group_other">"Άλλο"</string>
-    <string name="settings_miscellaneous_title">"Λοιπά"</string>
     <string name="settings_respect_subreddit_recommended_comment_sort_type_title">"Σεβασμός του Προτεινόμενου Τύπου Ταξινόμησης Σχολίων του Subreddit"</string>
     <string name="settings_respect_subreddit_recommended_comment_sort_type_summary">"Ο τύπος ταξινόμησης των σχολίων δεν θα αποθηκεύεται"</string>
     <string name="settings_post_filter_title">"Φίλτρο Αναρτήσης"</string>
@@ -635,7 +634,6 @@
     <string name="settings_post_filter_summary">"Δημιούργησε και διαχειρίσου φίλτρα που κρύβουν αναρτήσεις"</string>
     <string name="settings_comment_filter_summary">"Δημιούργησε και διαχειρίσου φίλτρα που κρύβουν σχόλια"</string>
     <string name="settings_sort_type_summary">"Προεπιλεγμένος τύπος ταξινόμησης και χρονικό εύρος για subreddits, χρήστες και σχόλια"</string>
-    <string name="settings_miscellaneous_summary">"Χειρισμός συνδέσμων, πρόγραμμα περιήγησης, ιστορικό αναζήτησης και γλώσσα"</string>
     <string name="settings_api_keys_title">"Κλειδιά API"</string>
     <string name="settings_api_keys_summary">"Εισάγαγε τα δικά σου κλειδιά API, συμπεριλαμβανομένου του αναγνωριστικού πελάτη σου"</string>
     <string name="settings_enable_api_key_overrides_title">"Ενεργοποίηση παρακάμψεων"</string>

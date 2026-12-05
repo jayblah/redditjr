@@ -519,7 +519,6 @@ La reproducción automática de video está deshabilitada."</string>
     <string name="settings_credits_national_flags_summary">"Ícono hecho por Freepik desde www.flaticon.com"</string>
     <string name="settings_group_global">"Mundial"</string>
     <string name="settings_group_other">"Otro"</string>
-    <string name="settings_miscellaneous_title">"Misceláneo"</string>
     <string name="settings_respect_subreddit_recommended_comment_sort_type_title">"Respetar el orden de comentarios recomendado por el subreddit"</string>
     <string name="settings_respect_subreddit_recommended_comment_sort_type_summary">"La ordenación de los comentarios no se guardará"</string>
     <string name="settings_post_filter_title">"Filtro de publicación"</string>
@@ -642,7 +641,6 @@ La reproducción automática de video está deshabilitada."</string>
     <string name="settings_post_filter_summary">"Crea y administra filtros que ocultan publicaciones"</string>
     <string name="settings_comment_filter_summary">"Crea y administra filtros que ocultan comentarios."</string>
     <string name="settings_sort_type_summary">"Tipo de clasificación predeterminado y rango de tiempo para subreddits, usuarios y comentarios"</string>
-    <string name="settings_miscellaneous_summary">"Manejo de enlaces, navegador, historial de búsqueda e idioma"</string>
     <string name="settings_api_keys_title">"Claves de API"</string>
     <string name="settings_api_keys_summary">"Ingrese sus propias claves API, incluida su ID de cliente"</string>
     <string name="settings_enable_api_key_overrides_title">"Habilitar anulaciones"</string>

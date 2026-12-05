@@ -81,6 +81,37 @@
         app:title="@string/settings_lazy_mode_interval_title"
         app:useSimpleSummaryProvider="true" />
 
+    <ml.docilealligator.infinityforreddit.customviews.preference.ThemedSwitchPreference
+        app:defaultValue="false"
+        app:key="save_front_page_scrolled_position"
+        app:title="@string/settings_save_front_page_scrolled_position_title"
+        app:summary="@string/settings_save_front_page_scrolled_position_summary" />
+
+    <ml.docilealligator.infinityforreddit.customviews.preference.ThemedSwitchPreference
+        app:defaultValue="false"
+        app:key="resume_where_i_left_off"
+        app:title="@string/settings_resume_where_i_left_off_title"
+        app:summary="@string/settings_resume_where_i_left_off_summary" />
+
+    <ml.docilealligator.infinityforreddit.customviews.preference.ThemedSwitchPreference
+        app:defaultValue="true"
+        app:key="enable_search_history"
+        app:title="@string/settings_enable_search_history_title" />
+
+    <ml.docilealligator.infinityforreddit.customviews.preference.ThemedSwitchPreference
+        app:defaultValue="false"
+        app:key="disable_profile_avatar_animation"
+        app:title="@string/settings_disable_profile_avatar_animation_title" />
+
+    <ml.docilealligator.infinityforreddit.customviews.preference.ThemedListPreference
+        app:defaultValue="auto"
+        app:entries="@array/settings_language"
+        app:entryValues="@array/settings_language_values"
+        app:key="language"
+        app:icon="@drawable/ic_language_day_night_24dp"
+        app:title="@string/settings_language_title"
+        app:useSimpleSummaryProvider="true" />
+
     <ml.docilealligator.infinityforreddit.customviews.preference.ThemedPreferenceCategory
         app:title="@string/settings_category_post_and_comment_title" />
 

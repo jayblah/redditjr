@@ -2,6 +2,11 @@
 
 ---
 
+8.3.3.9.1.56 / 2026-12-05
+============
+**Changed**
+* The Miscellaneous settings page is gone, and its settings moved to where they belong. Interface: Save Front Page Scrolled Position, Resume Where I Left Off, Enable Search History, Disable Profile Avatar Animation and Language. Gestures and Buttons: Main Page Back Button Action. Comment: Decode NATO and Binary and Collapse AutoMod and Stickied Comments. The link handler, browser and shared link domain settings are on a new Links page
+
 8.3.3.9.1.55 / 2026-12-05
 ============
 **Changed**

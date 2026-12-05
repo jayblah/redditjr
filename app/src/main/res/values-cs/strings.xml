@@ -519,7 +519,6 @@ Automatické přehrávání videí je zakázáno."</string>
     <string name="settings_credits_national_flags_summary">"Ikonu vytvořil Freepik z www.flaticon.com"</string>
     <string name="settings_group_global">"Globální"</string>
     <string name="settings_group_other">"Ostatní"</string>
-    <string name="settings_miscellaneous_title">"Různé"</string>
     <string name="settings_respect_subreddit_recommended_comment_sort_type_title">"Respektovat doporučené řazení komentářů subredditu"</string>
     <string name="settings_respect_subreddit_recommended_comment_sort_type_summary">"Typ řazení komentářů nebude uložen"</string>
     <string name="settings_post_filter_title">"Filtr příspěvků"</string>
@@ -642,7 +641,6 @@ Automatické přehrávání videí je zakázáno."</string>
     <string name="settings_post_filter_summary">"Vytvářej a spravuj filtry, které skrývají příspěvky"</string>
     <string name="settings_comment_filter_summary">"Vytvářej a spravuj filtry, které skrývají komentáře"</string>
     <string name="settings_sort_type_summary">"Výchozí typ řazení a časový rozsah pro subreddity, uživatele a komentáře"</string>
-    <string name="settings_miscellaneous_summary">"Zpracování odkazů, prohlížeč, historie vyhledávání a jazyk"</string>
     <string name="settings_api_keys_title">"Klíče API"</string>
     <string name="settings_api_keys_summary">"Zadej své vlastní klíče API, včetně tvého ID klienta"</string>
     <string name="settings_enable_api_key_overrides_title">"Povolit přepisy"</string>
