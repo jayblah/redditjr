@@ -2,6 +2,12 @@
 
 ---
 
+8.3.3.9.1.57 / 2026-12-05
+============
+**Changed**
+* The close button is in the top-right corner and always sits below the status bar, including on tall videos
+* The toolbar and controls in the image, gallery and video viewers appear and disappear at once instead of fading
+
 8.3.3.9.1.56 / 2026-12-05
 ============
 **Changed**
@@ -19,7 +25,7 @@
 8.3.3.9.1.54 / 2026-12-05
 ============
 **Added**
-* A round close button in the top corner of every full-screen viewer (single image, video, Reddit gallery, Imgur album). It shows and hides with the toolbar
+* A round close button in the top-right corner of every full-screen viewer (single image, video, Reddit gallery, Imgur album). It shows and hides with the toolbar
 * The single image viewer remembers whether the toolbar was hidden, as galleries and video already do
 
 **Changed**
