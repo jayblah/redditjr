@@ -225,7 +225,14 @@ public class ViewRedditGalleryActivity extends AppCompatActivity
 
     private boolean onMediaTap(float rawX) {
         return GallerySwipe.tapPage(binding.viewPagerViewRedditGalleryActivity, rawX,
-                getWindow().getDecorView().getWidth(), gallery.size());
+                getWindow().getDecorView().getWidth(), gallery.size(), true, action -> {
+                    if (action == GallerySwipe.Action.CLOSE) {
+                        closeGallery();
+                    } else {
+                        showComments();
+                    }
+                    return kotlin.Unit.INSTANCE;
+                });
     }
 
     @Override
@@ -252,8 +259,7 @@ public class ViewRedditGalleryActivity extends AppCompatActivity
                 binding.viewPagerViewRedditGalleryActivity.setCurrentItem(page - 1, true);
                 break;
             case CLOSE:
-                finish();
-                overridePendingTransition(0, R.anim.slide_out_right);
+                closeGallery();
                 break;
             case COMMENTS:
                 showComments();
@@ -261,6 +267,11 @@ public class ViewRedditGalleryActivity extends AppCompatActivity
             case NONE:
                 break;
         }
+    }
+
+    private void closeGallery() {
+        finish();
+        overridePendingTransition(0, R.anim.slide_out_right);
     }
 
     private void showComments() {

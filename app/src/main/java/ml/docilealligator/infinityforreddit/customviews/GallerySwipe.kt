@@ -41,22 +41,34 @@ object GallerySwipe {
 
     /**
      * What a tap does with Tap to Change Item on: the left half of the screen goes back and the
-     * right half goes forward. At either end it does nothing, so the tap is left for the item.
+     * right half goes forward. Past either end it leaves the item, as swiping on past it does: a
+     * tap on the left of the first item closes the gallery and, where the gallery has comments, a
+     * tap on the right of the last one opens them.
      */
     @JvmStatic
-    fun tapPage(pager: ViewPager, rawX: Float, width: Float, count: Int): Boolean {
+    fun tapPage(
+        pager: ViewPager,
+        rawX: Float,
+        width: Float,
+        count: Int,
+        hasComments: Boolean,
+        onLeave: (Action) -> Unit,
+    ): Boolean {
         val page = pager.currentItem
-        return when (tapAction(rawX, width, page, count)) {
-            Action.NEXT -> true.also { pager.setCurrentItem(page + 1, true) }
-            Action.PREVIOUS -> true.also { pager.setCurrentItem(page - 1, true) }
-            else -> false
+        val action = tapAction(rawX, width, page, count, hasComments)
+        when (action) {
+            Action.NEXT -> pager.setCurrentItem(page + 1, true)
+            Action.PREVIOUS -> pager.setCurrentItem(page - 1, true)
+            Action.NONE -> return false
+            else -> onLeave(action)
         }
+        return true
     }
 
     @JvmStatic
-    fun tapAction(x: Float, width: Float, page: Int, count: Int): Action = when {
+    fun tapAction(x: Float, width: Float, page: Int, count: Int, hasComments: Boolean): Action = when {
         width <= 0f -> Action.NONE
-        x < width / 2 -> if (page > 0) Action.PREVIOUS else Action.NONE
-        else -> if (page < count - 1) Action.NEXT else Action.NONE
+        x < width / 2 -> if (page > 0) Action.PREVIOUS else Action.CLOSE
+        else -> if (page < count - 1) Action.NEXT else if (hasComments) Action.COMMENTS else Action.NONE
     }
 }

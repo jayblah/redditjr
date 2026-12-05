@@ -457,7 +457,13 @@ public class ViewImgurMediaActivity extends AppCompatActivity
             return false;
         }
         return GallerySwipe.tapPage(binding.viewPagerViewImgurMediaActivity, rawX,
-                getWindow().getDecorView().getWidth(), images.size());
+                getWindow().getDecorView().getWidth(), images.size(), false, action -> {
+                    if (!isFinishing()) {
+                        finish();
+                        overridePendingTransition(0, R.anim.slide_out_right);
+                    }
+                    return kotlin.Unit.INSTANCE;
+                });
     }
 
     /** A swipe right with nothing before the current item closes the album. */
