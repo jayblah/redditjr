@@ -2,8 +2,10 @@ package ml.docilealligator.infinityforreddit.customviews
 
 import android.annotation.SuppressLint
 import android.content.Context
+import android.os.Bundle
 import android.view.GestureDetector
 import android.view.MotionEvent
+import android.view.accessibility.AccessibilityNodeInfo
 import com.otaliastudios.zoom.ZoomImageView
 
 /**
@@ -11,8 +13,11 @@ import com.otaliastudios.zoom.ZoomImageView
  *
  * The bare ZoomImageView swallows touch events in its zoom engine, which breaks two things we
  * rely on, so this subclass restores them:
- *  - Single taps are forwarded to the view's OnClickListener. BigImageView sets that listener on
- *    the GIF view to toggle the toolbar, so without this a tap would do nothing.
+ *  - Single taps are forwarded to the view's OnClickListener, once. BigImageView sets that listener
+ *    on the GIF view to toggle the toolbar, so without this a tap would do nothing. Once, because
+ *    the view also clicks as the finger lifts, and the confirmed tap arrives a moment after that:
+ *    both toggled the toolbar, so it flicked off and on again by itself. Only the confirmed one
+ *    counts, which is also the only one that is not the first half of a double tap to zoom.
  *  - While the user is pinching (two fingers) or panning a zoomed-in GIF, parent views (the
  *    gallery ViewPager, for one) are asked to stop intercepting touches, mirroring what
  *    SubsamplingScaleImageView already does for static images. At rest (zoom == 1, one finger) the
@@ -20,8 +25,12 @@ import com.otaliastudios.zoom.ZoomImageView
  */
 class ZoomableGifImageView(context: Context) : ZoomImageView(context) {
 
+    /** Whether the next click is one this view means to make: a confirmed tap, or an accessibility click. */
+    private var clickAllowed = false
+
     private val tapDetector = GestureDetector(context, object : GestureDetector.SimpleOnGestureListener() {
         override fun onSingleTapConfirmed(e: MotionEvent): Boolean {
+            clickAllowed = true
             performClick()
             return true
         }
@@ -39,7 +48,18 @@ class ZoomableGifImageView(context: Context) : ZoomImageView(context) {
     }
 
     override fun performClick(): Boolean {
-        super.performClick()
+        if (clickAllowed) {
+            clickAllowed = false
+            super.performClick()
+        }
+        // Otherwise it is the click View makes as the finger lifts, posted to run after the touch.
         return true
+    }
+
+    override fun performAccessibilityAction(action: Int, arguments: Bundle?): Boolean {
+        if (action == AccessibilityNodeInfo.ACTION_CLICK) {
+            clickAllowed = true
+        }
+        return super.performAccessibilityAction(action, arguments)
     }
 }
