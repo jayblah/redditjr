@@ -37,8 +37,7 @@ import ml.docilealligator.infinityforreddit.SetAsWallpaperCallback;
 import ml.docilealligator.infinityforreddit.WallpaperSetter;
 import ml.docilealligator.infinityforreddit.apis.ImgurAPI;
 import ml.docilealligator.infinityforreddit.fragments.ToolbarStateFollower;
-import ml.docilealligator.infinityforreddit.customviews.MediaGestures;
-import ml.docilealligator.infinityforreddit.customviews.MediaSwipeDetector;
+import ml.docilealligator.infinityforreddit.customviews.MediaViewerGestures;
 import ml.docilealligator.infinityforreddit.databinding.ActivityViewImgurMediaBinding;
 import ml.docilealligator.infinityforreddit.font.TextSize;
 import ml.docilealligator.infinityforreddit.fragments.ViewImgurImageFragment;
@@ -54,7 +53,6 @@ import ml.docilealligator.infinityforreddit.utils.ImageHostUtils;
 import ml.docilealligator.infinityforreddit.utils.JSONUtils;
 import ml.docilealligator.infinityforreddit.utils.MediaSystemUi;
 import ml.docilealligator.infinityforreddit.utils.SharedPreferencesUtils;
-import ml.docilealligator.infinityforreddit.utils.Utils;
 import ml.docilealligator.infinityforreddit.viewmodels.ViewGalleryViewModel;
 import okhttp3.OkHttpClient;
 import org.json.JSONArray;
@@ -126,8 +124,10 @@ public class ViewImgurMediaActivity extends AppCompatActivity
     private ActivityViewImgurMediaBinding binding;
     ViewGalleryViewModel viewGalleryViewModel;
 
-    private final MediaSwipeDetector swipeDetector = new MediaSwipeDetector(
-            () -> getWindow().getDecorView(), null, this::onMediaSwipe);
+    // An album has no post of its own to open the comments of.
+    private final MediaViewerGestures gestures = new MediaViewerGestures(this,
+            () -> this.binding.viewPagerViewImgurMediaActivity, () -> this.mImages == null ? 0 : this.mImages.size(),
+            () -> false, () -> { });
 
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
@@ -136,8 +136,6 @@ public class ViewImgurMediaActivity extends AppCompatActivity
         ((Infinity) getApplication()).getAppComponent().inject(this);
         // Hidden stays hidden: the next gallery opens the way the last one was left.
         isActionBarHidden = sharedPreferences.getBoolean(SharedPreferencesUtils.GALLERY_TOOLBAR_HIDDEN, false);
-
-        swipeDetector.setTapListener(this::onMediaTap);
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
             getWindow().setDecorFitsSystemWindows(false);
@@ -432,21 +430,7 @@ public class ViewImgurMediaActivity extends AppCompatActivity
 
     @Override
     public boolean dispatchTouchEvent(MotionEvent ev) {
-        return swipeDetector.dispatch(ev, super::dispatchTouchEvent);
-    }
-
-    private boolean onMediaTap(float rawX, float rawY) {
-        ArrayList<ImgurMedia> images = mImages;
-        if (images == null) {
-            return false;
-        }
-        // An album has no post of its own to open the comments of.
-        return MediaGestures.onTap(this, binding.viewPagerViewImgurMediaActivity, rawX,
-                images.size(), false, () -> { });
-    }
-
-    private void onMediaSwipe(MediaSwipeDetector.Direction direction) {
-        MediaGestures.onSwipe(this, direction, false, () -> { });
+        return gestures.dispatch(ev, super::dispatchTouchEvent);
     }
 
     public void downloadAllImgurAlbumMedia() {

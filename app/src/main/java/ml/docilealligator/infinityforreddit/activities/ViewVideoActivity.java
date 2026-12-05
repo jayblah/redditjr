@@ -109,7 +109,7 @@ import ml.docilealligator.infinityforreddit.utils.APIUtils;
 import ml.docilealligator.infinityforreddit.utils.MediaFileNameUtils;
 import ml.docilealligator.infinityforreddit.utils.RotateButton;
 import ml.docilealligator.infinityforreddit.customviews.MediaGestures;
-import ml.docilealligator.infinityforreddit.customviews.MediaSwipeDetector;
+import ml.docilealligator.infinityforreddit.customviews.MediaViewerGestures;
 import ml.docilealligator.infinityforreddit.utils.MediaSystemUi;
 import ml.docilealligator.infinityforreddit.utils.PostComments;
 import ml.docilealligator.infinityforreddit.utils.SharedPreferencesUtils;
@@ -325,7 +325,8 @@ public class ViewVideoActivity extends AppCompatActivity
         binding = new ViewVideoActivityBindingAdapter(ActivityViewVideoZoomableBinding.inflate(getLayoutInflater()));
         setContentView(binding.getRoot());
 
-        swipeDetector.setTapListener(this::onMediaTap);
+        // The controls are the video's own; only a tap on the picture is the gestures' to answer.
+        gestures.setIgnoreTap((rawX, rawY) -> isInsideControls(rawX, rawY));
 
         EventBus.getDefault().register(this);
 
@@ -1111,8 +1112,11 @@ public class ViewVideoActivity extends AppCompatActivity
         return true;
     }
 
-    private final MediaSwipeDetector swipeDetector = new MediaSwipeDetector(
-            () -> getWindow().getDecorView(), null, this::onMediaSwipe);
+    private final MediaViewerGestures gestures = new MediaViewerGestures(this,
+            () -> null, () -> 1, () -> commentsPostId() != null, this::showComments, () -> {
+                this.player.stop();
+                MediaGestures.close(this);
+            });
 
     @Override
     public boolean dispatchTouchEvent(MotionEvent ev) {
@@ -1120,7 +1124,7 @@ public class ViewVideoActivity extends AppCompatActivity
         if (scaleFactor > 1.0f) {
             return dispatchVideoTouch(ev);
         }
-        return swipeDetector.dispatch(ev, this::dispatchVideoTouch);
+        return gestures.dispatch(ev, this::dispatchVideoTouch);
     }
 
     /** The post the video belongs to, which a swipe up or a tap on the right goes to the comments of. */
@@ -1136,21 +1140,6 @@ public class ViewVideoActivity extends AppCompatActivity
             player.stop();
             PostComments.show(this, postId, getIntent().getParcelableExtra(EXTRA_POST));
         }
-    }
-
-    private boolean onMediaTap(float rawX, float rawY) {
-        // The controls are the video's own; only a tap on the picture is the gallery's to answer.
-        if (isInsideControls(rawX, rawY)) {
-            return false;
-        }
-        return MediaGestures.onTap(this, null, rawX, 1, commentsPostId() != null, this::showComments);
-    }
-
-    private void onMediaSwipe(MediaSwipeDetector.Direction direction) {
-        if (direction == MediaSwipeDetector.Direction.DOWN) {
-            player.stop();
-        }
-        MediaGestures.onSwipe(this, direction, commentsPostId() != null, this::showComments);
     }
 
     private boolean dispatchVideoTouch(MotionEvent ev) {

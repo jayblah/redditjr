@@ -1,7 +1,6 @@
 package ml.docilealligator.infinityforreddit.customviews
 
 import android.app.Activity
-import androidx.viewpager.widget.ViewPager
 import ml.docilealligator.infinityforreddit.R
 import ml.docilealligator.infinityforreddit.customviews.MediaSwipeDetector.Direction
 
@@ -39,43 +38,6 @@ object MediaGestures {
         x > width * (1 - SIDE_ZONE) ->
             if (page < count - 1) Action.NEXT else if (hasComments) Action.COMMENTS else Action.NONE
         else -> Action.NONE
-    }
-
-    /**
-     * Acts on a tap at [rawX] and returns whether it did, so that a tap in the middle still reaches
-     * the media. [pager] is null for a viewer with one item.
-     */
-    @JvmStatic
-    fun onTap(
-        activity: Activity,
-        pager: ViewPager?,
-        rawX: Float,
-        count: Int,
-        hasComments: Boolean,
-        showComments: Runnable,
-    ): Boolean {
-        val page = pager?.currentItem ?: 0
-        val width = activity.window.decorView.width.toFloat()
-        when (tapAction(rawX, width, page, count, hasComments)) {
-            Action.NEXT -> pager?.setCurrentItem(page + 1, true)
-            Action.PREVIOUS -> pager?.setCurrentItem(page - 1, true)
-            Action.CLOSE -> close(activity)
-            Action.COMMENTS -> showComments.run()
-            Action.NONE -> return false
-        }
-        return true
-    }
-
-    @JvmStatic
-    fun onSwipe(activity: Activity, direction: Direction, hasComments: Boolean, showComments: Runnable) {
-        if (activity.isFinishing) {
-            return
-        }
-        when (swipeAction(direction, hasComments)) {
-            Action.CLOSE -> close(activity)
-            Action.COMMENTS -> showComments.run()
-            else -> {}
-        }
     }
 
     /** Leaves the viewer, back to the feed or post it was opened from. */

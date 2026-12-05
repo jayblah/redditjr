@@ -328,8 +328,8 @@ class RoborazziLayoutTest(private val case: Case) {
                 ),
                 selfThemed = true,
             ),
-            // The four containers those video bars sit in — activity_view_video,
-            // activity_view_video_zoomable, fragment_view_imgur_video and
+            // The three containers those video bars sit in — activity_view_video_zoomable,
+            // fragment_view_imgur_video and
             // fragment_view_reddit_gallery_video — are deliberately not here, for the reason
             // fragment_view_post_detail is not: they hold a video surface and nothing else this
             // harness can render. Recorded once to check, their goldens were the placeholder image

@@ -60,8 +60,7 @@ import ml.docilealligator.infinityforreddit.asynctasks.CopyImageFile;
 import ml.docilealligator.infinityforreddit.asynctasks.SaveGIFToFile;
 import ml.docilealligator.infinityforreddit.bottomsheetfragments.SetAsWallpaperBottomSheetFragment;
 import ml.docilealligator.infinityforreddit.customviews.GlideGifImageViewFactory;
-import ml.docilealligator.infinityforreddit.customviews.MediaGestures;
-import ml.docilealligator.infinityforreddit.customviews.MediaSwipeDetector;
+import ml.docilealligator.infinityforreddit.customviews.MediaViewerGestures;
 import ml.docilealligator.infinityforreddit.databinding.ActivityViewImageOrGifBinding;
 import ml.docilealligator.infinityforreddit.events.FinishViewMediaActivityEvent;
 import ml.docilealligator.infinityforreddit.font.TextSize;
@@ -118,8 +117,8 @@ public class ViewImageOrGifActivity extends AppCompatActivity
     private ActivityViewImageOrGifBinding binding;
     private int currentRotation = 0; // Track current rotation in degrees (0, 90, 180, 270)
 
-    private final MediaSwipeDetector swipeDetector = new MediaSwipeDetector(
-            () -> getWindow().getDecorView(), null, this::onMediaSwipe);
+    private final MediaViewerGestures gestures = new MediaViewerGestures(this,
+            () -> null, () -> 1, () -> commentsPostId() != null, this::showComments);
 
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
@@ -150,8 +149,6 @@ public class ViewImageOrGifActivity extends AppCompatActivity
             binding.bottomNavigationViewImageOrGifActivity.setLayoutParams(params);
             return WindowInsetsCompat.CONSUMED;
         });
-
-        swipeDetector.setTapListener(this::onMediaTap);
 
         glide = Glide.with(this);
 
@@ -339,7 +336,7 @@ public class ViewImageOrGifActivity extends AppCompatActivity
 
     @Override
     public boolean dispatchTouchEvent(MotionEvent ev) {
-        return swipeDetector.dispatch(ev, super::dispatchTouchEvent);
+        return gestures.dispatch(ev, super::dispatchTouchEvent);
     }
 
     private void setBarsHidden(boolean hidden) {
@@ -365,14 +362,6 @@ public class ViewImageOrGifActivity extends AppCompatActivity
         if (postId != null && !isFinishing()) {
             PostComments.show(this, postId, null);
         }
-    }
-
-    private boolean onMediaTap(float rawX, float rawY) {
-        return MediaGestures.onTap(this, null, rawX, 1, commentsPostId() != null, this::showComments);
-    }
-
-    private void onMediaSwipe(MediaSwipeDetector.Direction direction) {
-        MediaGestures.onSwipe(this, direction, commentsPostId() != null, this::showComments);
     }
 
     @Override
