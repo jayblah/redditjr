@@ -520,7 +520,6 @@ Otomatik video oynatma kapatılır."</string>
     <string name="settings_credits_national_flags_summary">"Freepik tarafından www.flaticon.com adresinden yapılan simge"</string>
     <string name="settings_group_global">"Küresel"</string>
     <string name="settings_group_other">"Diğer"</string>
-    <string name="settings_miscellaneous_title">"Diğer"</string>
     <string name="settings_respect_subreddit_recommended_comment_sort_type_title">"İlgili Subreddit Önerilen Yorum Sıralaması Türü"</string>
     <string name="settings_respect_subreddit_recommended_comment_sort_type_summary">"Yorum sıralaması türü kaydedilmez"</string>
     <string name="settings_post_filter_title">"Gönderi Filtresi"</string>
@@ -643,7 +642,6 @@ Otomatik video oynatma kapatılır."</string>
     <string name="settings_post_filter_summary">"Gönderileri gizleyen filtreler oluşturun ve yönetin"</string>
     <string name="settings_comment_filter_summary">"Yorumları gizleyen filtreler oluşturun ve yönetin"</string>
     <string name="settings_sort_type_summary">"Alt dizinler, kullanıcılar ve yorumlar için varsayılan sıralama türü ve zaman aralığı"</string>
-    <string name="settings_miscellaneous_summary">"Bağlantı yönetimi, tarayıcı, arama geçmişi ve dil"</string>
     <string name="settings_api_keys_title">"API anahtarları"</string>
     <string name="settings_api_keys_summary">"Client ID’n de dahil olmak üzere kendi API anahtarlarını gir"</string>
     <string name="settings_enable_api_key_overrides_title">"Geçersiz Kılmaları Etkinleştir"</string>

@@ -12,7 +12,7 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 
 /**
- * The Reddit-link helpers: recognizing a link as Reddit's, and Settings > Miscellaneous > Domain
+ * The Reddit-link helpers: recognizing a link as Reddit's, and Settings > Links > Domain
  * for shared links applied to links on their way out of the app.
  *
  * The setting is opt-in and deliberately narrow: only the hosts that serve the same paths as

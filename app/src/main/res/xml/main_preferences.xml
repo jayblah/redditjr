@@ -100,10 +100,10 @@
         app:title="@string/settings_group_account_more" />
 
     <ml.docilealligator.infinityforreddit.customviews.preference.ThemedPreferenceWithBackground
-        app:icon="@drawable/ic_miscellaneous_day_night_24dp"
-        app:title="@string/settings_miscellaneous_title"
-        app:summary="@string/settings_miscellaneous_summary"
-        app:fragment="ml.docilealligator.infinityforreddit.settings.MiscellaneousPreferenceFragment"
+        app:icon="@drawable/ic_link_day_night_24dp"
+        app:title="@string/settings_links_title"
+        app:summary="@string/settings_links_summary"
+        app:fragment="ml.docilealligator.infinityforreddit.settings.LinksPreferenceFragment"
         app:top="true"
         app:bottom="true" />
 

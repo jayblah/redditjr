@@ -101,7 +101,8 @@ import ml.docilealligator.infinityforreddit.settings.CrashReportsFragment;
 import ml.docilealligator.infinityforreddit.settings.DownloadLocationPreferenceFragment;
 import ml.docilealligator.infinityforreddit.settings.GesturesAndButtonsPreferenceFragment;
 import ml.docilealligator.infinityforreddit.settings.MainPreferenceFragment;
-import ml.docilealligator.infinityforreddit.settings.MiscellaneousPreferenceFragment;
+import ml.docilealligator.infinityforreddit.settings.InterfacePreferenceFragment;
+import ml.docilealligator.infinityforreddit.settings.LinksPreferenceFragment;
 import ml.docilealligator.infinityforreddit.settings.NotificationPreferenceFragment;
 import ml.docilealligator.infinityforreddit.settings.NsfwAndSpoilerFragment;
 import ml.docilealligator.infinityforreddit.settings.PostDetailsPreferenceFragment;
@@ -267,7 +268,9 @@ public interface AppComponent {
 
     void inject(FetchRandomSubredditActivity fetchRandomSubredditActivity);
 
-    void inject(MiscellaneousPreferenceFragment miscellaneousPreferenceFragment);
+    void inject(LinksPreferenceFragment linksPreferenceFragment);
+
+    void inject(InterfacePreferenceFragment interfacePreferenceFragment);
 
     void inject(CustomizePostFilterActivity customizePostFilterActivity);
 

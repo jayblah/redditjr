@@ -507,7 +507,6 @@
     <string name="settings_credits_national_flags_summary">"Ikonu napravio Freepik na www.flaticon.com"</string>
     <string name="settings_group_global">"Globalno"</string>
     <string name="settings_group_other">"Ostalo"</string>
-    <string name="settings_miscellaneous_title">"Razno"</string>
     <string name="settings_respect_subreddit_recommended_comment_sort_type_title">"Poštuj tip sortiranja komentara preporučen na podredditu"</string>
     <string name="settings_respect_subreddit_recommended_comment_sort_type_summary">"Tip sortiranja komentara neće biti spremljen"</string>
     <string name="settings_post_filter_title">"Filter objava"</string>
@@ -630,7 +629,6 @@
     <string name="settings_post_filter_summary">"Stvori i upravljaj filtrima koji skrivaju objave"</string>
     <string name="settings_comment_filter_summary">"Stvori i upravljaj filtrima koji skrivaju komentare"</string>
     <string name="settings_sort_type_summary">"Zadana vrsta sortiranja i vremenski raspon za subreddits, korisnike i komentare"</string>
-    <string name="settings_miscellaneous_summary">"Rukovanje vezama, preglednik, povijest pretraživanja i jezik"</string>
     <string name="settings_api_keys_title">"API ključevi"</string>
     <string name="settings_api_keys_summary">"Unesi svoje vlastite ključeve API, uključujući svoj ID klijenta"</string>
     <string name="settings_enable_api_key_overrides_title">"Omogući nadjačavanja"</string>

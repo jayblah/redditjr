@@ -64,6 +64,15 @@
         app:title="@string/settings_navigation_drawer_swipe_area"
         app:useSimpleSummaryProvider="true" />
 
+    <ml.docilealligator.infinityforreddit.customviews.preference.ThemedListPreference
+        app:defaultValue="0"
+        app:entries="@array/main_page_back_button_action"
+        app:entryValues="@array/main_page_back_button_action_values"
+        app:key="main_page_back_button_action"
+        app:icon="@drawable/ic_exit_day_night_24dp"
+        app:title="@string/settings_main_page_back_button_action"
+        app:useSimpleSummaryProvider="true" />
+
     <ml.docilealligator.infinityforreddit.customviews.preference.ThemedPreferenceCategory
         app:title="@string/settings_category_media_title" />
 

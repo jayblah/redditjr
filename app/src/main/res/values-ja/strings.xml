@@ -515,7 +515,6 @@
     <string name="settings_credits_national_flags_summary">"Freepikにより作成されたアイコンを使用しています - www.flaticon.com"</string>
     <string name="settings_group_global">"グローバル"</string>
     <string name="settings_group_other">"その他"</string>
-    <string name="settings_miscellaneous_title">"その他の設定"</string>
     <string name="settings_respect_subreddit_recommended_comment_sort_type_title">"Subredditで推奨されているコメントの並び順を使用"</string>
     <string name="settings_respect_subreddit_recommended_comment_sort_type_summary">"コメントの並び順は保存されません"</string>
     <string name="settings_post_filter_title">"投稿フィルター"</string>
@@ -638,7 +637,6 @@
     <string name="settings_post_filter_summary">"投稿を非表示にするフィルターを作成および管理する"</string>
     <string name="settings_comment_filter_summary">"コメントを非表示にするフィルターを作成および管理する"</string>
     <string name="settings_sort_type_summary">"サブレディット、ユーザー、コメントのデフォルトの並べ替えタイプと時間範囲"</string>
-    <string name="settings_miscellaneous_summary">"リンクの処理、ブラウザ、検索履歴、言語"</string>
     <string name="settings_api_keys_title">"API キー"</string>
     <string name="settings_api_keys_summary">"クライアント ID を含む独自の API キーを入力してください"</string>
     <string name="settings_enable_api_key_overrides_title">"オーバーライドを有効にする"</string>

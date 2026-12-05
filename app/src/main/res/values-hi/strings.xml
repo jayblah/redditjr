@@ -514,7 +514,6 @@
     <string name="settings_credits_national_flags_summary">"आइकन www.flaticon.com से Freepik द्वारा बनाया गया है। "</string>
     <string name="settings_group_global">"ग्लोबल"</string>
     <string name="settings_group_other">"अन्य"</string>
-    <string name="settings_miscellaneous_title">"विविध "</string>
     <string name="settings_respect_subreddit_recommended_comment_sort_type_title">"सबरैडिट द्वारा संस्तुतित टिप्पणी क्रम प्रकार बनाए रखें "</string>
     <string name="settings_respect_subreddit_recommended_comment_sort_type_summary">"टिप्पणी क्रम प्रकार सरंक्षित नहीं किया जाएगा "</string>
     <string name="settings_post_filter_title">"पोस्ट फ़िल्टर"</string>
@@ -637,7 +636,6 @@
     <string name="settings_post_filter_summary">"पोस्ट छिपाने वाले फ़िल्टर बनाएं और प्रबंधित करें"</string>
     <string name="settings_comment_filter_summary">"टिप्पणियाँ छिपाने वाले फ़िल्टर बनाएं और प्रबंधित करें"</string>
     <string name="settings_sort_type_summary">"सबरेडिट्स, उपयोगकर्ताओं और टिप्पणियों के लिए डिफ़ॉल्ट सॉर्ट प्रकार और समय सीमा"</string>
-    <string name="settings_miscellaneous_summary">"लिंक हैंडलिंग, ब्राउज़र, खोज इतिहास और भाषा"</string>
     <string name="settings_api_keys_title">"API कुंजियाँ"</string>
     <string name="settings_api_keys_summary">"अपनी क्लाइंट आईडी सहित अपनी स्वयं की API कुंजी दर्ज करें"</string>
     <string name="settings_enable_api_key_overrides_title">"ओवरराइड सक्षम करें"</string>

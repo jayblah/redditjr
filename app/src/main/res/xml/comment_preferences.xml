@@ -78,5 +78,16 @@
         app:title="@string/settings_embedded_media_type_title"
         app:useSimpleSummaryProvider="true" />
 
+    <ml.docilealligator.infinityforreddit.customviews.preference.ThemedSwitchPreference
+        app:defaultValue="true"
+        app:key="decode_nato_binary"
+        app:title="@string/settings_decode_nato_binary_title"
+        app:summary="@string/settings_decode_nato_binary_summary" />
+
+    <ml.docilealligator.infinityforreddit.customviews.preference.ThemedSwitchPreference
+        app:defaultValue="true"
+        app:key="collapse_automod_and_stickied_comments"
+        app:title="@string/settings_collapse_automod_and_stickied_title"
+        app:summary="@string/settings_collapse_automod_and_stickied_summary" />
 
 </PreferenceScreen>

@@ -56,7 +56,7 @@ class AccountScopedScreenKeysTest {
         R.xml.post_swipe_action_preferences,
         R.xml.comment_swipe_action_preferences,
         R.xml.sort_type_preferences,
-        R.xml.miscellaneous_preferences,
+        R.xml.links_preferences,
     )
 
     /** The per-account screens that name a file of their own, every key in which is scoped. */

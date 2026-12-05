@@ -8,7 +8,7 @@ import ml.docilealligator.infinityforreddit.Infinity
 /**
  * Helpers for the Reddit links the app reads in and hands out.
  *
- * Settings > Miscellaneous > Domain for shared links picks the host Reddit links leave the app on.
+ * Settings > Links > Domain for shared links picks the host Reddit links leave the app on.
  * The default, www.reddit.com, leaves every link as it is. The other choices are of two kinds:
  *
  * - A domain of Reddit's own (old.reddit.com, or any reddit.com host typed in as a custom domain)

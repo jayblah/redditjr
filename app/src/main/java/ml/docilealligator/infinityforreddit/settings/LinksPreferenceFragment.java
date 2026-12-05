@@ -24,13 +24,11 @@ import androidx.browser.customtabs.CustomTabsClient;
 import androidx.browser.customtabs.CustomTabsService;
 import androidx.preference.EditTextPreference;
 import androidx.preference.ListPreference;
-import androidx.preference.SwitchPreference;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Locale;
-import java.util.concurrent.Executor;
 import javax.inject.Inject;
 import javax.inject.Named;
 import ml.docilealligator.infinityforreddit.Infinity;
@@ -38,41 +36,28 @@ import ml.docilealligator.infinityforreddit.R;
 import ml.docilealligator.infinityforreddit.account.AccountScope;
 import ml.docilealligator.infinityforreddit.activities.LinkResolverActivity;
 import ml.docilealligator.infinityforreddit.customviews.preference.ThemedPreferenceFragmentCompat;
-import ml.docilealligator.infinityforreddit.events.ChangeSavePostFeedScrolledPositionEvent;
-import ml.docilealligator.infinityforreddit.events.RecreateActivityEvent;
-import ml.docilealligator.infinityforreddit.resume.ResumeState;
 import ml.docilealligator.infinityforreddit.utils.RedditLinkUtils;
 import ml.docilealligator.infinityforreddit.utils.SharedPreferencesUtils;
-import org.greenrobot.eventbus.EventBus;
 
-public class MiscellaneousPreferenceFragment extends ThemedPreferenceFragmentCompat {
+public class LinksPreferenceFragment extends ThemedPreferenceFragmentCompat {
 
     @Inject
     @Named("default")
     SharedPreferences mSharedPreferences;
-    @Inject
-    @Named("post_feed_scrolled_position_cache")
-    SharedPreferences cache;
-    @Inject
-    Executor executor;
 
-    public MiscellaneousPreferenceFragment() {
+    public LinksPreferenceFragment() {
         // Required empty public constructor
     }
 
     @Override
     public void onCreatePreferences(@Nullable Bundle savedInstanceState, @Nullable String rootKey) {
-        setPreferencesFromResource(R.xml.miscellaneous_preferences, rootKey);
+        setPreferencesFromResource(R.xml.links_preferences, rootKey);
 
         ((Infinity) mActivity.getApplication()).getAppComponent().inject(this);
 
         ListPreference linkHandlerListPreference = findPreference(SharedPreferencesUtils.LINK_HANDLER);
         ListPreference ephemeralBrowserListPreference = findPreference(SharedPreferencesUtils.EPHEMERAL_CUSTOM_TAB_PACKAGE);
         ListPreference specificBrowserListPreference = findPreference(SharedPreferencesUtils.SPECIFIC_BROWSER_PACKAGE);
-        ListPreference mainPageBackButtonActionListPreference = findPreference(SharedPreferencesUtils.MAIN_PAGE_BACK_BUTTON_ACTION);
-        SwitchPreference savePostFeedScrolledPositionSwitch = findPreference(SharedPreferencesUtils.SAVE_FRONT_PAGE_SCROLLED_POSITION);
-        SwitchPreference resumeWhereILeftOffSwitch = findPreference(SharedPreferencesUtils.RESUME_WHERE_I_LEFT_OFF);
-        ListPreference languageListPreference = findPreference(SharedPreferencesUtils.LANGUAGE);
         ListPreference sharedLinkDomainListPreference = findPreference(SharedPreferencesUtils.SHARED_LINK_DOMAIN);
         EditTextPreference sharedLinkCustomDomainPreference = findPreference(SharedPreferencesUtils.SHARED_LINK_CUSTOM_DOMAIN);
 
@@ -202,50 +187,6 @@ public class MiscellaneousPreferenceFragment extends ThemedPreferenceFragmentCom
                 return true;
             });
         }
-
-        if (mainPageBackButtonActionListPreference != null) {
-            mainPageBackButtonActionListPreference.setOnPreferenceChangeListener((preference, newValue) -> {
-                EventBus.getDefault().post(new RecreateActivityEvent());
-                return true;
-            });
-        }
-
-        if (savePostFeedScrolledPositionSwitch != null) {
-            savePostFeedScrolledPositionSwitch.setOnPreferenceChangeListener((preference, newValue) -> {
-                if (!(Boolean) newValue) {
-                    cache.edit().clear().apply();
-                }
-                EventBus.getDefault().post(new ChangeSavePostFeedScrolledPositionEvent((Boolean) newValue));
-                return true;
-            });
-        }
-
-        if (resumeWhereILeftOffSwitch != null) {
-            resumeWhereILeftOffSwitch.setOnPreferenceChangeListener((preference, newValue) -> {
-                if (!(Boolean) newValue) {
-                    // Turning it off forgets the recorded stack and the posts it points at. Leaving
-                    // them would resume a session the user asked the app to stop remembering, if
-                    // the setting were ever turned back on.
-                    //
-                    // Off the main thread, because it reads and unlinks the snapshot file, and on
-                    // the application context, because backing out of Settings while it runs must
-                    // not leave it holding a destroyed activity. Nothing races the in-memory half:
-                    // every entry point into ResumeState checks the setting first, and the
-                    // preference is written the moment this listener returns true.
-                    Context context = mActivity.getApplicationContext();
-                    executor.execute(() -> ResumeState.clear(context));
-                }
-                return true;
-            });
-        }
-
-        if (languageListPreference != null) {
-            languageListPreference.setOnPreferenceChangeListener((preference, newValue) -> {
-                EventBus.getDefault().post(new RecreateActivityEvent());
-                return true;
-            });
-        }
-
     }
 
     /**
@@ -316,7 +257,7 @@ public class MiscellaneousPreferenceFragment extends ThemedPreferenceFragmentCom
                 String label = pm.getApplicationLabel(pm.getApplicationInfo(si.packageName, 0)).toString();
                 browsers.add(new String[]{label, si.packageName});
             } catch (PackageManager.NameNotFoundException ignored) {
-                Log.d("MiscellaneousPreferenceFragment", "findEphemeralBrowsers: ignoring PackageManager.NameNotFoundException", ignored);
+                Log.d("LinksPreferenceFragment", "findEphemeralBrowsers: ignoring PackageManager.NameNotFoundException", ignored);
             }
         }
         Collections.sort(browsers, Comparator.comparing(b -> b[0].toLowerCase(Locale.getDefault())));

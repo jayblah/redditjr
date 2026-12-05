@@ -123,7 +123,7 @@ object AccountScopedKeys {
         // Theme.
         "theme", "amoled_dark",
 
-        // Miscellaneous. The link handler and browser pickers are absent on purpose: they are
+        // Links, interface and the rest that was once Miscellaneous. The link handler and browser pickers are absent on purpose: they are
         // already per-account through AccountScope keys of their own. use_old_reddit_domain is off
         // the screen now, but an older backup still carries it, and it stays scoped so a restore
         // gives each account its own copy for SharedLinkDomainMigration to convert.

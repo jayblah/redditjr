@@ -519,7 +519,6 @@
     <string name="settings_credits_national_flags_summary">"Автор значка Freepik із www.flaticon.com"</string>
     <string name="settings_group_global">"Глобальний"</string>
     <string name="settings_group_other">"Інше"</string>
-    <string name="settings_miscellaneous_title">"Різне"</string>
     <string name="settings_respect_subreddit_recommended_comment_sort_type_title">"Поважати тип сортування рекомендованих коментарів сабредиту"</string>
     <string name="settings_respect_subreddit_recommended_comment_sort_type_summary">"Тип сортування коментарів не зберігатиметься"</string>
     <string name="settings_post_filter_title">"Фільтр дописів"</string>
@@ -642,7 +641,6 @@
     <string name="settings_post_filter_summary">"Створюй фільтри, які приховують публікації, і керуй ними"</string>
     <string name="settings_comment_filter_summary">"Створюй фільтри, які приховують коментарі, і керуй ними"</string>
     <string name="settings_sort_type_summary">"Тип сортування за замовчуванням і діапазон часу для субредітів, користувачів і коментарів"</string>
-    <string name="settings_miscellaneous_summary">"Обробка посилань, браузер, історія пошуку та мова"</string>
     <string name="settings_api_keys_title">"Ключі API"</string>
     <string name="settings_api_keys_summary">"Введи власні ключі API, включаючи ідентифікатор клієнта"</string>
     <string name="settings_enable_api_key_overrides_title">"Увімкнути перевизначення"</string>

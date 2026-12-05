@@ -71,7 +71,7 @@ public class SettingsSearchRegistry {
         m.put(SecurityPreferenceFragment.class, R.xml.security_preferences);
         m.put(SortTypePreferenceFragment.class, R.xml.sort_type_preferences);
         m.put(DownloadLocationPreferenceFragment.class, R.xml.download_location_preferences);
-        m.put(MiscellaneousPreferenceFragment.class, R.xml.miscellaneous_preferences);
+        m.put(LinksPreferenceFragment.class, R.xml.links_preferences);
         m.put(BackupAndRestorePreferenceFragment.class, R.xml.backup_and_restore_preferences);
         m.put(AboutPreferenceFragment.class, R.xml.about_preferences);
         m.put(CreditsPreferenceFragment.class, R.xml.credits_preferences);

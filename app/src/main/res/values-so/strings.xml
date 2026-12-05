@@ -506,7 +506,6 @@
     <string name="settings_credits_national_flags_summary">"Icon ay samaysay Freepik ka www.flaticon.com"</string>
     <string name="settings_group_global">"Guud"</string>
     <string name="settings_group_other">"Kale"</string>
-    <string name="settings_miscellaneous_title">"kala duwan"</string>
     <string name="settings_respect_subreddit_recommended_comment_sort_type_title">"Ixtiraamka Subreddit Waxa Lagu Taliyay Faallo Kala Sooc Nooca Ugu Dambeeya"</string>
     <string name="settings_respect_subreddit_recommended_comment_sort_type_summary">"Waxa la adeegsadaa marka la kartiyo ilaa aad ka soo xulato nooc marka Save Comment Sort la furo, lama isticmaalo marka la naafo, oo la isticmaalo marka la awoodo marka Save Comment Sort la joojiyo"</string>
     <string name="settings_post_filter_title">"Shaandhaynta Boostada"</string>
@@ -629,7 +628,6 @@
     <string name="settings_post_filter_summary">"Abuur oo maamul filtarrada qariya qoraallada"</string>
     <string name="settings_comment_filter_summary">"Abuur oo maamul filtarrada qarinaya faallooyinka"</string>
     <string name="settings_sort_type_summary">"Nooca caadiga ah iyo wakhtiga kala duwan ee wax-ka-beddelka, isticmaalayaasha, iyo faallooyinka"</string>
-    <string name="settings_miscellaneous_summary">"isku xidhka la tacaalidda, browserka, taariikhda goobidda, iyo luqadda"</string>
     <string name="settings_api_keys_title">"Furayaasha API"</string>
     <string name="settings_api_keys_summary">"Geli furayaashaada API, oo uu ku jiro aqoonsigaaga macmiilka"</string>
     <string name="settings_enable_api_key_overrides_title">"Daar u rogida"</string>
