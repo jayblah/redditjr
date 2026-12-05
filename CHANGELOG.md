@@ -2,6 +2,11 @@
 
 ---
 
+8.3.3.9.1.61 / 2026-12-05
+============
+**Changed**
+* Cleanup after the gesture changes: the four media viewers share one gesture handler instead of each carrying a copy, and an unused second video layout and some unused code are gone. Nothing should look or behave differently
+
 8.3.3.9.1.60 / 2026-12-05
 ============
 **Changed**

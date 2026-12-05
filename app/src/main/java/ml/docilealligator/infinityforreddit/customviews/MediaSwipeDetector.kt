@@ -19,8 +19,6 @@ import kotlin.math.abs
  */
 class MediaSwipeDetector(
     private val root: () -> View,
-    /** Run as a finger goes down: the moment to note where a pager stands. */
-    private val onStart: Runnable?,
     private val listener: Listener,
 ) {
 
@@ -64,7 +62,6 @@ class MediaSwipeDetector(
                 startX = event.rawX
                 startY = event.rawY
                 tracking = !ownsDrag(root(), startX.toInt(), startY.toInt())
-                if (tracking) onStart?.run()
             }
             MotionEvent.ACTION_POINTER_DOWN, MotionEvent.ACTION_CANCEL -> tracking = false
             MotionEvent.ACTION_UP -> {

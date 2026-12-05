@@ -30,8 +30,7 @@ import androidx.fragment.app.FragmentStatePagerAdapter;
 import androidx.lifecycle.ViewModelProvider;
 import com.google.gson.Gson;
 import ml.docilealligator.infinityforreddit.fragments.ToolbarStateFollower;
-import ml.docilealligator.infinityforreddit.customviews.MediaGestures;
-import ml.docilealligator.infinityforreddit.customviews.MediaSwipeDetector;
+import ml.docilealligator.infinityforreddit.customviews.MediaViewerGestures;
 import ml.docilealligator.infinityforreddit.font.TextSize;
 import ml.docilealligator.infinityforreddit.utils.PostComments;
 import ml.docilealligator.infinityforreddit.utils.SharedGson;
@@ -55,7 +54,6 @@ import ml.docilealligator.infinityforreddit.resume.ResumeState;
 import ml.docilealligator.infinityforreddit.services.DownloadMediaService;
 import ml.docilealligator.infinityforreddit.utils.MediaSystemUi;
 import ml.docilealligator.infinityforreddit.utils.SharedPreferencesUtils;
-import ml.docilealligator.infinityforreddit.utils.Utils;
 import ml.docilealligator.infinityforreddit.viewmodels.ViewGalleryViewModel;
 import org.greenrobot.eventbus.EventBus;
 import org.greenrobot.eventbus.Subscribe;
@@ -91,8 +89,9 @@ public class ViewRedditGalleryActivity extends AppCompatActivity
     // Resume where I left off: which item of the gallery was open. The gallery itself replays in the
     // extras, so this needs no network of its own.
     private int resumePage = -1;
-    private final MediaSwipeDetector swipeDetector = new MediaSwipeDetector(
-            () -> getWindow().getDecorView(), null, this::onMediaSwipe);
+    private final MediaViewerGestures gestures = new MediaViewerGestures(this,
+            () -> this.binding.viewPagerViewRedditGalleryActivity, () -> this.gallery.size(), () -> true,
+            this::showComments);
     private ActivityViewRedditGalleryBinding binding;
     ViewGalleryViewModel viewGalleryViewModel;
 
@@ -191,23 +190,12 @@ public class ViewRedditGalleryActivity extends AppCompatActivity
         subredditName = post.getSubredditName();
         isNsfw = post.isNSFW();
 
-        swipeDetector.setTapListener(this::onMediaTap);
-
         setupViewPager(savedInstanceState);
-    }
-
-    private boolean onMediaTap(float rawX, float rawY) {
-        return MediaGestures.onTap(this, binding.viewPagerViewRedditGalleryActivity, rawX,
-                gallery.size(), true, this::showComments);
     }
 
     @Override
     public boolean dispatchTouchEvent(MotionEvent ev) {
-        return swipeDetector.dispatch(ev, super::dispatchTouchEvent);
-    }
-
-    private void onMediaSwipe(MediaSwipeDetector.Direction direction) {
-        MediaGestures.onSwipe(this, direction, true, this::showComments);
+        return gestures.dispatch(ev, super::dispatchTouchEvent);
     }
 
     private void showComments() {
