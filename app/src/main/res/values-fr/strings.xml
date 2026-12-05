@@ -445,7 +445,6 @@ Appuyez pour réessayer."</string>
     <string name="settings_swap_tap_and_long_title">"Échanger l'appui et l'appui long dans les commentaires"</string>
     <string name="settings_swipe_to_go_back_title">"Balayer à droite pour revenir en arrière"</string>
     <string name="settings_swipe_to_go_back_summary">"Ne s'applique pas à toutes les pages"</string>
-    <string name="settings_swipe_vertically_to_go_back_from_media_title">"Balayez verticalement pour revenir à l'image et au gif"</string>
     <string name="settings_lock_jump_to_next_top_level_comment_button_title">"Verrouiller le bouton «Passer au commentaire de niveau supérieur suivant»"</string>
     <string name="settings_lock_toolbar_title">"Verrouiller la barre d\'outils"</string>
     <string name="settings_swipe_up_to_hide_jump_to_next_top_level_comment_button_title">"Balayer ver le haut pour masquer le bouton «Passer au commentaire de niveau supérieur suivant»"</string>

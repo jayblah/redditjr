@@ -449,7 +449,6 @@
     <string name="settings_swap_tap_and_long_title">"Поменять местами касание и долгое нажатие в комментариях"</string>
     <string name="settings_swipe_to_go_back_title">"Провести вправо для возврата"</string>
     <string name="settings_swipe_to_go_back_summary">"Не применяется ко всем страницам"</string>
-    <string name="settings_swipe_vertically_to_go_back_from_media_title">"Вертикальный жест для закрытия медиафайла"</string>
     <string name="settings_lock_jump_to_next_top_level_comment_button_title">"Заблокировать кнопку перехода к следующему комментарию верхнего уровня"</string>
     <string name="settings_lock_toolbar_title">"Закрепить панель инструментов"</string>
     <string name="settings_swipe_up_to_hide_jump_to_next_top_level_comment_button_title">"Провести вверх, чтобы скрыть кнопку перехода к следующему комментарию верхнего уровня"</string>

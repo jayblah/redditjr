@@ -57,8 +57,6 @@ object AccountScopedKeys {
         "show_divider_in_compact_layout", "show_thumbnail_on_the_left_in_compact_layout",
         "long_press_to_hide_toolbar_in_compact_layout",
         "post_compact_layout_toolbar_hidden_by_default",
-        "swipe_vertically_through_gallery",
-        "tap_to_change_gallery_item",
 
         // Interface.
         "main_activity_fab_action", "other_activities_fab_action",
@@ -101,7 +99,7 @@ object AccountScopedKeys {
         "pull_to_refresh",
         "swipe_between_posts", "tab_switching_sensitivity", "swipe_right_to_go_back_sensitivity",
         "swipe_action_sensitivity_in_comments", "navigation_drawer_swipe_area",
-        "swipe_vertically_to_go_back_from_media", "media_close_button", "lock_jump_to_next_top_level_comment_button",
+        "lock_jump_to_next_top_level_comment_button",
         "swipe_up_to_hide_jump_to_next_top_level_comments_button", "swap_tap_and_long_in_comments",
         "long_press_post_non_media_area", "long_press_post_media",
         "enable_swipe_action", "swipe_left_action", "swipe_right_action",

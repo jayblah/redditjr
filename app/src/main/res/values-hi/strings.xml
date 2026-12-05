@@ -445,7 +445,6 @@
     <string name="settings_swap_tap_and_long_title">"टिप्पणियों के  लिए टैप एवं लॉंग प्रैस की अदला बदली करें "</string>
     <string name="settings_swipe_to_go_back_title">"वापस जाने के लिए दाईं ओर स्वाइप करें "</string>
     <string name="settings_swipe_to_go_back_summary">"सभी पृष्ठों पर लागू नहीं होता "</string>
-    <string name="settings_swipe_vertically_to_go_back_from_media_title">"छवि और GIF से वापस जाने के लिए लंबवत स्वाइप करें"</string>
     <string name="settings_lock_jump_to_next_top_level_comment_button_title">"नया उच्चा मात्रा के मतमात मे जाने से रोके"</string>
     <string name="settings_lock_toolbar_title">"टूलबार लॉक करें"</string>
     <string name="settings_swipe_up_to_hide_jump_to_next_top_level_comment_button_title">"अगली शीर्ष स्तर की टिप्पणी पर जाने वाले बटन को छुपाने के  लिए ऊपर की ओर स्वाइप"</string>

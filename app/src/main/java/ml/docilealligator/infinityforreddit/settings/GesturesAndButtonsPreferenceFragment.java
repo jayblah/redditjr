@@ -2,7 +2,6 @@ package ml.docilealligator.infinityforreddit.settings;
 
 import android.content.SharedPreferences;
 import android.os.Bundle;
-import android.widget.Toast;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 import androidx.preference.ListPreference;
@@ -16,7 +15,6 @@ import ml.docilealligator.infinityforreddit.customviews.preference.ThemedPrefere
 import ml.docilealligator.infinityforreddit.events.ChangeEnableCommentSwipeActionSwitchEvent;
 import ml.docilealligator.infinityforreddit.events.ChangePullToRefreshEvent;
 import ml.docilealligator.infinityforreddit.events.RecreateActivityEvent;
-import ml.docilealligator.infinityforreddit.utils.MediaClose;
 import ml.docilealligator.infinityforreddit.utils.SharedPreferencesUtils;
 import ml.docilealligator.infinityforreddit.utils.SwipeActionPreferences;
 import org.greenrobot.eventbus.EventBus;
@@ -43,7 +41,6 @@ public class GesturesAndButtonsPreferenceFragment extends ThemedPreferenceFragme
         SwitchPreference swipeUpToHideJumpToNextTopLevelCommentButtonSwitch =
                 findPreference(SharedPreferencesUtils.SWIPE_UP_TO_HIDE_JUMP_TO_NEXT_TOP_LEVEL_COMMENT_BUTTON);
         SwitchPreference pullToRefreshSwitch = findPreference(SharedPreferencesUtils.PULL_TO_REFRESH);
-        Preference resetMediaCloseButtonPosition = findPreference(SharedPreferencesUtils.MEDIA_CLOSE_BUTTON_RESET_POSITION);
         ListPreference mainPageBackButtonActionListPreference = findPreference(SharedPreferencesUtils.MAIN_PAGE_BACK_BUTTON_ACTION);
 
         if (lockJumpToNextTopLevelCommentButtonSwitch != null &&
@@ -56,14 +53,6 @@ public class GesturesAndButtonsPreferenceFragment extends ThemedPreferenceFragme
             if (!sharedPreferences.getBoolean(SharedPreferencesUtils.LOCK_JUMP_TO_NEXT_TOP_LEVEL_COMMENT_BUTTON, false)) {
                 swipeUpToHideJumpToNextTopLevelCommentButtonSwitch.setVisible(true);
             }
-        }
-
-        if (resetMediaCloseButtonPosition != null) {
-            resetMediaCloseButtonPosition.setOnPreferenceClickListener(preference -> {
-                MediaClose.resetPosition(sharedPreferences);
-                Toast.makeText(mActivity, R.string.settings_media_close_button_reset_done, Toast.LENGTH_SHORT).show();
-                return true;
-            });
         }
 
         if (mainPageBackButtonActionListPreference != null) {

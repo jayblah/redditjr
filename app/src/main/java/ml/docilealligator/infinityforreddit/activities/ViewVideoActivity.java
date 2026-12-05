@@ -80,7 +80,6 @@ import androidx.media3.exoplayer.trackselection.DefaultTrackSelector;
 import androidx.media3.ui.AspectRatioFrameLayout;
 import androidx.media3.ui.PlayerControlView;
 import androidx.media3.ui.TrackSelectionDialogBuilder;
-import app.futured.hauler.DragDirection;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.common.collect.ImmutableList;
 import java.io.File;
@@ -109,8 +108,10 @@ import ml.docilealligator.infinityforreddit.services.DownloadRedditVideoService;
 import ml.docilealligator.infinityforreddit.utils.APIUtils;
 import ml.docilealligator.infinityforreddit.utils.MediaFileNameUtils;
 import ml.docilealligator.infinityforreddit.utils.RotateButton;
-import ml.docilealligator.infinityforreddit.utils.MediaClose;
+import ml.docilealligator.infinityforreddit.customviews.MediaGestures;
+import ml.docilealligator.infinityforreddit.customviews.MediaSwipeDetector;
 import ml.docilealligator.infinityforreddit.utils.MediaSystemUi;
+import ml.docilealligator.infinityforreddit.utils.PostComments;
 import ml.docilealligator.infinityforreddit.utils.SharedPreferencesUtils;
 import ml.docilealligator.infinityforreddit.utils.Utils;
 import ml.docilealligator.infinityforreddit.videoautoplay.DurationAwareSeekPlayer;
@@ -323,7 +324,8 @@ public class ViewVideoActivity extends AppCompatActivity
 
         binding = new ViewVideoActivityBindingAdapter(ActivityViewVideoZoomableBinding.inflate(getLayoutInflater()));
         setContentView(binding.getRoot());
-        MediaClose.bind(this, mSharedPreferences);
+
+        swipeDetector.setTapListener(this::onMediaTap);
 
         EventBus.getDefault().register(this);
 
@@ -374,7 +376,7 @@ public class ViewVideoActivity extends AppCompatActivity
             @NonNull
             @Override
             public WindowInsetsCompat onApplyWindowInsets(@NonNull View v, @NonNull WindowInsetsCompat insets) {
-                Insets allInsets = Utils.getInsets(insets, false, false);
+                Insets allInsets = MediaSystemUi.stableInsets(insets);
 
                 ViewGroup.MarginLayoutParams toolbarParams = (ViewGroup.MarginLayoutParams) binding.getToolbar().getLayoutParams();
                 toolbarParams.topMargin = allInsets.top;
@@ -448,13 +450,6 @@ public class ViewVideoActivity extends AppCompatActivity
                 )
         ).get(ViewVideoViewModel.class);
 
-        binding.getHaulerView().setOnDragDismissedListener(dragDirection -> {
-            player.stop();
-            int slide = dragDirection == DragDirection.UP ? R.anim.slide_out_up : R.anim.slide_out_down;
-            finish();
-            overridePendingTransition(0, slide);
-        });
-
         if (savedInstanceState == null) {
             if (!getResources().getBoolean(R.bool.isTablet)
                     && mSharedPreferences.getBoolean(SharedPreferencesUtils.VIDEO_PLAYER_AUTOMATIC_LANDSCAPE_ORIENTATION, false)) {
@@ -508,9 +503,7 @@ public class ViewVideoActivity extends AppCompatActivity
             playerControlView = findViewById(R.id.player_control_view_view_video_activity);
             playerControlView.addVisibilityListener(visibility -> {
                 if (visibility == View.GONE || visibility == View.VISIBLE) {
-                    boolean hidden = visibility == View.GONE;
-                    MediaSystemUi.apply(getWindow().getDecorView(), hidden);
-                    MediaClose.setShown(this, !hidden);
+                    MediaSystemUi.apply(getWindow().getDecorView(), visibility == View.GONE);
                 }
             });
             playerControlView.setPlayer(new DurationAwareSeekPlayer(player));
@@ -1039,7 +1032,6 @@ public class ViewVideoActivity extends AppCompatActivity
 
         videoFrame.setScaleX(scaleFactor);
         videoFrame.setScaleY(scaleFactor);
-        setSwipeToDismissEnabled(scaleFactor <= 1.0f);
     }
 
     /** Resets the pan translation back to centre. */
@@ -1081,7 +1073,6 @@ public class ViewVideoActivity extends AppCompatActivity
             } else if (scaleFactor <= 0.6f) {
                 resetPosition();
             }
-            setSwipeToDismissEnabled(scaleFactor <= 1.0f);
         }
     }
 
@@ -1120,13 +1111,54 @@ public class ViewVideoActivity extends AppCompatActivity
         return true;
     }
 
+    private final MediaSwipeDetector swipeDetector = new MediaSwipeDetector(
+            () -> getWindow().getDecorView(), null, this::onMediaSwipe);
+
     @Override
     public boolean dispatchTouchEvent(MotionEvent ev) {
+        // Zoomed in, a drag pans the picture and a swipe is not one.
+        if (scaleFactor > 1.0f) {
+            return dispatchVideoTouch(ev);
+        }
+        return swipeDetector.dispatch(ev, this::dispatchVideoTouch);
+    }
+
+    /** The post the video belongs to, which a swipe up or a tap on the right goes to the comments of. */
+    @Nullable
+    private String commentsPostId() {
+        Post post = getIntent().getParcelableExtra(EXTRA_POST);
+        return post != null ? post.getId() : getIntent().getStringExtra(EXTRA_POST_ID);
+    }
+
+    private void showComments() {
+        String postId = commentsPostId();
+        if (postId != null && !isFinishing()) {
+            player.stop();
+            PostComments.show(this, postId, getIntent().getParcelableExtra(EXTRA_POST));
+        }
+    }
+
+    private boolean onMediaTap(float rawX, float rawY) {
+        // The controls are the video's own; only a tap on the picture is the gallery's to answer.
+        if (isInsideControls(rawX, rawY)) {
+            return false;
+        }
+        return MediaGestures.onTap(this, null, rawX, 1, commentsPostId() != null, this::showComments);
+    }
+
+    private void onMediaSwipe(MediaSwipeDetector.Direction direction) {
+        if (direction == MediaSwipeDetector.Direction.DOWN) {
+            player.stop();
+        }
+        MediaGestures.onSwipe(this, direction, commentsPostId() != null, this::showComments);
+    }
+
+    private boolean dispatchVideoTouch(MotionEvent ev) {
         // Gesture routing for the video frame:
         //  - Two fingers  -> pinch-to-zoom (scaleGestureDetector scales videoFrame).
         //  - One finger while zoomed in (scaleFactor > 1) -> pan the frame.
         //  - One finger horizontal drag while not zoomed -> scrub the timeline.
-        //  - One finger vertical drag while not zoomed -> HaulerView swipe-to-dismiss/scroll.
+        //  - One finger vertical drag while not zoomed -> a swipe: up for the comments, down to close.
         //  - A clean tap -> toggle the playback controls.
         if (handleDoubleTapToExit(ev)) {
             return true;
@@ -1152,7 +1184,6 @@ public class ViewVideoActivity extends AppCompatActivity
                     int rootWidth = binding.getRoot().getWidth();
                     boolean inEdgeGestureZone = ev.getX() < leftGestureInset
                             || (rootWidth > 0 && ev.getX() > rootWidth - rightGestureInset);
-                    closeButtonTouch = MediaClose.isTouching(this, ev);
                     scrubGestureRejected = isTouchInsideControls(ev) || inEdgeGestureZone;
                     break;
                 case MotionEvent.ACTION_POINTER_DOWN:
@@ -1161,20 +1192,18 @@ public class ViewVideoActivity extends AppCompatActivity
                         endScrub();
                     }
                     scrubGestureRejected = true;
-                    setSwipeToDismissEnabled(false);
                     disallowParentIntercept(true);
                     lastTouchX = ev.getX();
                     lastTouchY = ev.getY();
                     break;
                 case MotionEvent.ACTION_MOVE:
                     // Pan while zoomed in (single finger, not mid-pinch).
-                    if (scaleFactor > 1.0f && !scaling && ev.getPointerCount() == 1 && !closeButtonTouch) {
+                    if (scaleFactor > 1.0f && !scaling && ev.getPointerCount() == 1) {
                         float dx = ev.getX() - lastTouchX;
                         float dy = ev.getY() - lastTouchY;
                         if (!isDragging
                                 && (Math.abs(dx) > scrubTouchSlop || Math.abs(dy) > scrubTouchSlop)) {
                             isDragging = true;
-                            setSwipeToDismissEnabled(false);
                             disallowParentIntercept(true);
                         }
                         if (isDragging) {
@@ -1222,14 +1251,12 @@ public class ViewVideoActivity extends AppCompatActivity
                         toggleControls();
                     }
                     isDragging = false;
-                    setSwipeToDismissEnabled(scaleFactor <= 1.0f);
                     break;
                 case MotionEvent.ACTION_CANCEL:
                     if (isScrubbing) {
                         endScrub();
                     }
                     isDragging = false;
-                    setSwipeToDismissEnabled(scaleFactor <= 1.0f);
                     break;
             }
         }
@@ -1262,7 +1289,6 @@ public class ViewVideoActivity extends AppCompatActivity
         // scrubStartX/scrubStartY were captured on ACTION_DOWN; the seek delta is measured
         // from that original anchor so the gesture has no dead zone after the touch slop.
         scrubStartPosition = player.getCurrentPosition();
-        setSwipeToDismissEnabled(false);
         disallowParentIntercept(true);
         // Pin the controls open so the timeline bar tracks the scrub for the whole gesture.
         if (playerControlView != null) {
@@ -1296,30 +1322,20 @@ public class ViewVideoActivity extends AppCompatActivity
             playerControlView.setShowTimeoutMs(VIDEO_CONTROLS_SHOW_TIMEOUT_MS);
             playerControlView.show();
         }
-        setSwipeToDismissEnabled(scaleFactor <= 1.0f);
     }
 
-    /** The gesture in progress began on the close button, which moves itself. */
-    private boolean closeButtonTouch;
-
     private boolean isTouchInsideControls(MotionEvent ev) {
-        if (MediaClose.isTouching(this, ev)) {
-            return true;
-        }
+        return isInsideControls(ev.getRawX(), ev.getRawY());
+    }
+
+    private boolean isInsideControls(float rawX, float rawY) {
         if (playerControlView == null || !playerControlView.isVisible()) {
             return false;
         }
         int[] location = new int[2];
         playerControlView.getLocationOnScreen(location);
-        float rawX = ev.getRawX();
-        float rawY = ev.getRawY();
         return rawX >= location[0] && rawX <= location[0] + playerControlView.getWidth()
                 && rawY >= location[1] && rawY <= location[1] + playerControlView.getHeight();
-    }
-
-    private void setSwipeToDismissEnabled(boolean enabled) {
-        binding.getHaulerView().setDragEnabled(enabled);
-        binding.getNestedScrollView().setScrollEnabled(enabled);
     }
 
     @Override

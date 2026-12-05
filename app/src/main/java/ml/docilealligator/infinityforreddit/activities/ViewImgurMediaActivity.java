@@ -26,7 +26,6 @@ import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentManager;
 import androidx.fragment.app.FragmentStatePagerAdapter;
 import androidx.lifecycle.ViewModelProvider;
-import app.futured.hauler.DragDirection;
 import java.util.ArrayList;
 import java.util.Objects;
 import java.util.concurrent.Executor;
@@ -37,9 +36,8 @@ import ml.docilealligator.infinityforreddit.R;
 import ml.docilealligator.infinityforreddit.SetAsWallpaperCallback;
 import ml.docilealligator.infinityforreddit.WallpaperSetter;
 import ml.docilealligator.infinityforreddit.apis.ImgurAPI;
-import ml.docilealligator.infinityforreddit.customviews.GallerySwipe;
 import ml.docilealligator.infinityforreddit.fragments.ToolbarStateFollower;
-import ml.docilealligator.infinityforreddit.utils.MediaClose;
+import ml.docilealligator.infinityforreddit.customviews.MediaGestures;
 import ml.docilealligator.infinityforreddit.customviews.MediaSwipeDetector;
 import ml.docilealligator.infinityforreddit.databinding.ActivityViewImgurMediaBinding;
 import ml.docilealligator.infinityforreddit.font.TextSize;
@@ -54,6 +52,7 @@ import ml.docilealligator.infinityforreddit.services.DownloadMediaService;
 import ml.docilealligator.infinityforreddit.utils.APIUtils;
 import ml.docilealligator.infinityforreddit.utils.ImageHostUtils;
 import ml.docilealligator.infinityforreddit.utils.JSONUtils;
+import ml.docilealligator.infinityforreddit.utils.MediaSystemUi;
 import ml.docilealligator.infinityforreddit.utils.SharedPreferencesUtils;
 import ml.docilealligator.infinityforreddit.utils.Utils;
 import ml.docilealligator.infinityforreddit.viewmodels.ViewGalleryViewModel;
@@ -128,8 +127,7 @@ public class ViewImgurMediaActivity extends AppCompatActivity
     ViewGalleryViewModel viewGalleryViewModel;
 
     private final MediaSwipeDetector swipeDetector = new MediaSwipeDetector(
-            () -> getWindow().getDecorView(), this::noteSwipeStart, this::onMediaSwipe);
-    private boolean swipeAtStart;
+            () -> getWindow().getDecorView(), null, this::onMediaSwipe);
 
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
@@ -139,9 +137,7 @@ public class ViewImgurMediaActivity extends AppCompatActivity
         // Hidden stays hidden: the next gallery opens the way the last one was left.
         isActionBarHidden = sharedPreferences.getBoolean(SharedPreferencesUtils.GALLERY_TOOLBAR_HIDDEN, false);
 
-        if (sharedPreferences.getBoolean(SharedPreferencesUtils.GALLERY_TAP_TO_CHANGE, false)) {
-            swipeDetector.setTapListener(this::onMediaTap);
-        }
+        swipeDetector.setTapListener(this::onMediaTap);
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
             getWindow().setDecorFitsSystemWindows(false);
@@ -155,8 +151,7 @@ public class ViewImgurMediaActivity extends AppCompatActivity
 
         binding = ActivityViewImgurMediaBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
-        MediaClose.bind(this, sharedPreferences);
-        MediaClose.setShown(this, !isActionBarHidden);
+        MediaSystemUi.apply(getWindow().getDecorView(), isActionBarHidden);
 
         handler = new Handler(Looper.getMainLooper());
 
@@ -166,7 +161,7 @@ public class ViewImgurMediaActivity extends AppCompatActivity
             @NonNull
             @Override
             public WindowInsetsCompat onApplyWindowInsets(@NonNull View v, @NonNull WindowInsetsCompat insets) {
-                Insets allInsets = Utils.getInsets(insets, false, false);
+                Insets allInsets = MediaSystemUi.stableInsets(insets);
                 viewGalleryViewModel.setInsets(allInsets);
                 return WindowInsetsCompat.CONSUMED;
             }
@@ -196,16 +191,6 @@ public class ViewImgurMediaActivity extends AppCompatActivity
             if (resumeState != null) {
                 restoreResumeState(resumeState);
             }
-        }
-
-        if (sharedPreferences.getBoolean(SharedPreferencesUtils.SWIPE_VERTICALLY_TO_GO_BACK_FROM_MEDIA, true)) {
-            binding.haulerViewViewImgurMediaActivity.setOnDragDismissedListener(dragDirection -> {
-                int slide = dragDirection == DragDirection.UP ? R.anim.slide_out_up : R.anim.slide_out_down;
-                finish();
-                overridePendingTransition(0, slide);
-            });
-        } else {
-            binding.haulerViewViewImgurMediaActivity.setDragEnabled(false);
         }
 
         if (mImages == null) {
@@ -450,27 +435,18 @@ public class ViewImgurMediaActivity extends AppCompatActivity
         return swipeDetector.dispatch(ev, super::dispatchTouchEvent);
     }
 
-    private void noteSwipeStart() {
-        swipeAtStart = binding.viewPagerViewImgurMediaActivity.getCurrentItem() == 0;
-    }
-
-    private boolean onMediaTap(float rawX) {
+    private boolean onMediaTap(float rawX, float rawY) {
         ArrayList<ImgurMedia> images = mImages;
         if (images == null) {
             return false;
         }
-        return GallerySwipe.tapPage(binding.viewPagerViewImgurMediaActivity, rawX,
-                getWindow().getDecorView().getWidth(), images.size(), false, action -> {
-                    MediaClose.close(this);
-                    return kotlin.Unit.INSTANCE;
-                });
+        // An album has no post of its own to open the comments of.
+        return MediaGestures.onTap(this, binding.viewPagerViewImgurMediaActivity, rawX,
+                images.size(), false, () -> { });
     }
 
-    /** A swipe right with nothing before the current item closes the album. */
     private void onMediaSwipe(MediaSwipeDetector.Direction direction) {
-        if (swipeAtStart && direction == MediaSwipeDetector.Direction.RIGHT && !isFinishing()) {
-            MediaClose.close(this);
-        }
+        MediaGestures.onSwipe(this, direction, false, () -> { });
     }
 
     public void downloadAllImgurAlbumMedia() {
@@ -628,7 +604,7 @@ public class ViewImgurMediaActivity extends AppCompatActivity
 
     public void setActionBarHidden(boolean isActionBarHidden) {
         this.isActionBarHidden = isActionBarHidden;
-        MediaClose.setShown(this, !isActionBarHidden);
+        MediaSystemUi.apply(getWindow().getDecorView(), isActionBarHidden);
         ToolbarStateFollower.applyToAll(getSupportFragmentManager());
     }
 

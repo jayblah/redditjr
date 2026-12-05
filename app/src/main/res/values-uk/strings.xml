@@ -450,7 +450,6 @@
     <string name="settings_swap_tap_and_long_title">"Поміняти натиснення і довге натиснення по коментарях"</string>
     <string name="settings_swipe_to_go_back_title">"Ковзни вправо, щоб вернутися назад"</string>
     <string name="settings_swipe_to_go_back_summary">"Не застосовується до всіх сторінок"</string>
-    <string name="settings_swipe_vertically_to_go_back_from_media_title">"Ковзни вертикально, щоб вернутися назад від зображення або Gif"</string>
     <string name="settings_lock_jump_to_next_top_level_comment_button_title">"Блокувати стрибок до наступної кнопки коментаря верхнього рівня"</string>
     <string name="settings_lock_toolbar_title">"Закріпити панель інструментів"</string>
     <string name="settings_swipe_up_to_hide_jump_to_next_top_level_comment_button_title">"Ковзни уверх, щоб приховати стрибок до наступної кнопки коментаря верхнього рівня"</string>

@@ -106,7 +106,6 @@ public class SharedPreferencesUtils {
     /** Matches @dimen/post_compact_thumbnail_size, which is what the compact layouts inflate with. */
     public static final String POST_COMPACT_THUMBNAIL_SIZE_DEFAULT_VALUE = "112";
     public static final String SWIPE_RIGHT_TO_GO_BACK = "swipe_to_go_back_from_post_detail";
-    public static final String SWIPE_VERTICALLY_TO_GO_BACK_FROM_MEDIA = "swipe_vertically_to_go_back_from_media";
     /** What the full-screen player's own mute switch stored, read once by VideoMuteManager. */
     public static final String LEGACY_MUTE_FULLSCREEN_VIDEOS = "mute_video";
     public static final String LINK_HANDLER = "link_handler";
@@ -173,7 +172,6 @@ public class SharedPreferencesUtils {
     public static final String HIDE_SUBREDDIT_ICON = "hide_subreddit_icon";
     public static final String RECENT_SUBREDDITS_LIMIT = "recent_subreddits_limit";
     public static final String COLLAPSE_AUTOMOD_AND_STICKIED_COMMENTS = "collapse_automod_and_stickied_comments";
-    public static final String AUTO_CHECK_FOR_UPDATES = "auto_check_for_updates";
     public static final String INCLUDE_PRERELEASES = "include_prereleases";
     public static final String DATA_SAVING_MODE = "data_saving_mode";
     public static final String DATA_SAVING_MODE_OFF = "0";
@@ -262,19 +260,8 @@ public class SharedPreferencesUtils {
     public static final String POST_TYPE_TRIANGLE_INDICATOR = "post_type_triangle_indicator";
     public static final String HIDE_POST_TYPE_INDICATOR = "hide_post_type_indicator";
     public static final String HIDE_IMAGE_COUNT_IN_GALLERY = "hide_image_count_in_gallery";
-    public static final String GALLERY_VERTICAL_SWIPE = "swipe_vertically_through_gallery";
     /** Whether the toolbar was hidden the last time a gallery or album was open. */
     public static final String GALLERY_TOOLBAR_HIDDEN = "gallery_toolbar_hidden";
-    /** Whether the full-screen media viewers show the close button. */
-    public static final String MEDIA_CLOSE_BUTTON = "media_close_button";
-    /** The row that puts the close button back; nothing is stored under it. */
-    public static final String MEDIA_CLOSE_BUTTON_RESET_POSITION = "media_close_button_reset_position";
-    /** Where the close button was left, for each orientation: positions of this device's screen. */
-    public static final String MEDIA_CLOSE_BUTTON_PORTRAIT_X = "media_close_button_portrait_x";
-    public static final String MEDIA_CLOSE_BUTTON_PORTRAIT_Y = "media_close_button_portrait_y";
-    public static final String MEDIA_CLOSE_BUTTON_LANDSCAPE_X = "media_close_button_landscape_x";
-    public static final String MEDIA_CLOSE_BUTTON_LANDSCAPE_Y = "media_close_button_landscape_y";
-    public static final String GALLERY_TAP_TO_CHANGE = "tap_to_change_gallery_item";
     public static final String HIDE_POST_FLAIR = "hide_post_flair";
     public static final String HIDE_SUBREDDIT_AND_USER_PREFIX = "hide_subreddit_and_user_prefix";
     public static final String HIDE_THE_NUMBER_OF_VOTES = "hide_the_number_of_votes";

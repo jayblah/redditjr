@@ -441,7 +441,6 @@
     <string name="settings_swap_tap_and_long_title">"Zamijeni kratki i dugi dodir u komentarima"</string>
     <string name="settings_swipe_to_go_back_title">"Prelazak prstom u desno za natrag"</string>
     <string name="settings_swipe_to_go_back_summary">"Ne primjenjuje se na sve stranice"</string>
-    <string name="settings_swipe_vertically_to_go_back_from_media_title">"Prijeđi okomito za povratak sa slike i gifa"</string>
     <string name="settings_lock_jump_to_next_top_level_comment_button_title">"Zaključaj ''Skoći na sljedeći Top komentar'' gumb"</string>
     <string name="settings_lock_toolbar_title">"Zaključaj alatnu traku"</string>
     <string name="settings_swipe_up_to_hide_jump_to_next_top_level_comment_button_title">"Prelazak prstom prema gore za skrivanje ''Skoći na sljedeći Top komentar'' gumba"</string>

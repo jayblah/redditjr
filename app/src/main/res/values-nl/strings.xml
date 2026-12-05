@@ -446,7 +446,6 @@ Druk om opnieuw te proberen."</string>
     <string name="settings_swap_tap_and_long_title">"Indrukken en ingedrukt houden omwisselen bij reacties"</string>
     <string name="settings_swipe_to_go_back_title">"Naar rechts vegen om terug te gaan"</string>
     <string name="settings_swipe_to_go_back_summary">"Werkt niet op alle pagina's"</string>
-    <string name="settings_swipe_vertically_to_go_back_from_media_title">"Omhoog swipen om terug te gaan van foto's en gif's"</string>
     <string name="settings_lock_jump_to_next_top_level_comment_button_title">"Verspringen beperken tot volgende reactie op het hoogste niveau"</string>
     <string name="settings_lock_toolbar_title">"Werkbalk vergrendelen"</string>
     <string name="settings_swipe_up_to_hide_jump_to_next_top_level_comment_button_title">"Omhoog vegen beperken tot volgende reactie op het hoogste niveau"</string>

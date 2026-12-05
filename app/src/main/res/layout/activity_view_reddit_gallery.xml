@@ -8,16 +8,7 @@
     android:background="#000000"
     tools:application=".activities.ViewRedditGalleryActivity">
 
-    <app.futured.hauler.HaulerView
-        android:id="@+id/hauler_view_view_reddit_gallery_activity"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        app:dragUpEnabled="true">
 
-        <androidx.core.widget.NestedScrollView
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:fillViewport="true">
 
             <FrameLayout
                 android:layout_width="match_parent"
@@ -30,10 +21,7 @@
 
             </FrameLayout>
 
-        </androidx.core.widget.NestedScrollView>
 
-    </app.futured.hauler.HaulerView>
 
-    <include layout="@layout/view_media_close_button" />
 
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

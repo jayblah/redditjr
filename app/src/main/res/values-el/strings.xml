@@ -443,7 +443,6 @@
     <string name="settings_swap_tap_and_long_title">"Εναλλαγή Αγγίγματος και Παρατεταμένου Αγγίγματος στα Σχόλια"</string>
     <string name="settings_swipe_to_go_back_title">"Σύρε Δεξιά για να Πάτε Πίσω"</string>
     <string name="settings_swipe_to_go_back_summary">"Δεν Εφαρμόζεται Στην Σελίδα Όλα"</string>
-    <string name="settings_swipe_vertically_to_go_back_from_media_title">"Σύρε Κάθετα για να Επιστρέψεις από μια Εικόνα ή gif"</string>
     <string name="settings_lock_jump_to_next_top_level_comment_button_title">"Κουμπί Κλειδώματος Άλματος στο Επόμενο Σχόλιο Άνω Επιπέδου"</string>
     <string name="settings_lock_toolbar_title">"Διατήρησε τη γραμμή εργαλείων σταθερή"</string>
     <string name="settings_swipe_up_to_hide_jump_to_next_top_level_comment_button_title">"Σύρε προς τα Πάνω για Απόκρυψη Κουμπιού Άλμα προς το Σχόλιο Άνω Επιπέδου"</string>

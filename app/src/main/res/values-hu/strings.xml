@@ -442,7 +442,6 @@
     <string name="settings_swap_tap_and_long_title">"A koppintás és a hosszú nyomás felcseréléje a hozzászólásoknál"</string>
     <string name="settings_swipe_to_go_back_title">"Jobbra csúsztatás a visszalépéshez"</string>
     <string name="settings_swipe_to_go_back_summary">"Nem alkalmazható az összes oldalon"</string>
-    <string name="settings_swipe_vertically_to_go_back_from_media_title">"Csúsztasd függőlegesen az ujjad a képből és GIF-ből való visszalépéshez"</string>
     <string name="settings_lock_jump_to_next_top_level_comment_button_title">"Záró ugrás a következő felső szintű komment gombhoz"</string>
     <string name="settings_lock_toolbar_title">"Eszköztár rögzítése"</string>
     <string name="settings_swipe_up_to_hide_jump_to_next_top_level_comment_button_title">"Húzz fefelé, hogy elrejtsd a következő felső szintű komment gombot"</string>

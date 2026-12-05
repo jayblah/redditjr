@@ -451,7 +451,6 @@ Tocca per riprovare."</string>
     <string name="settings_swap_tap_and_long_title">"Scambia Clicca e Premi a Lungo nei Commenti"</string>
     <string name="settings_swipe_to_go_back_title">"Scorri verso destra per tornare indietro"</string>
     <string name="settings_swipe_to_go_back_summary">"Non si Applica a Tutte le Pagine"</string>
-    <string name="settings_swipe_vertically_to_go_back_from_media_title">"Scorri verticalmente per tornare indietro dai media"</string>
     <string name="settings_lock_jump_to_next_top_level_comment_button_title">"Blocca il Tasto per Saltare al Prossimo Commento di Primo Livello"</string>
     <string name="settings_lock_toolbar_title">"Blocca barra degli strumenti"</string>
     <string name="settings_swipe_up_to_hide_jump_to_next_top_level_comment_button_title">"Scorri Verso l'Alto per Nascondere il Tasto per Saltare al Prossimo Commento di Primo Livello"</string>

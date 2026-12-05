@@ -197,20 +197,10 @@ public class ViewRedditGalleryImageOrGifFragment extends Fragment implements Too
         boolean captionTextOrUrlIsNotEmpty = !captionIsEmpty || !captionUrlIsEmpty;
         hasCaption = captionTextOrUrlIsNotEmpty;
 
-        binding.imageViewViewRedditGalleryImageOrGifFragment.setOnClickListener(view -> {
-            if (activity.isActionBarHidden()) {
-                activity.getWindow().getDecorView().setSystemUiVisibility(0);
-                activity.rememberActionBarHidden(false);
-                binding.bottomAppBarMenuViewRedditGalleryImageOrGifFragment.setVisibility(View.VISIBLE);
-                if (captionTextOrUrlIsNotEmpty) {
-                    binding.captionLayoutViewRedditGalleryImageOrGifFragment.setVisibility(View.VISIBLE);
-                }
-            } else {
-                hideAppBar();
-            }
-        });
+        binding.imageViewViewRedditGalleryImageOrGifFragment.setOnClickListener(
+                view -> activity.rememberActionBarHidden(!activity.isActionBarHidden()));
 
-        binding.captionLayoutViewRedditGalleryImageOrGifFragment.setOnClickListener(view -> hideAppBar());
+        binding.captionLayoutViewRedditGalleryImageOrGifFragment.setOnClickListener(view -> activity.rememberActionBarHidden(true));
 
         binding.loadImageErrorLinearLayoutViewRedditGalleryImageOrGifFragment.setOnClickListener(view -> {
             binding.progressBarViewRedditGalleryImageOrGifFragment.setVisibility(View.VISIBLE);
@@ -218,7 +208,6 @@ public class ViewRedditGalleryImageOrGifFragment extends Fragment implements Too
             loadImage();
         });
 
-        binding.bottomAppBarMenuViewRedditGalleryImageOrGifFragment.setVisibility(View.VISIBLE);
         if (media.mediaType == Post.Gallery.TYPE_GIF) {
             binding.titleTextViewViewRedditGalleryImageOrGifFragment.setText(getString(R.string.view_reddit_gallery_activity_gif_label,
                     getArguments().getInt(EXTRA_INDEX) + 1, getArguments().getInt(EXTRA_MEDIA_COUNT)));
@@ -251,12 +240,10 @@ public class ViewRedditGalleryImageOrGifFragment extends Fragment implements Too
                 view -> activity.downloadAllGalleryMedia());
 
         if (captionTextOrUrlIsNotEmpty) {
-            binding.captionLayoutViewRedditGalleryImageOrGifFragment.setVisibility(View.VISIBLE);
-
             if (!captionIsEmpty) {
                 binding.captionTextViewViewRedditGalleryImageOrGifFragment.setVisibility(View.VISIBLE);
                 binding.captionTextViewViewRedditGalleryImageOrGifFragment.setText(caption);
-                binding.captionTextViewViewRedditGalleryImageOrGifFragment.setOnClickListener(view -> hideAppBar());
+                binding.captionTextViewViewRedditGalleryImageOrGifFragment.setOnClickListener(view -> activity.rememberActionBarHidden(true));
                 binding.captionTextViewViewRedditGalleryImageOrGifFragment.setOnLongClickListener(view -> {
                     if (activity != null
                             && !activity.isDestroyed()
@@ -288,8 +275,6 @@ public class ViewRedditGalleryImageOrGifFragment extends Fragment implements Too
                 binding.captionUrlTextViewViewRedditGalleryImageOrGifFragment.setVisibility(View.VISIBLE);
                 binding.captionUrlTextViewViewRedditGalleryImageOrGifFragment.setHighlightColor(Color.TRANSPARENT);
             }
-        } else {
-            binding.captionLayoutViewRedditGalleryImageOrGifFragment.setVisibility(View.GONE);
         }
 
         viewGalleryViewModel = new ViewModelProvider(requireActivity()).get(ViewGalleryViewModel.class);
@@ -306,7 +291,7 @@ public class ViewRedditGalleryImageOrGifFragment extends Fragment implements Too
             }
         });
 
-        applyBars();
+        applyToolbarState();
         return binding.getRoot();
     }
 
@@ -337,19 +322,6 @@ public class ViewRedditGalleryImageOrGifFragment extends Fragment implements Too
             // subsampling view, so rotate the whole widget at the view level.
             binding.imageViewViewRedditGalleryImageOrGifFragment.setRotation(currentRotation);
         }
-    }
-
-    private void hideAppBar() {
-        activity.getWindow().getDecorView().setSystemUiVisibility(
-                View.SYSTEM_UI_FLAG_LAYOUT_STABLE
-                        | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
-                        | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
-                        | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION
-                        | View.SYSTEM_UI_FLAG_FULLSCREEN
-                        | View.SYSTEM_UI_FLAG_IMMERSIVE);
-        activity.rememberActionBarHidden(true);
-        binding.bottomAppBarMenuViewRedditGalleryImageOrGifFragment.setVisibility(View.GONE);
-        binding.captionLayoutViewRedditGalleryImageOrGifFragment.setVisibility(View.GONE);
     }
 
     private void loadImage() {
@@ -563,20 +535,9 @@ public class ViewRedditGalleryImageOrGifFragment extends Fragment implements Too
             loadImage();
         }
 
-        if (activity.isActionBarHidden()) {
-            activity.getWindow().getDecorView().setSystemUiVisibility(
-                    View.SYSTEM_UI_FLAG_LAYOUT_STABLE
-                            | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
-                            | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
-                            | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION
-                            | View.SYSTEM_UI_FLAG_FULLSCREEN
-                            | View.SYSTEM_UI_FLAG_IMMERSIVE);
-        } else {
-            activity.getWindow().getDecorView().setSystemUiVisibility(0);
-        }
         // Whether the bars are hidden is the screen's, not this page's. A page set up while the
         // reader had them hidden, or shown, has to follow what they did on another page.
-        applyBars();
+        applyToolbarState();
     }
 
     /**
@@ -584,10 +545,6 @@ public class ViewRedditGalleryImageOrGifFragment extends Fragment implements Too
      * it becomes the current one: a page built with its bars showing would flash them while the
      * swipe to it was still moving.
      */
-    private void applyBars() {
-        applyToolbarState();
-    }
-
     // Checks the binding, not getView(): this also runs while the view is still being built, when
     // getView() is not set yet, and that is the moment a page has to start out with its bars hidden.
     @Override
@@ -596,6 +553,8 @@ public class ViewRedditGalleryImageOrGifFragment extends Fragment implements Too
             return;
         }
         boolean hidden = activity.isActionBarHidden();
+        // The whole bar, not only what is in it: its translucent backing would be left behind.
+        binding.bottomNavigationViewRedditGalleryImageOrGifFragment.setVisibility(hidden ? View.GONE : View.VISIBLE);
         binding.bottomAppBarMenuViewRedditGalleryImageOrGifFragment.setVisibility(hidden ? View.GONE : View.VISIBLE);
         binding.captionLayoutViewRedditGalleryImageOrGifFragment.setVisibility(hidden || !hasCaption ? View.GONE : View.VISIBLE);
     }

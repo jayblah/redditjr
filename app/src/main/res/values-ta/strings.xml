@@ -447,7 +447,6 @@
     <string name="settings_swap_tap_and_long_title">"கருத்துகளில் தட்டு மற்றும் நீண்டழுத்தை பண்டமாற்று"</string>
     <string name="settings_swipe_to_go_back_title">"பின்செல்ல வலப்புறம் தேய்"</string>
     <string name="settings_swipe_to_go_back_summary">"எல்லா பக்கங்களுக்கும் செயல்படாது"</string>
-    <string name="settings_swipe_vertically_to_go_back_from_media_title">"படம் மற்றும் Gif இலிருந்து திரும்பிச் செல்ல செங்குத்தாக ஸ்வைப் செய்யவும்"</string>
     <string name="settings_lock_jump_to_next_top_level_comment_button_title">"பூட்டு அடுத்த மேல் நிலை கருத்து பட்டனுக்கு செல்லவும்"</string>
     <string name="settings_lock_toolbar_title">"கருவிப்பட்டியைப் பூட்டு"</string>
     <string name="settings_swipe_up_to_hide_jump_to_next_top_level_comment_button_title">"மறைக்க மேலே ஸ்வைப் செய்யவும் அடுத்த மேல் நிலை கருத்து பட்டன் செல்லவும்"</string>

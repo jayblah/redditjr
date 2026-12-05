@@ -53,6 +53,7 @@
         android:backgroundTint="#80000000"
         android:minHeight="0dp"
         android:visibility="gone"
+        app:paddingBottomSystemWindowInsets="false"
         style="@style/Widget.MaterialComponents.BottomAppBar">
 
         <LinearLayout
@@ -138,6 +139,5 @@
 
     </com.google.android.material.bottomappbar.BottomAppBar>
 
-    <include layout="@layout/view_media_close_button" />
 
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

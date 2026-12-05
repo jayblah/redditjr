@@ -8,18 +8,7 @@
     android:background="#000000"
     tools:application="ml.docilealligator.infinityforreddit.activities.ViewVideoActivity">
 
-    <app.futured.hauler.HaulerView
-        android:id="@+id/hauler_view_view_video_activity"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        app:dragUpEnabled="true"
-        app:layout_behavior="@string/appbar_scrolling_view_behavior">
 
-        <app.futured.hauler.LockableNestedScrollView
-            android:id="@+id/lockable_nested_scroll_view_view_video_activity"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:fillViewport="true">
 
             <FrameLayout
                 android:layout_width="match_parent"
@@ -58,10 +47,7 @@
 
             </FrameLayout>
 
-        </app.futured.hauler.LockableNestedScrollView>
 
-    </app.futured.hauler.HaulerView>
 
-    <include layout="@layout/view_media_close_button" />
 
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

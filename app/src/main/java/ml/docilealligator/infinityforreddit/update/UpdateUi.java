@@ -9,13 +9,11 @@ import android.net.Uri;
 import android.os.Build;
 import android.os.Handler;
 import android.os.Looper;
-import android.os.SystemClock;
 import android.provider.Settings;
 import android.text.TextUtils;
 import android.widget.FrameLayout;
 import android.widget.Toast;
 
-import androidx.annotation.Nullable;
 import androidx.appcompat.app.AlertDialog;
 import androidx.core.content.FileProvider;
 import androidx.preference.PreferenceManager;
@@ -34,108 +32,36 @@ import java.util.concurrent.atomic.AtomicBoolean;
 import io.noties.markwon.Markwon;
 import ml.docilealligator.infinityforreddit.BuildConfig;
 import ml.docilealligator.infinityforreddit.R;
-import ml.docilealligator.infinityforreddit.activities.LockScreenActivity;
 import ml.docilealligator.infinityforreddit.utils.SharedPreferencesUtils;
 import ml.docilealligator.infinityforreddit.utils.Utils;
 
 /**
- * Checks GitHub for a newer release, asks before downloading it, shows the download's progress,
+ * Checks GitHub for a newer release when asked, asks before downloading it, shows the download's progress,
  * and hands the APK to the system installer.
  */
 public final class UpdateUi {
-    private static final long MIN_GAP_MS = 5L * 60 * 1000;
-
     private UpdateUi() {
         // Prevent instantiation
     }
 
-    /** Set as the app comes to the foreground; the next screen to resume then does the check. */
-    private static boolean checkDue;
-    /** Found while no screen could show it, so shown by the next one to resume. */
-    @Nullable
-    private static UpdateChecker.Release pending;
-    /** Declined this run: asking again for the same version at every return would only nag. */
-    @Nullable
-    private static String declinedVersion;
-    private static boolean checking;
-    private static long lastCheckTime;
-
-    /**
-     * The app came to the foreground: cold started, or brought back from the background. This is
-     * the app being opened, which a screen's own onCreate is not: a phone that was left on a screen
-     * resumes it, often with its saved state, without creating anything.
-     */
-    public static void appOpened() {
-        checkDue = true;
-    }
-
-    /**
-     * Called as each screen resumes. Shows an update that turned up while no screen could, and
-     * starts the check an opening is owed.
-     */
-    public static void onActivityResumed(Activity activity) {
-        if (activity instanceof LockScreenActivity) {
-            // Nothing is shown over the lock screen; the check waits for the screen behind it.
-            return;
-        }
-        UpdateChecker.Release release = pending;
-        if (release != null) {
-            pending = null;
-            showUpdateDialog(activity, release);
-        } else if (checkDue) {
-            checkDue = false;
-            checkAutomatically(activity);
-        }
-    }
-
-    /**
-     * Unless the user has turned it off, and not again within minutes of the last look: leaving the
-     * app for a moment and returning is not a reason to ask GitHub again. A dialog only appears
-     * when there is something newer, so an up-to-date app is never interrupted.
-     */
-    private static void checkAutomatically(Activity activity) {
-        SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(activity);
-        if (!prefs.getBoolean(SharedPreferencesUtils.AUTO_CHECK_FOR_UPDATES, true)) return;
-        long now = SystemClock.elapsedRealtime();
-        if (checking || (lastCheckTime != 0 && now - lastCheckTime < MIN_GAP_MS)) return;
-        lastCheckTime = now;
-        check(activity, false);
-    }
-
-    /**
-     * @param manual whether the user asked, so "up to date" and failures are reported.
-     */
-    public static void check(Activity activity, boolean manual) {
+    /** Looks for a newer release, because the user asked: "up to date" and failures are reported. */
+    public static void check(Activity activity) {
         boolean includePrereleases = PreferenceManager.getDefaultSharedPreferences(activity)
                 .getBoolean(SharedPreferencesUtils.INCLUDE_PRERELEASES, false);
         Handler main = new Handler(Looper.getMainLooper());
-        checking = true;
         new Thread(() -> {
             try {
                 UpdateChecker.Release release = UpdateChecker.fetchNewerRelease(BuildConfig.VERSION_NAME, includePrereleases);
                 main.post(() -> {
-                    checking = false;
-                    boolean usable = !activity.isFinishing() && !activity.isDestroyed();
+                    if (activity.isFinishing() || activity.isDestroyed()) return;
                     if (release != null) {
-                        if (!manual && release.version.equals(declinedVersion)) return;
-                        if (usable) {
-                            showUpdateDialog(activity, release);
-                        } else if (!manual) {
-                            // The screen that asked is gone, as a launch's first screen often is
-                            // before the answer arrives. Not dropped: the next one shows it.
-                            pending = release;
-                        }
-                    } else if (manual && usable) {
+                        showUpdateDialog(activity, release);
+                    } else {
                         Toast.makeText(activity, R.string.update_up_to_date, Toast.LENGTH_SHORT).show();
                     }
                 });
             } catch (IOException ex) {
-                main.post(() -> {
-                    checking = false;
-                    if (manual && !activity.isFinishing() && !activity.isDestroyed()) {
-                        Toast.makeText(activity, R.string.update_check_failed, Toast.LENGTH_SHORT).show();
-                    }
-                });
+                main.post(() -> Toast.makeText(activity, R.string.update_check_failed, Toast.LENGTH_SHORT).show());
             }
         }, "update-check").start();
     }
@@ -150,8 +76,7 @@ public final class UpdateUi {
                 .setTitle(R.string.update_available_title)
                 .setMessage(message)
                 .setPositiveButton(R.string.update_download_and_install, (dialog, which) -> downloadAndInstall(activity, release))
-                .setNegativeButton(R.string.update_later, (dialog, which) -> declinedVersion = release.version)
-                .setOnCancelListener(dialog -> declinedVersion = release.version)
+                .setNegativeButton(R.string.update_later, null)
                 .show();
     }
 

@@ -450,7 +450,6 @@ Tippen für Neuversuch."</string>
     <string name="settings_swap_tap_and_long_title">"Antippen und Gedrückthalten in Kommentaren tauschen"</string>
     <string name="settings_swipe_to_go_back_title">"Nach rechts wischen, um zurück zu gehen"</string>
     <string name="settings_swipe_to_go_back_summary">"Trifft nicht auf alle Seiten zu"</string>
-    <string name="settings_swipe_vertically_to_go_back_from_media_title">"Vertikal wischen, um zurück zu den Medien zu gelangen"</string>
     <string name="settings_lock_jump_to_next_top_level_comment_button_title">"\"Zum nächsten Top-Level-Kommentar springen\"-Knopf sperren"</string>
     <string name="settings_lock_toolbar_title">"Symbolleiste sperren"</string>
     <string name="settings_swipe_up_to_hide_jump_to_next_top_level_comment_button_title">"Nach oben wischen, um den \"Zum nächsten Top-Level-Kommentar springen\"-Knopf zu verstecken"</string>
