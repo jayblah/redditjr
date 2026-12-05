@@ -39,6 +39,7 @@ import ml.docilealligator.infinityforreddit.WallpaperSetter;
 import ml.docilealligator.infinityforreddit.apis.ImgurAPI;
 import ml.docilealligator.infinityforreddit.customviews.GallerySwipe;
 import ml.docilealligator.infinityforreddit.fragments.ToolbarStateFollower;
+import ml.docilealligator.infinityforreddit.utils.MediaClose;
 import ml.docilealligator.infinityforreddit.customviews.MediaSwipeDetector;
 import ml.docilealligator.infinityforreddit.databinding.ActivityViewImgurMediaBinding;
 import ml.docilealligator.infinityforreddit.font.TextSize;
@@ -154,6 +155,8 @@ public class ViewImgurMediaActivity extends AppCompatActivity
 
         binding = ActivityViewImgurMediaBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
+        MediaClose.bind(this);
+        MediaClose.setShown(this, !isActionBarHidden);
 
         handler = new Handler(Looper.getMainLooper());
 
@@ -458,10 +461,7 @@ public class ViewImgurMediaActivity extends AppCompatActivity
         }
         return GallerySwipe.tapPage(binding.viewPagerViewImgurMediaActivity, rawX,
                 getWindow().getDecorView().getWidth(), images.size(), false, action -> {
-                    if (!isFinishing()) {
-                        finish();
-                        overridePendingTransition(0, R.anim.slide_out_right);
-                    }
+                    MediaClose.close(this);
                     return kotlin.Unit.INSTANCE;
                 });
     }
@@ -469,8 +469,7 @@ public class ViewImgurMediaActivity extends AppCompatActivity
     /** A swipe right with nothing before the current item closes the album. */
     private void onMediaSwipe(MediaSwipeDetector.Direction direction) {
         if (swipeAtStart && direction == MediaSwipeDetector.Direction.RIGHT && !isFinishing()) {
-            finish();
-            overridePendingTransition(0, R.anim.slide_out_right);
+            MediaClose.close(this);
         }
     }
 
@@ -629,6 +628,7 @@ public class ViewImgurMediaActivity extends AppCompatActivity
 
     public void setActionBarHidden(boolean isActionBarHidden) {
         this.isActionBarHidden = isActionBarHidden;
+        MediaClose.setShown(this, !isActionBarHidden);
         ToolbarStateFollower.applyToAll(getSupportFragmentManager());
     }
 

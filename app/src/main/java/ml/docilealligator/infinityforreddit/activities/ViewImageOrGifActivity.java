@@ -70,6 +70,8 @@ import ml.docilealligator.infinityforreddit.utils.MediaFileNameUtils;
 import ml.docilealligator.infinityforreddit.utils.PostComments;
 import ml.docilealligator.infinityforreddit.utils.RotateButton;
 import ml.docilealligator.infinityforreddit.utils.ShareImageFile;
+import ml.docilealligator.infinityforreddit.utils.MediaClose;
+import ml.docilealligator.infinityforreddit.utils.MediaSystemUi;
 import ml.docilealligator.infinityforreddit.utils.SharedPreferencesUtils;
 import ml.docilealligator.infinityforreddit.utils.Utils;
 import org.greenrobot.eventbus.EventBus;
@@ -132,6 +134,7 @@ public class ViewImageOrGifActivity extends AppCompatActivity
 
         binding = ActivityViewImageOrGifBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
+        MediaClose.bind(this);
 
         EventBus.getDefault().register(this);
 
@@ -199,6 +202,9 @@ public class ViewImageOrGifActivity extends AppCompatActivity
 
         Objects.requireNonNull(getSupportActionBar()).hide();
         binding.bottomNavigationViewImageOrGifActivity.setVisibility(View.VISIBLE);
+        if (mSharedPreferences.getBoolean(SharedPreferencesUtils.GALLERY_TOOLBAR_HIDDEN, false)) {
+            setBarsHidden(true);
+        }
         binding.downloadImageViewViewImageOrGifActivity.setOnClickListener(view -> {
             if (isDownloading) {
                 return;
@@ -227,24 +233,7 @@ public class ViewImageOrGifActivity extends AppCompatActivity
         });
 
         binding.imageViewViewImageOrGifActivity.setOnClickListener(view -> {
-            if (isActionBarHidden) {
-                getWindow().getDecorView().setSystemUiVisibility(
-                        View.SYSTEM_UI_FLAG_LAYOUT_STABLE
-                                | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
-                                | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN);
-                isActionBarHidden = false;
-                binding.bottomNavigationViewImageOrGifActivity.setVisibility(View.VISIBLE);
-            } else {
-                getWindow().getDecorView().setSystemUiVisibility(
-                        View.SYSTEM_UI_FLAG_LAYOUT_STABLE
-                                | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
-                                | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
-                                | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION
-                                | View.SYSTEM_UI_FLAG_FULLSCREEN
-                                | View.SYSTEM_UI_FLAG_IMMERSIVE);
-                isActionBarHidden = true;
-                binding.bottomNavigationViewImageOrGifActivity.setVisibility(View.GONE);
-            }
+            toggleBars();
         });
 
         binding.imageViewViewImageOrGifActivity.setImageViewFactory(new GlideGifImageViewFactory(new SaveMemoryCenterInisdeDownsampleStrategy(SharedPreferencesUtils.getInt(mSharedPreferences, SharedPreferencesUtils.POST_FEED_MAX_RESOLUTION, "5000000"))));
@@ -336,24 +325,7 @@ public class ViewImageOrGifActivity extends AppCompatActivity
             }
 
             binding.apngImageViewViewImageOrGifActivity.setOnClickListener(view -> {
-                if (isActionBarHidden) {
-                    getWindow().getDecorView().setSystemUiVisibility(
-                            View.SYSTEM_UI_FLAG_LAYOUT_STABLE
-                                    | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
-                                    | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN);
-                    isActionBarHidden = false;
-                    binding.bottomNavigationViewImageOrGifActivity.setVisibility(View.VISIBLE);
-                } else {
-                    getWindow().getDecorView().setSystemUiVisibility(
-                            View.SYSTEM_UI_FLAG_LAYOUT_STABLE
-                                    | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
-                                    | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
-                                    | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION
-                                    | View.SYSTEM_UI_FLAG_FULLSCREEN
-                                    | View.SYSTEM_UI_FLAG_IMMERSIVE);
-                    isActionBarHidden = true;
-                    binding.bottomNavigationViewImageOrGifActivity.setVisibility(View.GONE);
-                }
+                toggleBars();
             });
         } else if (mImageUrl != null) {
             binding.imageViewViewImageOrGifActivity.showImage(Uri.parse(mImageUrl));
@@ -369,14 +341,26 @@ public class ViewImageOrGifActivity extends AppCompatActivity
         return super.dispatchTouchEvent(ev);
     }
 
+    private void setBarsHidden(boolean hidden) {
+        isActionBarHidden = hidden;
+        MediaSystemUi.apply(getWindow().getDecorView(), hidden);
+        binding.bottomNavigationViewImageOrGifActivity.setVisibility(hidden ? View.GONE : View.VISIBLE);
+        MediaClose.setShown(this, !hidden);
+    }
+
+    /** A tap on the image: shown or hidden, and kept for the next viewer, as for galleries and video. */
+    private void toggleBars() {
+        setBarsHidden(!isActionBarHidden);
+        mSharedPreferences.edit().putBoolean(SharedPreferencesUtils.GALLERY_TOOLBAR_HIDDEN, isActionBarHidden).apply();
+    }
+
     private void onMediaSwipe(MediaSwipeDetector.Direction direction) {
         if (isFinishing()) {
             return;
         }
         String postId = getIntent().getStringExtra(EXTRA_COMMENTS_POST_ID_KEY);
         if (direction == MediaSwipeDetector.Direction.RIGHT) {
-            finish();
-            overridePendingTransition(0, R.anim.slide_out_right);
+            MediaClose.close(this);
         } else if (direction == MediaSwipeDetector.Direction.UP && postId != null) {
             PostComments.show(this, postId, null);
         }

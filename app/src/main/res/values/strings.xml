@@ -1116,6 +1116,7 @@
     <string name="this_is_a_nsfw_subreddit">This is a NSFW subreddit.</string>
     <string name="this_post_contains_sensitive_content">This post contains NSFW content.</string>
     <string name="dismiss">Dismiss</string>
+    <string name="content_description_close_media">Close</string>
     <string name="leave">Leave</string>
 
     <string name="go_to_subreddit">Go to Subreddit</string>

@@ -138,4 +138,6 @@
 
     </com.google.android.material.bottomappbar.BottomAppBar>
 
+    <include layout="@layout/view_media_close_button" />
+
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

@@ -32,6 +32,7 @@ import app.futured.hauler.DragDirection;
 import com.google.gson.Gson;
 import ml.docilealligator.infinityforreddit.customviews.GallerySwipe;
 import ml.docilealligator.infinityforreddit.fragments.ToolbarStateFollower;
+import ml.docilealligator.infinityforreddit.utils.MediaClose;
 import ml.docilealligator.infinityforreddit.customviews.MediaSwipeDetector;
 import ml.docilealligator.infinityforreddit.font.TextSize;
 import ml.docilealligator.infinityforreddit.utils.PostComments;
@@ -154,6 +155,8 @@ public class ViewRedditGalleryActivity extends AppCompatActivity
 
         binding = ActivityViewRedditGalleryBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
+        MediaClose.bind(this);
+        MediaClose.setShown(this, !isActionBarHidden);
 
         EventBus.getDefault().register(this);
 
@@ -227,7 +230,7 @@ public class ViewRedditGalleryActivity extends AppCompatActivity
         return GallerySwipe.tapPage(binding.viewPagerViewRedditGalleryActivity, rawX,
                 getWindow().getDecorView().getWidth(), gallery.size(), true, action -> {
                     if (action == GallerySwipe.Action.CLOSE) {
-                        closeGallery();
+                        MediaClose.close(this);
                     } else {
                         showComments();
                     }
@@ -259,7 +262,7 @@ public class ViewRedditGalleryActivity extends AppCompatActivity
                 binding.viewPagerViewRedditGalleryActivity.setCurrentItem(page - 1, true);
                 break;
             case CLOSE:
-                closeGallery();
+                MediaClose.close(this);
                 break;
             case COMMENTS:
                 showComments();
@@ -267,11 +270,6 @@ public class ViewRedditGalleryActivity extends AppCompatActivity
             case NONE:
                 break;
         }
-    }
-
-    private void closeGallery() {
-        finish();
-        overridePendingTransition(0, R.anim.slide_out_right);
     }
 
     private void showComments() {
@@ -454,6 +452,7 @@ public class ViewRedditGalleryActivity extends AppCompatActivity
 
     public void setActionBarHidden(boolean isActionBarHidden) {
         this.isActionBarHidden = isActionBarHidden;
+        MediaClose.setShown(this, !isActionBarHidden);
         ToolbarStateFollower.applyToAll(getSupportFragmentManager());
     }
 
