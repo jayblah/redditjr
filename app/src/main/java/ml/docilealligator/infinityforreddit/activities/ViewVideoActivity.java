@@ -524,6 +524,10 @@ public class ViewVideoActivity extends AppCompatActivity
                 }
             });
             playerControlView.setPlayer(new DurationAwareSeekPlayer(player));
+            if (mSharedPreferences.getBoolean(SharedPreferencesUtils.GALLERY_TOOLBAR_HIDDEN, false)) {
+                // Opens the way the last one was left.
+                playerControlView.hide();
+            }
 
             videoFrame = findViewById(R.id.video_frame_view_video_activity);
             videoTextureView = findViewById(R.id.texture_view_view_video_activity);
@@ -1245,11 +1249,15 @@ public class ViewVideoActivity extends AppCompatActivity
         if (playerControlView == null) {
             return;
         }
-        if (playerControlView.isVisible()) {
+        boolean hide = playerControlView.isVisible();
+        if (hide) {
             playerControlView.hide();
         } else {
             playerControlView.show();
         }
+        // Kept for the next video. The controls also hide themselves after a few seconds, which is
+        // not a choice and is not written down.
+        mSharedPreferences.edit().putBoolean(SharedPreferencesUtils.GALLERY_TOOLBAR_HIDDEN, hide).apply();
     }
 
     private void disallowParentIntercept(boolean disallow) {

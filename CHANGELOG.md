@@ -2,6 +2,11 @@
 
 ---
 
+8.3.3.9.1.51 / 2026-12-04
+============
+**Changed**
+* A Reddit gallery, an Imgur album and the video viewer open with the toolbar or controls hidden or shown the way you last left them by tapping. Controls that hide themselves after a few seconds are not counted
+
 8.3.3.9.1.50 / 2026-12-04
 ============
 **Fixed**

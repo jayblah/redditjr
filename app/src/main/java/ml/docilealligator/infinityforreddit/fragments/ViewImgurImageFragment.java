@@ -171,11 +171,11 @@ public class ViewImgurImageFragment extends Fragment implements ToolbarStateFoll
         binding.imageViewViewImgurImageFragment.setOnClickListener(view -> {
             if (activity.isActionBarHidden()) {
                 MediaSystemUi.apply(activity.getWindow().getDecorView(), false);
-                activity.setActionBarHidden(false);
+                activity.rememberActionBarHidden(false);
                 binding.bottomNavigationViewImgurImageFragment.setVisibility(View.VISIBLE);
             } else {
                 MediaSystemUi.apply(activity.getWindow().getDecorView(), true);
-                activity.setActionBarHidden(true);
+                activity.rememberActionBarHidden(true);
                 binding.bottomNavigationViewImgurImageFragment.setVisibility(View.GONE);
             }
         });
