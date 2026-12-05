@@ -29,7 +29,6 @@
                     android:id="@+id/player_view_view_video_activity"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
-                    android:animateLayoutChanges="true"
                     app:animation_enabled="false"
                     app:controller_layout_id="@layout/exo_playback_control_view"
                     app:surface_type="texture_view" />
@@ -44,8 +43,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:theme="@style/AppTheme.AppBarOverlay"
-                    android:background="#00000000"
-                    android:animateLayoutChanges="true">
+                    android:background="#00000000">
 
                     <androidx.appcompat.widget.Toolbar
                         android:id="@+id/toolbar_view_video_activity"
