@@ -2,6 +2,11 @@
 
 ---
 
+8.3.3.9.1.52 / 2026-12-04
+============
+**Fixed**
+* In a Reddit gallery or Imgur album with the toolbar hidden, an image that is loaded as you swipe to it now starts with the toolbar hidden instead of showing it and then hiding it
+
 8.3.3.9.1.51 / 2026-12-04
 ============
 **Changed**

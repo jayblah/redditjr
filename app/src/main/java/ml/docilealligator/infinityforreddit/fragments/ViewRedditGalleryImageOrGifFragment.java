@@ -587,9 +587,11 @@ public class ViewRedditGalleryImageOrGifFragment extends Fragment implements Too
         applyToolbarState();
     }
 
+    // Checks the binding, not getView(): this also runs while the view is still being built, when
+    // getView() is not set yet, and that is the moment a page has to start out with its bars hidden.
     @Override
     public void applyToolbarState() {
-        if (getView() == null) {
+        if (binding == null) {
             return;
         }
         boolean hidden = activity.isActionBarHidden();
