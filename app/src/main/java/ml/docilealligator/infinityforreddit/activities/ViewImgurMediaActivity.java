@@ -135,6 +135,8 @@ public class ViewImgurMediaActivity extends AppCompatActivity
         super.onCreate(savedInstanceState);
 
         ((Infinity) getApplication()).getAppComponent().inject(this);
+        // Hidden stays hidden: the next gallery opens the way the last one was left.
+        isActionBarHidden = sharedPreferences.getBoolean(SharedPreferencesUtils.GALLERY_TOOLBAR_HIDDEN, false);
 
         if (sharedPreferences.getBoolean(SharedPreferencesUtils.GALLERY_TAP_TO_CHANGE, false)) {
             swipeDetector.setTapListener(this::onMediaTap);
@@ -622,6 +624,15 @@ public class ViewImgurMediaActivity extends AppCompatActivity
     public void setActionBarHidden(boolean isActionBarHidden) {
         this.isActionBarHidden = isActionBarHidden;
         ToolbarStateFollower.applyToAll(getSupportFragmentManager());
+    }
+
+    /**
+     * [setActionBarHidden] for a reader's own tap, which is also kept for the next gallery. A video's
+     * controls hide on their own after a few seconds, and that must not be taken for a choice.
+     */
+    public void rememberActionBarHidden(boolean isActionBarHidden) {
+        setActionBarHidden(isActionBarHidden);
+        sharedPreferences.edit().putBoolean(SharedPreferencesUtils.GALLERY_TOOLBAR_HIDDEN, isActionBarHidden).apply();
     }
 
     private class SectionsPagerAdapter extends FragmentStatePagerAdapter {

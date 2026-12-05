@@ -199,7 +199,7 @@ public class ViewRedditGalleryImageOrGifFragment extends Fragment implements Too
         binding.imageViewViewRedditGalleryImageOrGifFragment.setOnClickListener(view -> {
             if (activity.isActionBarHidden()) {
                 activity.getWindow().getDecorView().setSystemUiVisibility(0);
-                activity.setActionBarHidden(false);
+                activity.rememberActionBarHidden(false);
                 binding.bottomAppBarMenuViewRedditGalleryImageOrGifFragment.setVisibility(View.VISIBLE);
                 if (captionTextOrUrlIsNotEmpty) {
                     binding.captionLayoutViewRedditGalleryImageOrGifFragment.setVisibility(View.VISIBLE);
@@ -346,7 +346,7 @@ public class ViewRedditGalleryImageOrGifFragment extends Fragment implements Too
                         | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION
                         | View.SYSTEM_UI_FLAG_FULLSCREEN
                         | View.SYSTEM_UI_FLAG_IMMERSIVE);
-        activity.setActionBarHidden(true);
+        activity.rememberActionBarHidden(true);
         binding.bottomAppBarMenuViewRedditGalleryImageOrGifFragment.setVisibility(View.GONE);
         binding.captionLayoutViewRedditGalleryImageOrGifFragment.setVisibility(View.GONE);
     }
