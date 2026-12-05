@@ -442,7 +442,6 @@
     <string name="settings_time_format_title">"시간 형식"</string>
     <string name="settings_category_post_title">"게시물"</string>
     <string name="settings_default_post_layout">"기본 글 레이아웃"</string>
-    <string name="settings_default_post_layout_unfolded">"펼친 폴더블용 기본 게시물 레이아웃"</string>
     <string name="settings_default_link_post_layout">"기본 링크 포스트 레이아웃"</string>
     <string name="settings_show_divider_in_compact_layout">"쇼 분배기"</string>
     <string name="settings_post_compact_thumbnail_size">"썸네일 크기"</string>
@@ -517,8 +516,6 @@
     <string name="settings_credits_national_flags_summary">"www.flaticon.com의 Freepik에서 만든 아이콘"</string>
     <string name="settings_group_global">"글로벌"</string>
     <string name="settings_group_other">"기타"</string>
-    <string name="settings_device_title">"장치"</string>
-    <string name="settings_device_summary">"폴더블 지원, 이미지 디코딩 제한"</string>
     <string name="settings_miscellaneous_title">"기타"</string>
     <string name="settings_respect_subreddit_recommended_comment_sort_type_title">"Respect Subreddit 권장 댓글 정렬 유형 기본적으로"</string>
     <string name="settings_respect_subreddit_recommended_comment_sort_type_summary">"Save Comment Sort가 활성화된 경우 정렬을 선택할 때까지 활성화된 경우 사용되며, 비활성화된 경우에는 사용되지 않으며 Save Comment Sort가 비활성화된 경우 활성화된 경우 사용됩니다."</string>
@@ -599,7 +596,6 @@
     <string name="settings_app_lock_title">"앱 잠금"</string>
     <string name="settings_app_lock_summary">"앱을 사용하기 전에 인증이 필요합니다"</string>
     <string name="settings_app_lock_timeout_title">"앱 잠금 시간 초과"</string>
-    <string name="settings_enable_fold_support_title">"접이식 전화 지원 활성화"</string>
     <string name="settings_default_playback_speed_title">"기본 재생 속도"</string>
     <string name="settings_link_handler_value_external_browser">"외부 앱"</string>
     <string name="settings_link_handler_value_custom_tab">"사용자 정의 탭"</string>
@@ -620,9 +616,6 @@
     <string name="settings_disable_profile_avatar_animation_title">"프로필 아바타 애니메이션 비활성화"</string>
     <string name="settings_show_user_prefix_title">"사용자 접두사 표시"</string>
     <string name="settings_hide_upvote_ratio_title">"찬성률 숨기기"</string>
-    <string name="settings_miscellaneous_dangerous_group_title">"위험함"</string>
-    <string name="settings_post_feed_max_resolution_warning_title">"미리보기를 더 높은 해상도로 표시하려면 값을 높이세요. 하지만 앱이 예기치 않게 중단될 수 있습니다."</string>
-    <string name="settings_post_feed_max_resolution_title">"포스트 피드 미리보기 최대 해상도(너비 * 높이)"</string>
     <string name="settings_reddit_video_default_resolution">"Reddit 비디오 기본 해상도"</string>
     <string name="settings_redgifs_video_default_resolution">"Redgifs 비디오 기본 해상도"</string>
     <string name="settings_mlb_video_default_bitrate">"MLB 비디오 기본 비트 전송률"</string>

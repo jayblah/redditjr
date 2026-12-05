@@ -16,6 +16,7 @@ import ml.docilealligator.infinityforreddit.bottomsheetfragments.UrlMenuBottomSh
 import ml.docilealligator.infinityforreddit.databinding.MarkdownVideoBlockBinding
 import ml.docilealligator.infinityforreddit.managers.VideoMuteManager
 import ml.docilealligator.infinityforreddit.thing.MediaMetadata
+import ml.docilealligator.infinityforreddit.utils.ImageLimits
 import ml.docilealligator.infinityforreddit.utils.SharedPreferencesUtils
 import ml.docilealligator.infinityforreddit.videoautoplay.ExoCreator
 
@@ -42,10 +43,7 @@ class VideoEntry(
     init {
         val sharedPreferences = baseActivity.getDefaultSharedPreferences()
         this.saveMemoryCenterInsideDownsampleStrategy = SaveMemoryCenterInisdeDownsampleStrategy(
-            sharedPreferences.getString(
-                SharedPreferencesUtils.POST_FEED_MAX_RESOLUTION,
-                "5000000"
-            )!!.toInt()
+            ImageLimits.MAX_PIXELS
         )
         colorAccent = baseActivity.getCustomThemeWrapper().getColorAccent()
         primaryTextColor = baseActivity.getCustomThemeWrapper().getPrimaryTextColor()

@@ -4,7 +4,7 @@ import com.bumptech.glide.load.resource.bitmap.DownsampleStrategy;
 
 public class SaveMemoryCenterInisdeDownsampleStrategy extends DownsampleStrategy {
 
-    private int threshold;
+    private final int threshold;
     // One instance per strategy, so every request that crops through it carries the same option
     // value -- Glide's memory cache compares it by identity -- and a preload is found by the row.
     private final DownsampleStrategy filling = new Filling();
@@ -29,18 +29,14 @@ public class SaveMemoryCenterInisdeDownsampleStrategy extends DownsampleStrategy
      * QUALITY rounds the sample size down instead, so the first step stays at or above the target
      * and the second shrinks it to the exact size. The memory bound is unchanged in kind: the
      * intermediate is never larger than the source after the threshold halving in
-     * {@link #scaleFactor}, so it stays within the "Post Feed Preview Max Resolution" setting.
+     * {@link #scaleFactor}, so it stays within the pixel limit.
      */
     @Override
     public SampleSizeRounding getSampleSizeRounding(int sourceWidth, int sourceHeight, int requestedWidth, int requestedHeight) {
         return SampleSizeRounding.QUALITY;
     }
 
-    public void setThreshold(int threshold) {
-        this.threshold = threshold;
-    }
-
-    /** The "Post Feed Preview Max Resolution" setting, in pixels, that this strategy holds to. */
+    /** The maximum pixel count that this strategy holds to. */
     public int getThreshold() {
         return threshold;
     }

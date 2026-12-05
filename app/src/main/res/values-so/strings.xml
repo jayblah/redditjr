@@ -432,7 +432,6 @@
     <string name="settings_time_format_title">"Qaabka wakhtiga"</string>
     <string name="settings_category_post_title">"Qoraal"</string>
     <string name="settings_default_post_layout">"Qaabka Boostada ee Hore"</string>
-    <string name="settings_default_post_layout_unfolded">"Qaabka caadiga ah ee qoraalka qalab la laalaabi karo oo furan"</string>
     <string name="settings_default_link_post_layout">"Qaabaynta Boostada Linkiga ee Default"</string>
     <string name="settings_show_divider_in_compact_layout">"Show Qaybiye"</string>
     <string name="settings_post_compact_thumbnail_size">"cabbirka sawirka thumbnail"</string>
@@ -507,8 +506,6 @@
     <string name="settings_credits_national_flags_summary">"Icon ay samaysay Freepik ka www.flaticon.com"</string>
     <string name="settings_group_global">"Guud"</string>
     <string name="settings_group_other">"Kale"</string>
-    <string name="settings_device_title">"Qalabka"</string>
-    <string name="settings_device_summary">"Taageerada la laablaaban karo, xaddidnaanta sawirka sawirka"</string>
     <string name="settings_miscellaneous_title">"kala duwan"</string>
     <string name="settings_respect_subreddit_recommended_comment_sort_type_title">"Ixtiraamka Subreddit Waxa Lagu Taliyay Faallo Kala Sooc Nooca Ugu Dambeeya"</string>
     <string name="settings_respect_subreddit_recommended_comment_sort_type_summary">"Waxa la adeegsadaa marka la kartiyo ilaa aad ka soo xulato nooc marka Save Comment Sort la furo, lama isticmaalo marka la naafo, oo la isticmaalo marka la awoodo marka Save Comment Sort la joojiyo"</string>
@@ -589,7 +586,6 @@
     <string name="settings_app_lock_title">"Quful App-ka"</string>
     <string name="settings_app_lock_summary">"Waxay u baahan tahay xaqiijin ka hor intaadan isticmaalin abka"</string>
     <string name="settings_app_lock_timeout_title">"App Lock Time ee"</string>
-    <string name="settings_enable_fold_support_title">"Karti taageerada telefoonka isku laabma"</string>
     <string name="settings_default_playback_speed_title">"Xawaaraha dib-u-ciyaarista"</string>
     <string name="settings_link_handler_value_external_browser">"Appka dibadda"</string>
     <string name="settings_link_handler_value_custom_tab">"Tab Custom"</string>
@@ -610,9 +606,6 @@
     <string name="settings_disable_profile_avatar_animation_title">"Jooji animation avatar profile"</string>
     <string name="settings_show_user_prefix_title">"Muuji Horgalaha Isticmaalaha"</string>
     <string name="settings_hide_upvote_ratio_title">"Qari saamiga kor u qaadista"</string>
-    <string name="settings_miscellaneous_dangerous_group_title">"Khatar ah"</string>
-    <string name="settings_post_feed_max_resolution_warning_title">"Kordhi qiimaha si aad u muujiso horudhacyada xallinta sare, laakiin abka waxa laga yaabaa inuu shil lama filaan ah ku dhaco."</string>
-    <string name="settings_post_feed_max_resolution_title">"Dib u eegida Qudsiinta Boostada Qaraarka ugu badan (Balac * Dhererka)"</string>
     <string name="settings_reddit_video_default_resolution">"Reddit Fiidiyowga xallinta"</string>
     <string name="settings_redgifs_video_default_resolution">"Redgifs Fiidiyowga Xallinta Asal ahaan"</string>
     <string name="settings_mlb_video_default_bitrate">"MLB Video Bitrate Default"</string>

@@ -75,7 +75,6 @@ import ml.docilealligator.infinityforreddit.events.ChangeMuteVideosEvent;
 import ml.docilealligator.infinityforreddit.events.ChangeNSFWBlurEvent;
 import ml.docilealligator.infinityforreddit.events.ChangeNetworkStatusEvent;
 import ml.docilealligator.infinityforreddit.events.ChangeOnlyDisablePreviewInVideoAndGifPostsEvent;
-import ml.docilealligator.infinityforreddit.events.ChangePostFeedMaxResolutionEvent;
 import ml.docilealligator.infinityforreddit.events.ChangePullToRefreshEvent;
 import ml.docilealligator.infinityforreddit.events.ChangeRememberMutingOptionInPostFeedEvent;
 import ml.docilealligator.infinityforreddit.events.ChangeShowAbsoluteNumberOfVotesEvent;
@@ -1357,14 +1356,6 @@ public abstract class PostFragmentBase extends Fragment {
     public void onChangeHideTextPostContentEvent(ChangeHideTextPostContent event) {
         if (getPostAdapter() != null) {
             getPostAdapter().setHideTextPostContent(event.hideTextPostContent);
-            refreshAdapter();
-        }
-    }
-
-    @Subscribe
-    public void onChangePostFeedMaxResolutionEvent(ChangePostFeedMaxResolutionEvent event) {
-        if (getPostAdapter() != null) {
-            getPostAdapter().setPostFeedMaxResolution(event.postFeedMaxResolution);
             refreshAdapter();
         }
     }

@@ -231,7 +231,7 @@ class BackupSettingsTest {
         defaultPreferences.edit()
             .putString(SharedPreferencesUtils.IMAGE_DOWNLOAD_LOCATION, "content://phone/tree/images")
             .putString(SharedPreferencesUtils.NSFW_DOWNLOAD_LOCATION, "content://phone/tree/nsfw")
-            .putLong(SharedPreferencesUtils.LAST_UPDATE_CHECK_TIME, 123L)
+            .putLong(SharedPreferencesUtils.LAST_FOREGROUND_TIME, 123L)
             .putString(key("alice", SharedPreferencesUtils.THEME_KEY), "2")
             .commit()
 

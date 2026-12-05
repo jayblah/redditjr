@@ -175,7 +175,6 @@ public class SharedPreferencesUtils {
     public static final String COLLAPSE_AUTOMOD_AND_STICKIED_COMMENTS = "collapse_automod_and_stickied_comments";
     public static final String AUTO_CHECK_FOR_UPDATES = "auto_check_for_updates";
     public static final String INCLUDE_PRERELEASES = "include_prereleases";
-    public static final String LAST_UPDATE_CHECK_TIME = "last_update_check_time";
     public static final String DATA_SAVING_MODE = "data_saving_mode";
     public static final String DATA_SAVING_MODE_OFF = "0";
     public static final String DATA_SAVING_MODE_ONLY_ON_CELLULAR_DATA = "1";
@@ -284,8 +283,6 @@ public class SharedPreferencesUtils {
     public static final String DEFAULT_LINK_POST_LAYOUT_KEY = "default_link_post_layout";
     public static final String HIDE_ACCOUNT_KARMA_NAV_BAR = "hide_account_karma";
     public static final String LOCK_SCREEN_ANIMATION = "lock_screen_animation";
-    public static final String ENABLE_FOLD_SUPPORT = "enable_fold_support";
-    public static final String DEFAULT_POST_LAYOUT_UNFOLDED_KEY = "default_post_layout_unfolded";
     public static final String LOOP_VIDEO = "loop_video";
     public static final String DEFAULT_PLAYBACK_SPEED = "default_playback_speed";
     public static final String LEGACY_AUTOPLAY_VIDEO_CONTROLLER_UI = "legacy_autoplay_video_controller_ui";
@@ -295,7 +292,6 @@ public class SharedPreferencesUtils {
     public static final String DISABLE_PROFILE_AVATAR_ANIMATION = "disable_profile_avatar_animation";
     public static final String SHOW_USER_PREFIX = "show_user_prefix";
     public static final String HIDE_UPVOTE_RATIO = "hide_upvote_ratio";
-    public static final String POST_FEED_MAX_RESOLUTION = "post_feed_max_resolution";
     public static final String REDDIT_VIDEO_DEFAULT_RESOLUTION = "reddit_video_default_resolution";
     public static final String REDGIFS_VIDEO_DEFAULT_RESOLUTION = "redgifs_video_default_resolution";
     public static final String MLB_VIDEO_DEFAULT_BITRATE = "mlb_video_default_bitrate";

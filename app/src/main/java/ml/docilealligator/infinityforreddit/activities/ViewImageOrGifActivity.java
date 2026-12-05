@@ -72,6 +72,7 @@ import ml.docilealligator.infinityforreddit.utils.RotateButton;
 import ml.docilealligator.infinityforreddit.utils.ShareImageFile;
 import ml.docilealligator.infinityforreddit.utils.MediaClose;
 import ml.docilealligator.infinityforreddit.utils.MediaSystemUi;
+import ml.docilealligator.infinityforreddit.utils.ImageLimits;
 import ml.docilealligator.infinityforreddit.utils.SharedPreferencesUtils;
 import ml.docilealligator.infinityforreddit.utils.Utils;
 import org.greenrobot.eventbus.EventBus;
@@ -236,7 +237,7 @@ public class ViewImageOrGifActivity extends AppCompatActivity
             toggleBars();
         });
 
-        binding.imageViewViewImageOrGifActivity.setImageViewFactory(new GlideGifImageViewFactory(new SaveMemoryCenterInisdeDownsampleStrategy(SharedPreferencesUtils.getInt(mSharedPreferences, SharedPreferencesUtils.POST_FEED_MAX_RESOLUTION, "5000000"))));
+        binding.imageViewViewImageOrGifActivity.setImageViewFactory(new GlideGifImageViewFactory(new SaveMemoryCenterInisdeDownsampleStrategy(ImageLimits.MAX_PIXELS)));
 
         binding.imageViewViewImageOrGifActivity.setImageLoaderCallback(new ImageLoader.Callback() {
             @Override

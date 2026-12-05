@@ -105,6 +105,7 @@ import ml.docilealligator.infinityforreddit.user.UserMarkChanges;
 import ml.docilealligator.infinityforreddit.user.UserMarks;
 import ml.docilealligator.infinityforreddit.utils.ImageHostUtils;
 import ml.docilealligator.infinityforreddit.utils.NewWindowUtils;
+import ml.docilealligator.infinityforreddit.utils.ImageLimits;
 import ml.docilealligator.infinityforreddit.utils.SharedPreferencesUtils;
 import ml.docilealligator.infinityforreddit.utils.ShortClipHostUtils;
 import ml.docilealligator.infinityforreddit.utils.UserMarkIcon;
@@ -427,7 +428,7 @@ public class PostRecyclerViewAdapter extends PagingDataAdapter<Post, RecyclerVie
             mCompactThumbnailBoxSizePx = Math.round(mCompactThumbnailSizeDp * mScale);
             mGalleryGridCellInsetPx = resources.getDimensionPixelSize(R.dimen.galleryGridItemOffset) / 2;
             mGlide = Glide.with(mActivity);
-            mMaxResolution = SharedPreferencesUtils.getInt(mSharedPreferences, SharedPreferencesUtils.POST_FEED_MAX_RESOLUTION, "5000000");
+            mMaxResolution = ImageLimits.MAX_PIXELS;
             mSaveMemoryCenterInsideDownsampleStrategy = new SaveMemoryCenterInisdeDownsampleStrategy(mMaxResolution);
             mCustomThemeWrapper = customThemeWrapper;
             mLocale = locale;
@@ -2914,13 +2915,6 @@ public class PostRecyclerViewAdapter extends PagingDataAdapter<Post, RecyclerVie
 
     public void setHideTextPostContent(boolean hideTextPostContent) {
         mHideTextPostContent = hideTextPostContent;
-    }
-
-    public void setPostFeedMaxResolution(int postFeedMaxResolution) {
-        mMaxResolution = postFeedMaxResolution;
-        if (mSaveMemoryCenterInsideDownsampleStrategy != null) {
-            mSaveMemoryCenterInsideDownsampleStrategy.setThreshold(postFeedMaxResolution);
-        }
     }
 
     public void setEasierToWatchInFullScreen(boolean easierToWatchInFullScreen) {

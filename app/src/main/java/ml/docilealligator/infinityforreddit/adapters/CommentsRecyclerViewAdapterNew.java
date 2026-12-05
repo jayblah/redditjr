@@ -91,6 +91,7 @@ import ml.docilealligator.infinityforreddit.utils.APIUtils;
 import ml.docilealligator.infinityforreddit.utils.RecoveredFlair;
 import ml.docilealligator.infinityforreddit.utils.SavedCommentCacheNotifier;
 import ml.docilealligator.infinityforreddit.utils.ShareScreenshotUtilsKt;
+import ml.docilealligator.infinityforreddit.utils.ImageLimits;
 import ml.docilealligator.infinityforreddit.utils.SharedPreferencesUtils;
 import ml.docilealligator.infinityforreddit.utils.UserMarkIcon;
 import ml.docilealligator.infinityforreddit.utils.UserTagChip;
@@ -979,8 +980,7 @@ public class CommentsRecyclerViewAdapterNew extends ListAdapter<Comment, Recycle
                                     .getString(SharedPreferencesUtils.TIME_FORMAT_KEY,
                                             SharedPreferencesUtils.TIME_FORMAT_DEFAULT_VALUE)),
                             new SaveMemoryCenterInisdeDownsampleStrategy(
-                                    SharedPreferencesUtils.getInt(mActivity.getDefaultSharedPreferences(),
-                                            SharedPreferencesUtils.POST_FEED_MAX_RESOLUTION, "5000000")));
+                                    ImageLimits.MAX_PIXELS));
                 }
                 break;
             case SharedPreferencesUtils.COMMENT_SWIPE_ACITON_SET_REMINDER: {

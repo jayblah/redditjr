@@ -442,7 +442,6 @@ Toque para tentar novamente."</string>
     <string name="settings_time_format_title">"Formato da Hora"</string>
     <string name="settings_category_post_title">"Publicação"</string>
     <string name="settings_default_post_layout">"Visualização de Publicações Padrão"</string>
-    <string name="settings_default_post_layout_unfolded">"Layout de postagem padrão para um dobrável desdobrado"</string>
     <string name="settings_default_link_post_layout">"Disposição predefinida de Publicações de Ligação"</string>
     <string name="settings_show_divider_in_compact_layout">"Mostrar Separador"</string>
     <string name="settings_post_compact_thumbnail_size">"Tamanho da miniatura"</string>
@@ -520,8 +519,6 @@ Reprodução automática de vídeos desativada."</string>
     <string name="settings_credits_national_flags_summary">"Ícone criado por Freepik da www.flaticon.com"</string>
     <string name="settings_group_global">"Global"</string>
     <string name="settings_group_other">"Outros"</string>
-    <string name="settings_device_title">"Dispositivo"</string>
-    <string name="settings_device_summary">"Suporte dobrável, limite de descodificação de imagem"</string>
     <string name="settings_miscellaneous_title">"Diversos"</string>
     <string name="settings_respect_subreddit_recommended_comment_sort_type_title">"Respeitar Tipo de Ordenação de Comentários Recomendada pela Comunidade"</string>
     <string name="settings_respect_subreddit_recommended_comment_sort_type_summary">"Tipo de ordenação de comentários não será guardada"</string>
@@ -602,7 +599,6 @@ Reprodução automática de vídeos desativada."</string>
     <string name="settings_app_lock_title">"Bloqueio de aplicação"</string>
     <string name="settings_app_lock_summary">"Exigir autenticação antes de utilizar a aplicação"</string>
     <string name="settings_app_lock_timeout_title">"Tempo limite de bloqueio da aplicação"</string>
-    <string name="settings_enable_fold_support_title">"Ativar suporte para telefone dobrável"</string>
     <string name="settings_default_playback_speed_title">"Velocidade de reprodução padrão"</string>
     <string name="settings_link_handler_value_external_browser">"Browser Externo"</string>
     <string name="settings_link_handler_value_custom_tab">"Guia personalizada"</string>
@@ -623,9 +619,6 @@ Reprodução automática de vídeos desativada."</string>
     <string name="settings_disable_profile_avatar_animation_title">"Desativar animação de avatar de perfil"</string>
     <string name="settings_show_user_prefix_title">"Mostrar prefixo do utilizador"</string>
     <string name="settings_hide_upvote_ratio_title">"Ocultar proporção de votos positivos"</string>
-    <string name="settings_miscellaneous_dangerous_group_title">"Perigoso"</string>
-    <string name="settings_post_feed_max_resolution_warning_title">"Aumente o valor para mostrar visualizações com uma resolução mais elevada, mas a aplicação poderá falhar inesperadamente."</string>
-    <string name="settings_post_feed_max_resolution_title">"Resolução máxima de visualização de pós-feed (largura * altura)"</string>
     <string name="settings_reddit_video_default_resolution">"Reddit Resolução de vídeo padrão"</string>
     <string name="settings_redgifs_video_default_resolution">"Redgifs Resolução de vídeo padrão"</string>
     <string name="settings_mlb_video_default_bitrate">"Taxa de bits padrão de vídeo MLB"</string>

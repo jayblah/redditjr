@@ -40,21 +40,17 @@ import ml.docilealligator.infinityforreddit.utils.Utils;
  * and hands the APK to the system installer.
  */
 public final class UpdateUi {
-    private static final long CHECK_INTERVAL_MS = 24L * 60 * 60 * 1000;
-
     private UpdateUi() {
         // Prevent instantiation
     }
 
     /**
-     * Checks at most once a day, and only if the user has not turned it off.
+     * Checks every time the app is opened, unless the user has turned it off. A dialog only
+     * appears when there is something newer, so an up-to-date app is never interrupted.
      */
     public static void checkAutomatically(Activity activity) {
         SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(activity);
         if (!prefs.getBoolean(SharedPreferencesUtils.AUTO_CHECK_FOR_UPDATES, true)) return;
-        long now = System.currentTimeMillis();
-        if (now - prefs.getLong(SharedPreferencesUtils.LAST_UPDATE_CHECK_TIME, 0) < CHECK_INTERVAL_MS) return;
-        prefs.edit().putLong(SharedPreferencesUtils.LAST_UPDATE_CHECK_TIME, now).apply();
         check(activity, false);
     }
 

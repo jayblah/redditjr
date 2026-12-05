@@ -47,7 +47,6 @@ import ml.docilealligator.infinityforreddit.apis.StreamableAPI;
 import ml.docilealligator.infinityforreddit.customviews.LinearLayoutManagerBugFixed;
 import ml.docilealligator.infinityforreddit.databinding.FragmentHistoryPostBinding;
 import ml.docilealligator.infinityforreddit.events.ChangeDefaultPostLayoutEvent;
-import ml.docilealligator.infinityforreddit.events.ChangeDefaultPostLayoutUnfoldedEvent;
 import ml.docilealligator.infinityforreddit.events.NeedForPostListFromPostFragmentEvent;
 import ml.docilealligator.infinityforreddit.events.ProvidePostListToViewPostDetailActivityEvent;
 import ml.docilealligator.infinityforreddit.post.FeedCache;
@@ -221,15 +220,8 @@ public class HistoryPostFragment extends PostFragmentBase implements FragmentCom
         }
 
         int defaultPostLayout;
-        boolean foldEnabled = mSharedPreferences.getBoolean(SharedPreferencesUtils.ENABLE_FOLD_SUPPORT, false);
-        boolean isTablet = getResources().getBoolean(R.bool.isTablet);
-        if (foldEnabled && isTablet) {
-            defaultPostLayout = SharedPreferencesUtils.getInt(mSharedPreferences,
-                    SharedPreferencesUtils.DEFAULT_POST_LAYOUT_UNFOLDED_KEY, "0");
-        } else {
-            defaultPostLayout = SharedPreferencesUtils.getInt(mSharedPreferences,
-                    SharedPreferencesUtils.DEFAULT_POST_LAYOUT_KEY, "0");
-        }
+        defaultPostLayout = SharedPreferencesUtils.getInt(mSharedPreferences,
+                SharedPreferencesUtils.DEFAULT_POST_LAYOUT_KEY, "0");
         readPostType = getArguments().getInt(EXTRA_READ_POST_TYPE, ReadPostType.READ_POSTS);
 
         // Observed rather than read once: this screen can outlive a trip to Settings, and reading
@@ -655,20 +647,6 @@ public class HistoryPostFragment extends PostFragmentBase implements FragmentCom
         if (bundle != null) {
             if (mPostLayoutSharedPreferences.contains(SharedPreferencesUtils.HISTORY_POST_LAYOUT_READ_POST)) {
                 changePostLayout(changeDefaultPostLayoutEvent.defaultPostLayout, true);
-            }
-        }
-    }
-
-    @Subscribe
-    public void onChangeDefaultPostLayoutUnfoldedEvent(ChangeDefaultPostLayoutUnfoldedEvent event) {
-        boolean foldEnabled = mSharedPreferences.getBoolean(SharedPreferencesUtils.ENABLE_FOLD_SUPPORT, false);
-        boolean isTablet = getResources().getBoolean(R.bool.isTablet);
-        if (foldEnabled && isTablet) {
-            Bundle bundle = getArguments();
-            if (bundle != null) {
-                if (mPostLayoutSharedPreferences.contains(SharedPreferencesUtils.HISTORY_POST_LAYOUT_READ_POST)) {
-                    changePostLayout(event.defaultPostLayoutUnfolded, true);
-                }
             }
         }
     }

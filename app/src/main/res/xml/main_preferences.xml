@@ -138,12 +138,6 @@
         app:fragment="ml.docilealligator.infinityforreddit.settings.DownloadLocationPreferenceFragment" />
 
     <ml.docilealligator.infinityforreddit.customviews.preference.ThemedPreferenceWithBackground
-        app:icon="@drawable/ic_smartphone_day_night_24dp"
-        app:title="@string/settings_device_title"
-        app:summary="@string/settings_device_summary"
-        app:fragment="ml.docilealligator.infinityforreddit.settings.DevicePreferenceFragment" />
-
-    <ml.docilealligator.infinityforreddit.customviews.preference.ThemedPreferenceWithBackground
         app:icon="@drawable/ic_save_to_database_day_night_24dp"
         app:title="@string/settings_category_backup_and_restore_title"
         app:summary="@string/settings_backup_and_restore_summary"

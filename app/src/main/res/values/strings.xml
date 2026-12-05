@@ -456,7 +456,7 @@
     <string name="settings_hide_subreddit_banner_title">Hide Subreddit Banner</string>
     <string name="settings_hide_subreddit_banner_summary">Hide the banner image at the top of a subreddit page and use the space for content</string>
     <string name="settings_auto_check_for_updates_title">Check for updates automatically</string>
-    <string name="settings_auto_check_for_updates_summary">Look for a new Reddit Jr. release on GitHub at most once a day</string>
+    <string name="settings_auto_check_for_updates_summary">Look for a new Reddit Jr. release on GitHub each time the app opens</string>
     <string name="settings_include_prereleases_title">Include pre-release versions</string>
     <string name="settings_include_prereleases_summary">Also offer test builds, such as 8.3.3.9.1.8-beta.1, before they become a full release</string>
     <string name="settings_check_for_updates_title">Check for updates now</string>
@@ -508,7 +508,6 @@
     <string name="settings_time_format_title">Time Format</string>
     <string name="settings_category_post_title">Post</string>
     <string name="settings_default_post_layout">Default Post Layout</string>
-    <string name="settings_default_post_layout_unfolded">Default Post Layout for a Foldable Unfolded</string>
     <string name="settings_default_link_post_layout">Default Link Post Layout</string>
     <string name="settings_show_divider_in_compact_layout">Show Divider</string>
     <string name="settings_post_compact_thumbnail_size">Thumbnail size</string>
@@ -598,7 +597,7 @@
     <string name="settings_credits_national_flags_summary">Icon made by Freepik from www.flaticon.com</string>
     <string name="settings_group_global">Global</string>
     <string name="settings_group_account_appearance">Account · Appearance</string>
-    <string name="settings_group_account_posts">Account · Posts and comments</string>
+    <string name="settings_group_account_posts">Account · Posts and Comments</string>
     <string name="settings_group_account_navigation">Account · Navigation</string>
     <string name="settings_group_account_more">Account · More</string>
     <string name="settings_data_saving_and_downloads_title">Data saving and downloads</string>
@@ -608,8 +607,6 @@
     <string name="settings_main_activity_fab_action_title">Floating Button on the Main Page</string>
     <string name="settings_other_activities_fab_action_title">Floating Button on Other Pages</string>
     <string name="settings_group_other">Other</string>
-    <string name="settings_device_title">Device</string>
-    <string name="settings_device_summary">Foldable support, image decoding limit</string>
     <string name="settings_miscellaneous_title">Miscellaneous</string>
     <string name="settings_respect_subreddit_recommended_comment_sort_type_title">Respect Subreddit Recommended Comment Sort Type By Default</string>
     <string name="settings_respect_subreddit_recommended_comment_sort_type_summary">Used when enabled until you pick a sort when Save Comment Sort is enabled, not used when disabled, and used when enabled when Save Comment Sort is disabled</string>
@@ -740,7 +737,6 @@
     <string name="settings_app_lock_title">App Lock</string>
     <string name="settings_app_lock_summary">Require authentication before using the app</string>
     <string name="settings_app_lock_timeout_title">App Lock Timeout</string>
-    <string name="settings_enable_fold_support_title">Enable folding phone support</string>
     <string name="settings_default_playback_speed_title">Default Playback Speed</string>
     <string name="settings_link_handler_value_external_browser">External App</string>
     <string name="settings_link_handler_value_custom_tab">Custom Tab</string>
@@ -761,9 +757,6 @@
     <string name="settings_disable_profile_avatar_animation_title">Disable profile avatar animation</string>
     <string name="settings_show_user_prefix_title">Show User Prefix</string>
     <string name="settings_hide_upvote_ratio_title">Hide Upvote Ratio</string>
-    <string name="settings_miscellaneous_dangerous_group_title">Dangerous</string>
-    <string name="settings_post_feed_max_resolution_warning_title">Increase the value to show previews in higher resolution, but the app may crash unexpectedly.</string>
-    <string name="settings_post_feed_max_resolution_title">Post Feed Preview Max Resolution (Width * Height)</string>
     <string name="settings_reddit_video_default_resolution">Reddit Video Default Resolution</string>
     <string name="settings_redgifs_video_default_resolution">Redgifs Video Default Resolution</string>
     <string name="settings_mlb_video_default_bitrate">MLB Video Default Bitrate</string>

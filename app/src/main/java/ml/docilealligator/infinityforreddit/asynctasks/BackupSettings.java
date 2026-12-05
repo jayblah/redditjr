@@ -61,7 +61,7 @@ public class BackupSettings {
     /**
      * Settings that only mean something on the device that wrote them, so a backup does not carry
      * them and a restore leaves this device's own alone: a download folder is a permission this
-     * device was granted on one folder of its own storage, and the two times are bookkeeping about
+     * device was granted on one folder of its own storage, and the last-open time is bookkeeping about
      * this device's last run. Restored onto another device the folders would point where nothing may
      * be written, and downloads would fail without saying why.
      */
@@ -70,7 +70,6 @@ public class BackupSettings {
             SharedPreferencesUtils.GIF_DOWNLOAD_LOCATION,
             SharedPreferencesUtils.VIDEO_DOWNLOAD_LOCATION,
             SharedPreferencesUtils.NSFW_DOWNLOAD_LOCATION,
-            SharedPreferencesUtils.LAST_UPDATE_CHECK_TIME,
             SharedPreferencesUtils.LAST_FOREGROUND_TIME)));
 
     public static void backupSettings(Context context, Executor executor, Handler handler,

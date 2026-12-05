@@ -2,6 +2,15 @@
 
 ---
 
+8.3.3.9.1.55 / 2026-12-05
+============
+**Changed**
+* The app now checks for an update every time it opens, instead of at most once a day. It only interrupts you when there is a newer release
+* The settings group is titled "Account · Posts and Comments"
+
+**Removed**
+* The Device settings page. Folding phone support, the separate default post layout for unfolded tablets, and the Post Feed Preview Max Resolution setting are gone; images are always decoded at up to 5,000,000 pixels
+
 8.3.3.9.1.54 / 2026-12-05
 ============
 **Added**

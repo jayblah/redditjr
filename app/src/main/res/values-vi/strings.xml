@@ -435,7 +435,6 @@ Nhấn để thử lại."</string>
     <string name="settings_time_format_title">"Định dạng thời gian"</string>
     <string name="settings_category_post_title">"Bài đăng"</string>
     <string name="settings_default_post_layout">"Bố cục bài đăng mặc định"</string>
-    <string name="settings_default_post_layout_unfolded">"Bố cục bài đăng mặc định cho thiết bị gập khi mở ra"</string>
     <string name="settings_default_link_post_layout">"Bố cục liên kết bài đăng mặc định"</string>
     <string name="settings_show_divider_in_compact_layout">"Hiện chia tách"</string>
     <string name="settings_post_compact_thumbnail_size">"Kích thước hình thu nhỏ"</string>
@@ -513,8 +512,6 @@ Tự động phát video bị tắt."</string>
     <string name="settings_credits_national_flags_summary">"Biểu tượng được tạo bởi Freepik từ www.flaticon.com"</string>
     <string name="settings_group_global">"Toàn cầu"</string>
     <string name="settings_group_other">"Khác"</string>
-    <string name="settings_device_title">"Thiết bị"</string>
-    <string name="settings_device_summary">"Hỗ trợ gập, giới hạn giải mã hình ảnh"</string>
     <string name="settings_miscellaneous_title">"Khác"</string>
     <string name="settings_respect_subreddit_recommended_comment_sort_type_title">"Tôn trọng loại sắp xếp bình luận được subreddit khuyên dùng"</string>
     <string name="settings_respect_subreddit_recommended_comment_sort_type_summary">"Loại sắp xếp bình luận sẽ không được lưu"</string>
@@ -595,7 +592,6 @@ Tự động phát video bị tắt."</string>
     <string name="settings_app_lock_title">"Khoá ứng dụng"</string>
     <string name="settings_app_lock_summary">"Yêu cầu xác minh trước khi mở ứng dụng"</string>
     <string name="settings_app_lock_timeout_title">"Khoá ứng dụng sau"</string>
-    <string name="settings_enable_fold_support_title">"Bật chế độ hỗ trợ thiết bị màn hình gập"</string>
     <string name="settings_default_playback_speed_title">"Tốc độ phát mặc định"</string>
     <string name="settings_link_handler_value_external_browser">"Trình duyệt ngoài"</string>
     <string name="settings_link_handler_value_custom_tab">"Thẻ tùy chọn"</string>
@@ -616,9 +612,6 @@ Tự động phát video bị tắt."</string>
     <string name="settings_disable_profile_avatar_animation_title">"Vô hiệu hóa hình đại diện hồ sơ"</string>
     <string name="settings_show_user_prefix_title">"Hiển thị tiền tố người dùng"</string>
     <string name="settings_hide_upvote_ratio_title">"Ẩn tỷ lệ tán thành"</string>
-    <string name="settings_miscellaneous_dangerous_group_title">"Nguy hiểm"</string>
-    <string name="settings_post_feed_max_resolution_warning_title">"Tăng giá trị để hiển thị bản xem trước ở độ phân giải cao hơn nhưng ứng dụng có thể gặp sự cố bất ngờ."</string>
-    <string name="settings_post_feed_max_resolution_title">"Xem trước nguồn cấp dữ liệu bài đăng Độ phân giải tối đa (Chiều rộng * Chiều cao)"</string>
     <string name="settings_reddit_video_default_resolution">"Reddit Độ phân giải mặc định của video"</string>
     <string name="settings_redgifs_video_default_resolution">"Redgifs Độ phân giải mặc định của video"</string>
     <string name="settings_mlb_video_default_bitrate">"Tốc độ bit mặc định của video MLB"</string>

@@ -443,7 +443,6 @@ Tekrar denemek için tıklayın."</string>
     <string name="settings_time_format_title">"Zaman Biçimi"</string>
     <string name="settings_category_post_title">"Gönderi"</string>
     <string name="settings_default_post_layout">"Varsayılan Gönderi Düzeni"</string>
-    <string name="settings_default_post_layout_unfolded">"Katlanabilir Katlanmamış için Varsayılan Gönderi Düzeni"</string>
     <string name="settings_default_link_post_layout">"Varsayılan Bağlantı Gönderisi Düzeni"</string>
     <string name="settings_show_divider_in_compact_layout">"Ayırıcıyı Göster"</string>
     <string name="settings_post_compact_thumbnail_size">"Küçük resim boyutu"</string>
@@ -521,8 +520,6 @@ Otomatik video oynatma kapatılır."</string>
     <string name="settings_credits_national_flags_summary">"Freepik tarafından www.flaticon.com adresinden yapılan simge"</string>
     <string name="settings_group_global">"Küresel"</string>
     <string name="settings_group_other">"Diğer"</string>
-    <string name="settings_device_title">"Cihazı"</string>
-    <string name="settings_device_summary">"Katlanabilir destek, görüntü kod çözme sınırı"</string>
     <string name="settings_miscellaneous_title">"Diğer"</string>
     <string name="settings_respect_subreddit_recommended_comment_sort_type_title">"İlgili Subreddit Önerilen Yorum Sıralaması Türü"</string>
     <string name="settings_respect_subreddit_recommended_comment_sort_type_summary">"Yorum sıralaması türü kaydedilmez"</string>
@@ -603,7 +600,6 @@ Otomatik video oynatma kapatılır."</string>
     <string name="settings_app_lock_title">"Uygulama Kilidi"</string>
     <string name="settings_app_lock_summary">"Uygulamayı kullanmadan önce kimlik doğrulaması iste"</string>
     <string name="settings_app_lock_timeout_title">"Uygulama Kilidi Zaman Aşımı"</string>
-    <string name="settings_enable_fold_support_title">"Katlanır telefon desteğini etkinleştir"</string>
     <string name="settings_default_playback_speed_title">"Varsayılan Oynatma Hızı"</string>
     <string name="settings_link_handler_value_external_browser">"Harici Tarayıcı"</string>
     <string name="settings_link_handler_value_custom_tab">"Özel Sekme"</string>
@@ -624,9 +620,6 @@ Otomatik video oynatma kapatılır."</string>
     <string name="settings_disable_profile_avatar_animation_title">"Profil avatar animasyonunu devre dışı bırak"</string>
     <string name="settings_show_user_prefix_title">"Kullanıcı Önekini Göster"</string>
     <string name="settings_hide_upvote_ratio_title">"Olumlu Oy Oranını Gizle"</string>
-    <string name="settings_miscellaneous_dangerous_group_title">"Tehlikeli"</string>
-    <string name="settings_post_feed_max_resolution_warning_title">"Önizlemeleri daha yüksek çözünürlükte göstermek için değeri artırın, ancak uygulama beklenmedik bir şekilde çökebilir."</string>
-    <string name="settings_post_feed_max_resolution_title">"Maks Gönderileri Önizleme Çözünürlüğü (Genişlik * Yükseklik)"</string>
     <string name="settings_reddit_video_default_resolution">"Varsayılan Reddit Videosu Çözünürlüğü"</string>
     <string name="settings_redgifs_video_default_resolution">"Redgifs Video Varsayılan Çözünürlüğü"</string>
     <string name="settings_mlb_video_default_bitrate">"MLB Video Varsayılan Bit Hızı"</string>
