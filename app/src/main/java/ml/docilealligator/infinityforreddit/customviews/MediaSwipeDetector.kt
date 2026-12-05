@@ -107,7 +107,7 @@ class MediaSwipeDetector(
         if (!view.isShown || !view.getGlobalVisibleRect(bounds) || !bounds.contains(x, y)) {
             return false
         }
-        if (view is DefaultTimeBar) return true
+        if (view is DefaultTimeBar || view is MovableFloatingActionButton) return true
         if (view is SubsamplingScaleImageView) {
             return view.isReady && view.scale > view.minScale * ZOOMED
         }

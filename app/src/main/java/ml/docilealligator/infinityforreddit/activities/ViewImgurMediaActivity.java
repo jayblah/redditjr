@@ -155,7 +155,7 @@ public class ViewImgurMediaActivity extends AppCompatActivity
 
         binding = ActivityViewImgurMediaBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
-        MediaClose.bind(this);
+        MediaClose.bind(this, sharedPreferences);
         MediaClose.setShown(this, !isActionBarHidden);
 
         handler = new Handler(Looper.getMainLooper());

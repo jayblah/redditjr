@@ -265,6 +265,15 @@ public class SharedPreferencesUtils {
     public static final String GALLERY_VERTICAL_SWIPE = "swipe_vertically_through_gallery";
     /** Whether the toolbar was hidden the last time a gallery or album was open. */
     public static final String GALLERY_TOOLBAR_HIDDEN = "gallery_toolbar_hidden";
+    /** Whether the full-screen media viewers show the close button. */
+    public static final String MEDIA_CLOSE_BUTTON = "media_close_button";
+    /** The row that puts the close button back; nothing is stored under it. */
+    public static final String MEDIA_CLOSE_BUTTON_RESET_POSITION = "media_close_button_reset_position";
+    /** Where the close button was left, for each orientation: positions of this device's screen. */
+    public static final String MEDIA_CLOSE_BUTTON_PORTRAIT_X = "media_close_button_portrait_x";
+    public static final String MEDIA_CLOSE_BUTTON_PORTRAIT_Y = "media_close_button_portrait_y";
+    public static final String MEDIA_CLOSE_BUTTON_LANDSCAPE_X = "media_close_button_landscape_x";
+    public static final String MEDIA_CLOSE_BUTTON_LANDSCAPE_Y = "media_close_button_landscape_y";
     public static final String GALLERY_TAP_TO_CHANGE = "tap_to_change_gallery_item";
     public static final String HIDE_POST_FLAIR = "hide_post_flair";
     public static final String HIDE_SUBREDDIT_AND_USER_PREFIX = "hide_subreddit_and_user_prefix";
