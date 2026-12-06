@@ -84,6 +84,13 @@ public abstract class ThemedPreferenceFragmentCompat extends PreferenceFragmentC
                 ((CustomThemeWrapperReceiver) preference).setCustomThemeWrapper(mActivity.customThemeWrapper);
             }
         }
+        // After the screen's own setup, so a row it hid itself is not mistaken for one to fold away.
+        for (int i = 0; i < preferenceCount; i++) {
+            Preference preference = preferenceScreen.getPreference(i);
+            if (preference instanceof ThemedPreferenceCategory) {
+                ((ThemedPreferenceCategory) preference).applyStoredState();
+            }
+        }
 
         view.setBackgroundColor(mActivity.customThemeWrapper.getBackgroundColor());
 
@@ -101,6 +108,22 @@ public abstract class ThemedPreferenceFragmentCompat extends PreferenceFragmentC
                 });
             }
         }
+    }
+
+    /** A row inside a folded group is opened first, or there would be nothing to scroll to. */
+    @Override
+    public void scrollToPreference(@NonNull String key) {
+        PreferenceScreen preferenceScreen = getPreferenceScreen();
+        if (preferenceScreen != null) {
+            for (int i = 0; i < preferenceScreen.getPreferenceCount(); i++) {
+                Preference preference = preferenceScreen.getPreference(i);
+                if (preference instanceof ThemedPreferenceCategory
+                        && ((ThemedPreferenceCategory) preference).containsKey(key)) {
+                    ((ThemedPreferenceCategory) preference).expand();
+                }
+            }
+        }
+        super.scrollToPreference(key);
     }
 
     @Override
