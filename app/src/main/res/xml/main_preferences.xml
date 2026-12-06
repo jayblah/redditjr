@@ -93,18 +93,13 @@
         app:icon="@drawable/ic_gesture_day_night_24dp"
         app:title="@string/settings_gestures_and_buttons_title"
         app:summary="@string/settings_gestures_and_buttons_summary"
-        app:fragment="ml.docilealligator.infinityforreddit.settings.GesturesAndButtonsPreferenceFragment"
-        app:bottom="true" />
-
-    <ml.docilealligator.infinityforreddit.customviews.preference.ThemedPreferenceCategory
-        app:title="@string/settings_group_account_more" />
+        app:fragment="ml.docilealligator.infinityforreddit.settings.GesturesAndButtonsPreferenceFragment" />
 
     <ml.docilealligator.infinityforreddit.customviews.preference.ThemedPreferenceWithBackground
         app:icon="@drawable/ic_link_day_night_24dp"
         app:title="@string/settings_links_title"
         app:summary="@string/settings_links_summary"
         app:fragment="ml.docilealligator.infinityforreddit.settings.LinksPreferenceFragment"
-        app:top="true"
         app:bottom="true" />
 
 

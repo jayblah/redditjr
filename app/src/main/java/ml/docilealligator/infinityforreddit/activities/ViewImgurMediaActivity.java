@@ -37,6 +37,7 @@ import ml.docilealligator.infinityforreddit.SetAsWallpaperCallback;
 import ml.docilealligator.infinityforreddit.WallpaperSetter;
 import ml.docilealligator.infinityforreddit.apis.ImgurAPI;
 import ml.docilealligator.infinityforreddit.fragments.ToolbarStateFollower;
+import ml.docilealligator.infinityforreddit.customviews.GalleryGridDialog;
 import ml.docilealligator.infinityforreddit.customviews.MediaViewerGestures;
 import ml.docilealligator.infinityforreddit.databinding.ActivityViewImgurMediaBinding;
 import ml.docilealligator.infinityforreddit.font.TextSize;
@@ -506,6 +507,21 @@ public class ViewImgurMediaActivity extends AppCompatActivity
         if (mImages != null && viewPagerPosition >= 0 && viewPagerPosition < mImages.size()) {
             WallpaperSetter.set(executor, mImages.get(viewPagerPosition).getLink(), setTo, this);
         }
+    }
+
+    /** Shows every item of the album as a grid of thumbnails; picking one opens it. */
+    public void showGalleryGrid() {
+        if (mImages == null) {
+            return;
+        }
+        ArrayList<GalleryGridDialog.Item> items = new ArrayList<>(mImages.size());
+        for (ImgurMedia media : mImages) {
+            // A video's link is the video itself, which is no picture to put in a tile.
+            boolean isVideo = media.getType() == ImgurMedia.TYPE_VIDEO;
+            items.add(new GalleryGridDialog.Item(isVideo ? null : media.getLink(), isVideo));
+        }
+        GalleryGridDialog.show(this, items, getCurrentPagePosition(),
+                index -> binding.viewPagerViewImgurMediaActivity.setCurrentItem(index, false));
     }
 
     public int getCurrentPagePosition() {

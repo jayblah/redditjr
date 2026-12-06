@@ -324,7 +324,7 @@ class RoborazziLayoutTest(private val case: Case) {
                 reveal = listOf(
                     R.id.bottom_navigation_exo_playback_control_view,
                     R.id.mute_exo_playback_control_view,
-                    R.id.download_all_image_view_exo_playback_control_view,
+                    R.id.gallery_grid_image_view_exo_playback_control_view,
                 ),
                 selfThemed = true,
             ),

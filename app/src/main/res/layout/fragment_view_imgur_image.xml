@@ -94,26 +94,18 @@
                     android:src="@drawable/ic_file_download_toolbar_white_24dp"
                     android:background="?attr/selectableItemBackgroundBorderless" />
 
-                <ImageView
-                    android:id="@+id/wallpaper_image_view_view_imgur_image_fragment"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:padding="12dp"
-                    android:scaleType="center"
-                    android:src="@drawable/ic_wallpaper_24dp"
-                    android:background="?attr/selectableItemBackgroundBorderless" />
 
                 <ImageView
-                    android:id="@+id/download_all_image_view_view_imgur_image_fragment"
+                    android:id="@+id/gallery_grid_image_view_view_imgur_image_fragment"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:padding="12dp"
                     android:scaleType="center"
-                    android:contentDescription="@string/action_download_all_album_media"
-                    android:src="@drawable/ic_download_all_white_24dp"
-                    android:background="?attr/selectableItemBackgroundBorderless" />
+                    android:src="@drawable/ic_gallery_grid_white_24dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="@string/content_description_gallery_grid"
+                    android:visibility="gone" />
 
                 <ImageView
                     android:id="@+id/reverse_image_search_image_view_view_imgur_image_fragment"

@@ -67,6 +67,7 @@ import ml.docilealligator.infinityforreddit.font.TextSize;
 import ml.docilealligator.infinityforreddit.resume.Restorable;
 import ml.docilealligator.infinityforreddit.resume.ResumeState;
 import ml.docilealligator.infinityforreddit.services.DownloadMediaService;
+import ml.docilealligator.infinityforreddit.utils.MediaDownloadMenu;
 import ml.docilealligator.infinityforreddit.utils.MediaFileNameUtils;
 import ml.docilealligator.infinityforreddit.utils.PostComments;
 import ml.docilealligator.infinityforreddit.utils.RotateButton;
@@ -204,13 +205,8 @@ public class ViewImageOrGifActivity extends AppCompatActivity
         if (mSharedPreferences.getBoolean(SharedPreferencesUtils.GALLERY_TOOLBAR_HIDDEN, false)) {
             setBarsHidden(true);
         }
-        binding.downloadImageViewViewImageOrGifActivity.setOnClickListener(view -> {
-            if (isDownloading) {
-                return;
-            }
-            isDownloading = true;
-            requestPermissionAndDownload();
-        });
+        // Download, and for a still image set as wallpaper, share the one button.
+        binding.downloadImageViewViewImageOrGifActivity.setOnClickListener(this::showDownloadMenu);
         binding.shareImageViewViewImageOrGifActivity.setOnClickListener(view -> {
             if (isGif || isApng)
                 shareGif();
@@ -219,9 +215,6 @@ public class ViewImageOrGifActivity extends AppCompatActivity
         });
         binding.reverseImageSearchImageViewViewImageOrGifActivity.setOnClickListener(
                 view -> ml.docilealligator.infinityforreddit.utils.ReverseImageSearch.showChooser(this, view, mImageUrl));
-        binding.wallpaperImageViewViewImageOrGifActivity.setOnClickListener(view -> {
-            setWallpaper();
-        });
         RotateButton.bind(binding.rotateImageViewViewImageOrGifActivity,
                 this::rotateRight, this::rotateLeft);
 
@@ -367,9 +360,6 @@ public class ViewImageOrGifActivity extends AppCompatActivity
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {
         getMenuInflater().inflate(R.menu.view_image_or_gif_activity, menu);
-        if (!isGif && !isApng) {
-            menu.findItem(R.id.action_set_wallpaper_view_image_or_gif_activity).setVisible(true);
-        }
         return true;
     }
 
@@ -380,20 +370,13 @@ public class ViewImageOrGifActivity extends AppCompatActivity
             finish();
             return true;
         } else if (itemId == R.id.action_download_view_image_or_gif_activity) {
-            if (isDownloading) {
-                return false;
-            }
-            isDownloading = true;
-            requestPermissionAndDownload();
+            showDownloadMenu(binding.downloadImageViewViewImageOrGifActivity);
             return true;
         } else if (itemId == R.id.action_share_view_image_or_gif_activity) {
             if (isGif || isApng)
                 shareGif();
             else
                 shareImage();
-            return true;
-        } else if (itemId == R.id.action_set_wallpaper_view_image_or_gif_activity) {
-            setWallpaper();
             return true;
         }
 
@@ -584,6 +567,23 @@ public class ViewImageOrGifActivity extends AppCompatActivity
                 return false;
             }
         }).submit();
+    }
+
+    private void downloadThis() {
+        if (isDownloading) {
+            return;
+        }
+        isDownloading = true;
+        requestPermissionAndDownload();
+    }
+
+    private void showDownloadMenu(View anchor) {
+        boolean isAnimated = isGif || isApng;
+        MediaDownloadMenu.show(this, anchor,
+                isAnimated ? R.string.download_menu_gif : R.string.download_menu_image,
+                this::downloadThis,
+                isAnimated ? null : this::setWallpaper,
+                0, null);
     }
 
     private void setWallpaper() {

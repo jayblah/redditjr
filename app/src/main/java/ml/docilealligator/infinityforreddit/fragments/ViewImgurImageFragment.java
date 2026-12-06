@@ -45,6 +45,7 @@ import ml.docilealligator.infinityforreddit.customviews.GlideGifImageViewFactory
 import ml.docilealligator.infinityforreddit.databinding.FragmentViewImgurImageBinding;
 import ml.docilealligator.infinityforreddit.post.ImgurMedia;
 import ml.docilealligator.infinityforreddit.services.DownloadMediaService;
+import ml.docilealligator.infinityforreddit.utils.MediaDownloadMenu;
 import ml.docilealligator.infinityforreddit.utils.MediaFileNameUtils;
 import ml.docilealligator.infinityforreddit.utils.RotateButton;
 import ml.docilealligator.infinityforreddit.utils.ShareImageFile;
@@ -180,30 +181,28 @@ public class ViewImgurImageFragment extends Fragment implements ToolbarStateFoll
         binding.bottomNavigationViewImgurImageFragment.setVisibility(activity.isActionBarHidden() ? View.GONE : View.VISIBLE);
         binding.titleTextViewViewImgurImageFragment.setText(getString(R.string.view_imgur_media_activity_image_label,
                 getArguments().getInt(EXTRA_INDEX) + 1, getArguments().getInt(EXTRA_MEDIA_COUNT)));
-        binding.downloadImageViewViewImgurImageFragment.setOnClickListener(view -> {
-            if (isDownloading) {
-                return;
-            }
-            isDownloading = true;
-            requestPermissionAndDownload();
-        });
+        int mediaCount = getArguments().getInt(EXTRA_MEDIA_COUNT);
+        // One button for everything that saves: this image, it as the wallpaper, and the whole
+        // album (not for an album of one). This screen also shows imgchest and imgbb albums, so
+        // the album entry names itself host-neutrally there rather than naming the wrong site.
+        binding.downloadImageViewViewImgurImageFragment.setOnClickListener(view ->
+                MediaDownloadMenu.show(activity, view, R.string.download_menu_image,
+                        this::downloadThis, this::setWallpaper,
+                        activity.isImageHostAlbum() ? R.string.action_download_all_album_media
+                                : R.string.action_download_all_imgur_album_media,
+                        mediaCount > 1 ? activity::downloadAllImgurAlbumMedia : null));
+        if (mediaCount > 1) {
+            binding.galleryGridImageViewViewImgurImageFragment.setVisibility(View.VISIBLE);
+            binding.galleryGridImageViewViewImgurImageFragment.setOnClickListener(
+                    view -> activity.showGalleryGrid());
+        }
         binding.shareImageViewViewImgurImageFragment.setOnClickListener(view -> {
             shareImage();
         });
         binding.reverseImageSearchImageViewViewImgurImageFragment.setOnClickListener(
                 view -> ml.docilealligator.infinityforreddit.utils.ReverseImageSearch.showChooser(requireContext(), view, imgurMedia.getLink()));
-        binding.wallpaperImageViewViewImgurImageFragment.setOnClickListener(view -> {
-            setWallpaper();
-        });
         RotateButton.bind(binding.rotateImageViewViewImgurImageFragment,
                 this::rotateRight, this::rotateLeft);
-        // This screen also shows imgchest and imgbb albums, so the button describes itself
-        // host-neutrally there rather than naming the wrong site.
-        binding.downloadAllImageViewViewImgurImageFragment.setContentDescription(
-                getString(activity.isImageHostAlbum() ? R.string.action_download_all_album_media
-                        : R.string.action_download_all_imgur_album_media));
-        binding.downloadAllImageViewViewImgurImageFragment.setOnClickListener(
-                view -> activity.downloadAllImgurAlbumMedia());
 
         viewGalleryViewModel = new ViewModelProvider(requireActivity()).get(ViewGalleryViewModel.class);
         viewGalleryViewModel.getInsets().observe(getViewLifecycleOwner(), insets -> {
@@ -274,6 +273,14 @@ public class ViewImgurImageFragment extends Fragment implements ToolbarStateFoll
         // Rotation is re-applied from the image-loaded callback, which is the first moment the
         // subsampling view exists to carry it.
         binding.imageViewViewImgurImageFragment.showImage(Uri.parse(imgurMedia.getLink()));
+    }
+
+    private void downloadThis() {
+        if (isDownloading) {
+            return;
+        }
+        isDownloading = true;
+        requestPermissionAndDownload();
     }
 
     private void requestPermissionAndDownload() {

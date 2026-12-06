@@ -31,7 +31,7 @@ object SettingsScreen : Screen<SettingsScreen>() {
 
     val postHistory = KTextView { withText("Post History")}
 
-    val postFilter = KTextView { withText("Post Filter")}
+    val postFilter = KTextView { withText("Filter Posts")}
 
     val sortType = KTextView { withText("Sort Type")}
 

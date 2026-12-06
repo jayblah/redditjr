@@ -58,6 +58,7 @@ import ml.docilealligator.infinityforreddit.customviews.GlideGifImageViewFactory
 import ml.docilealligator.infinityforreddit.databinding.FragmentViewRedditGalleryImageOrGifBinding;
 import ml.docilealligator.infinityforreddit.post.Post;
 import ml.docilealligator.infinityforreddit.services.DownloadMediaService;
+import ml.docilealligator.infinityforreddit.utils.MediaDownloadMenu;
 import ml.docilealligator.infinityforreddit.utils.MediaFileNameUtils;
 import ml.docilealligator.infinityforreddit.utils.RotateButton;
 import ml.docilealligator.infinityforreddit.utils.ShareImageFile;
@@ -215,13 +216,21 @@ public class ViewRedditGalleryImageOrGifFragment extends Fragment implements Too
             binding.titleTextViewViewRedditGalleryImageOrGifFragment.setText(getString(R.string.view_reddit_gallery_activity_image_label,
                     getArguments().getInt(EXTRA_INDEX) + 1, getArguments().getInt(EXTRA_MEDIA_COUNT)));
         }
-        binding.downloadImageViewViewRedditGalleryImageOrGifFragment.setOnClickListener(view -> {
-            if (isDownloading) {
-                return;
-            }
-            isDownloading = true;
-            requestPermissionAndDownload();
-        });
+        int mediaCount = getArguments().getInt(EXTRA_MEDIA_COUNT);
+        // One button for everything that saves: this item, it as the wallpaper (not a GIF), and
+        // the whole gallery (not for a gallery of one).
+        binding.downloadImageViewViewRedditGalleryImageOrGifFragment.setOnClickListener(view ->
+                MediaDownloadMenu.show(activity, view,
+                        media.mediaType == Post.Gallery.TYPE_GIF ? R.string.download_menu_gif : R.string.download_menu_image,
+                        this::downloadThis,
+                        media.mediaType == Post.Gallery.TYPE_GIF ? null : this::setWallpaper,
+                        R.string.action_download_all_gallery_media,
+                        mediaCount > 1 ? activity::downloadAllGalleryMedia : null));
+        if (mediaCount > 1) {
+            binding.galleryGridImageViewViewRedditGalleryImageOrGifFragment.setVisibility(View.VISIBLE);
+            binding.galleryGridImageViewViewRedditGalleryImageOrGifFragment.setOnClickListener(
+                    view -> activity.showGalleryGrid());
+        }
         binding.shareImageViewViewRedditGalleryImageOrGifFragment.setOnClickListener(view -> {
             if (media.mediaType == Post.Gallery.TYPE_GIF) {
                 shareGif();
@@ -231,13 +240,8 @@ public class ViewRedditGalleryImageOrGifFragment extends Fragment implements Too
         });
         binding.reverseImageSearchImageViewViewRedditGalleryImageOrGifFragment.setOnClickListener(
                 view -> ml.docilealligator.infinityforreddit.utils.ReverseImageSearch.showChooser(activity, view, media.url));
-        binding.wallpaperImageViewViewRedditGalleryImageOrGifFragment.setOnClickListener(view -> {
-            setWallpaper();
-        });
         RotateButton.bind(binding.rotateImageViewViewRedditGalleryImageOrGifFragment,
                 this::rotateRight, this::rotateLeft);
-        binding.downloadAllImageViewViewRedditGalleryImageOrGifFragment.setOnClickListener(
-                view -> activity.downloadAllGalleryMedia());
 
         if (captionTextOrUrlIsNotEmpty) {
             if (!captionIsEmpty) {
@@ -335,6 +339,14 @@ public class ViewRedditGalleryImageOrGifFragment extends Fragment implements Too
         if (currentRotation != 0 && media.mediaType == Post.Gallery.TYPE_GIF) {
             binding.imageViewViewRedditGalleryImageOrGifFragment.setRotation(currentRotation);
         }
+    }
+
+    private void downloadThis() {
+        if (isDownloading) {
+            return;
+        }
+        isDownloading = true;
+        requestPermissionAndDownload();
     }
 
     private void requestPermissionAndDownload() {

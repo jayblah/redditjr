@@ -31,7 +31,7 @@
     <string name="submit_crosspost_activity_label">Crosspost</string>
     <string name="customize_post_filter_activity_label">Customize Post Filter</string>
     <string name="filtered_posts_activity_subtitle">Filtered Posts</string>
-    <string name="post_filter_preference_activity_label">Post Filter</string>
+    <string name="post_filter_preference_activity_label">Filter Posts</string>
     <string name="search_users_result_activity_label">Users</string>
     <string name="multireddit_selection_activity_label">Select a MultiReddit</string>
     <string name="post_gallery_activity_label">Gallery Post</string>
@@ -40,7 +40,7 @@
     <string name="post_poll_activity_label">Poll Post</string>
     <string name="history_activity_read_posts_label">Read Posts</string>
     <string name="history_activity_subtitle">Stored on this device</string>
-    <string name="comment_filter_preference_activity_label">Comment Filter</string>
+    <string name="comment_filter_preference_activity_label">Filter Comments</string>
     <string name="customize_comment_filter_activity_label">Customize Comment Filter</string>
     <string name="copy_multireddit_activity_label">Copy MultiReddit</string>
 
@@ -79,6 +79,13 @@
     <string name="action_report">Report</string>
     <string name="action_crosspost">Crosspost</string>
     <string name="action_set_wallpaper">Set as Wallpaper</string>
+    <string name="download_menu_image">Download Image</string>
+    <string name="download_menu_gif">Download GIF</string>
+    <string name="download_menu_video">Download Video</string>
+    <string name="content_description_gallery_grid">Show all items</string>
+    <string name="gallery_grid_title">%1$d items</string>
+    <string name="gallery_grid_item_description">Item %1$d</string>
+    <string name="gallery_grid_close">Close</string>
     <string name="action_send_private_message">Send Private Message</string>
     <string name="action_block_user">Block User</string>
     <string name="action_tag_user">Tag User</string>
@@ -532,7 +539,7 @@
     <string name="text_size_preview_post">The text of a post is the size of this paragraph.</string>
     <string name="text_size_preview_author">u/someone · 3h</string>
     <string name="text_size_preview_comment">Comments are this size too.</string>
-    <string name="settings_over_18_and_spoiler_title">Content NSFW Filter</string>
+    <string name="settings_over_18_and_spoiler_title">Filter Media</string>
     <string name="settings_over_18_title">NSFW Content</string>
     <string name="settings_blur_over_18_title">Blur NSFW Images</string>
     <string name="settings_blur_spoiler_title">Blur Spoiler Images</string>
@@ -593,12 +600,11 @@
     <string name="settings_credits_national_flags">National Flags</string>
     <string name="settings_credits_national_flags_summary">Icon made by Freepik from www.flaticon.com</string>
     <string name="settings_group_global">Global</string>
-    <string name="settings_group_account_appearance">Account · Appearance</string>
-    <string name="settings_group_account_posts">Account · Posts and Comments</string>
-    <string name="settings_group_account_navigation">Account · Navigation</string>
+    <string name="settings_group_account_appearance">Appearance</string>
+    <string name="settings_group_account_posts">Posts and Comments</string>
+    <string name="settings_group_account_navigation">Navigation</string>
     <string name="settings_links_title">Links</string>
     <string name="settings_links_summary">Link handling, browser, and the domain for shared links</string>
-    <string name="settings_group_account_more">Account · More</string>
     <string name="settings_data_saving_and_downloads_title">Data saving and downloads</string>
     <string name="settings_data_saving_and_downloads_summary">Data saving mode, lower video resolutions, and where images, GIFs and videos are saved</string>
     <string name="settings_notifications_and_proxy_title">Notifications and proxy</string>
@@ -608,7 +614,7 @@
     <string name="settings_group_other">Other</string>
     <string name="settings_respect_subreddit_recommended_comment_sort_type_title">Respect Subreddit Recommended Comment Sort Type By Default</string>
     <string name="settings_respect_subreddit_recommended_comment_sort_type_summary">Used when enabled until you pick a sort when Save Comment Sort is enabled, not used when disabled, and used when enabled when Save Comment Sort is disabled</string>
-    <string name="settings_post_filter_title">Post Filter</string>
+    <string name="settings_post_filter_title">Filter Posts</string>
     <string name="settings_credits_ufo_capturing_animation_title">UFO Capturing Animation</string>
     <string name="settings_hide_subreddit_description_title">Hide Subreddit Description</string>
     <string name="settings_disable_image_preview_title">Disable Image Preview in Data Saving Mode</string>
@@ -763,7 +769,7 @@
     <string name="settings_easier_to_watch_in_full_screen_title">Easier to Watch in Full Screen</string>
     <string name="settings_hide_fab_in_post_feed">Hide FAB in Post Feed</string>
     <string name="settings_comment_divider_type">Comment Divider Type</string>
-    <string name="settings_comment_filter_title">Comment Filter</string>
+    <string name="settings_comment_filter_title">Filter Comments</string>
     <string name="settings_embedded_media_type_title">Embedded Media Type</string>
     <string name="settings_proxy_title">Proxy</string>
     <string name="settings_proxy_enabled">Proxy Enabled</string>

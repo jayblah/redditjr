@@ -101,3 +101,12 @@
 }
 
 -dontwarn kotlinx.parcelize.Parcelize
+## Shrink libraries only (release build)
+# The release build was never minified, and nothing here can run the minified app to check it. So
+# R8 is limited to what cannot change this app's own behaviour: it removes library code nothing
+# uses, and touches nothing of ours. No renaming (Gson field names, backup files and
+# Class.forName of screen names stay as they were), no optimizing, and every class of the app is
+# kept whole. Libraries keep their own rules, which they ship with themselves.
+-dontobfuscate
+-dontoptimize
+-keep class ml.docilealligator.infinityforreddit.** { *; }

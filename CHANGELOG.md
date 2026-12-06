@@ -2,6 +2,17 @@
 
 ---
 
+8.3.3.9.1.63 / 2026-12-06
+============
+**Changed**
+* The Download button in a media viewer now opens a small menu: download this image, GIF or video, set it as the wallpaper (still images only), or download the whole gallery or album. The separate wallpaper and download-all buttons are gone from the toolbar. A GIF or a video outside a gallery still downloads straight away
+* New button in galleries and albums that shows every item as a grid of thumbnails; tap one to go to it. Thumbnails never get smaller than 104dp, so a big gallery scrolls instead of shrinking, and every tile has its number. The item you are on has a white frame
+* The post layout you are using is marked: with a radio mark in the Change Post Layout menu, and with a check mark in the layout sheet opened from the floating button
+* Settings: the "Account ·" prefix is gone from the group headings, and Links is now under Navigation
+* The filters are named Filter Posts, Filter Comments and Filter Media (it was Post Filter, Comment Filter and Content NSFW Filter)
+* The app is smaller (27.5 MB to 18 MB): R8 now removes unused library code from the release build. The app's own code is left as it was
+* A baseline profile tells Android which code to compile ahead of time, for a quicker first launch and first scroll
+
 8.3.3.9.1.62 / 2026-12-05
 ============
 **Fixed**

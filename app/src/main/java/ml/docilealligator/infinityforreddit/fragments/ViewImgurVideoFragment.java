@@ -67,14 +67,21 @@ public class ViewImgurVideoFragment extends ViewVideoFragmentBase {
     }
 
     @Override
-    protected void setUpDownloadAll(@NonNull ImageView downloadAllButton) {
-        downloadAllButton.setVisibility(View.VISIBLE);
-        // This screen also shows imgchest and imgbb albums, so the button describes itself
-        // host-neutrally there rather than naming the wrong site.
-        downloadAllButton.setContentDescription(
-                getString(imgurActivity().isImageHostAlbum() ? R.string.action_download_all_album_media
-                        : R.string.action_download_all_imgur_album_media));
-        downloadAllButton.setOnClickListener(view -> imgurActivity().downloadAllImgurAlbumMedia());
+    protected void showGalleryGrid() {
+        imgurActivity().showGalleryGrid();
+    }
+
+    // This screen also shows imgchest and imgbb albums, so the entry names itself host-neutrally
+    // there rather than naming the wrong site.
+    @Override
+    protected int getDownloadAllLabelRes() {
+        return imgurActivity().isImageHostAlbum() ? R.string.action_download_all_album_media
+                : R.string.action_download_all_imgur_album_media;
+    }
+
+    @Override
+    protected void downloadAll() {
+        imgurActivity().downloadAllImgurAlbumMedia();
     }
 
     @Override
