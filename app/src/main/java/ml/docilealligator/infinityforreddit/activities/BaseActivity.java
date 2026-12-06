@@ -914,10 +914,13 @@ public abstract class BaseActivity extends AppCompatActivity implements Restorab
         return super.onPrepareOptionsMenu(menu);
     }
 
+    // Only ever called for the layout in use. On an item of a single-choice group, setChecked
+    // ignores its argument and checks that item, unchecking the rest: calling it with false on the
+    // others checked whichever came last, which was always Compact.
     private static void markPostLayout(Menu menu, int itemId, boolean checked) {
         MenuItem item = menu.findItem(itemId);
-        if (item != null) {
-            item.setChecked(checked);
+        if (item != null && checked) {
+            item.setChecked(true);
         }
     }
 

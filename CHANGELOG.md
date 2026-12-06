@@ -2,6 +2,11 @@
 
 ---
 
+8.3.3.9.1.65 / 2026-12-06
+============
+**Fixed**
+* The Change Post Layout menu now shows which layout is in use. It checked Compact every time and none of the others, so no selection was visible
+
 8.3.3.9.1.64 / 2026-12-06
 ============
 **Added**
