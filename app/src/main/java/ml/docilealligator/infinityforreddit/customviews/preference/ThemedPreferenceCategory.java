@@ -6,10 +6,13 @@ import android.graphics.drawable.Drawable;
 import android.util.AttributeSet;
 import android.util.TypedValue;
 import android.view.View;
+import java.util.ArrayList;
+import java.util.List;
 import android.widget.TextView;
 import androidx.annotation.Nullable;
 import androidx.appcompat.content.res.AppCompatResources;
 import androidx.preference.Preference;
+import androidx.preference.PreferenceGroup;
 import androidx.preference.PreferenceCategory;
 import androidx.preference.PreferenceViewHolder;
 import ml.docilealligator.infinityforreddit.R;
@@ -99,13 +102,54 @@ public class ThemedPreferenceCategory extends PreferenceCategory implements Cust
     }
 
     public boolean containsKey(@Nullable String key) {
-        return key != null && findPreference(key) != null;
+        if (key == null) {
+            return false;
+        }
+        for (Preference member : members()) {
+            if (key.equals(member.getKey())) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /**
+     * The rows this heading folds away. The settings screens declare a heading as a row of its own
+     * with its rows after it, not inside it, so unless it was given children the group is whatever
+     * follows it up to the next heading.
+     */
+    private List<Preference> members() {
+        List<Preference> members = new ArrayList<>();
+        for (int i = 0; i < getPreferenceCount(); i++) {
+            members.add(getPreference(i));
+        }
+        PreferenceGroup parent = getParent();
+        if (!members.isEmpty() || parent == null) {
+            return members;
+        }
+        boolean after = false;
+        for (int i = 0; i < parent.getPreferenceCount(); i++) {
+            Preference sibling = parent.getPreference(i);
+            if (sibling == this) {
+                after = true;
+            } else if (after) {
+                if (sibling instanceof PreferenceCategory) {
+                    break;
+                }
+                members.add(sibling);
+            }
+        }
+        return members;
+    }
+
+    @androidx.annotation.VisibleForTesting
+    void expandOrCollapseForTest(boolean collapse) {
+        setCollapsed(collapse, true);
     }
 
     private void setCollapsed(boolean collapse, boolean remember) {
         collapsed = collapse;
-        for (int i = 0; i < getPreferenceCount(); i++) {
-            Preference child = getPreference(i);
+        for (Preference child : members()) {
             if (collapse) {
                 if (child.isVisible()) {
                     child.getExtras().putBoolean(HIDDEN_BY_COLLAPSE, true);
@@ -132,8 +176,12 @@ public class ThemedPreferenceCategory extends PreferenceCategory implements Cust
     }
 
     private String stateKey() {
-        String firstKey = getPreferenceCount() > 0 ? getPreference(0).getKey() : null;
-        return COLLAPSED_KEY_PREFIX + getTitle() + "|" + (firstKey == null ? "" : firstKey);
+        List<Preference> members = members();
+        // The first row's key, or its title: not every row has a key, and the headings on
+        // different screens share names.
+        Preference first = members.isEmpty() ? null : members.get(0);
+        CharSequence firstId = first == null ? null : (first.getKey() != null ? first.getKey() : first.getTitle());
+        return COLLAPSED_KEY_PREFIX + getTitle() + "|" + (firstId == null ? "" : firstId);
     }
 
     @Override

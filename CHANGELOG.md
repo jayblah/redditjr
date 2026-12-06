@@ -2,6 +2,11 @@
 
 ---
 
+9.0.1 / 2026-12-06
+============
+**Fixed**
+* Folding a settings heading now hides its rows. It did nothing: the headings are declared beside their rows, not around them, so there was nothing to hide. A heading now folds the rows after it, up to the next heading
+
 9.0.0 / 2026-12-06
 ============
 **Changed**
