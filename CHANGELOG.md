@@ -2,6 +2,11 @@
 
 ---
 
+8.3.3.9.1.67 / 2026-12-06
+============
+**Added**
+* Settings groups fold away: tap a heading (Appearance, Posts and Comments, Navigation, Global, Other, and the headings inside the settings screens) to hide or show its rows. An arrow on the heading shows which, and each group stays as you left it. Opening a result from settings search unfolds the group it is in
+
 8.3.3.9.1.66 / 2026-12-06
 ============
 **Changed**
