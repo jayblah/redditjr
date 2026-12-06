@@ -106,6 +106,8 @@ public class ViewImgurMediaActivity extends AppCompatActivity
     @Nullable
     private String title;
     private boolean isActionBarHidden = false;
+    // False for a rotation or a restore, which must not reopen the grid over the reader's place.
+    private boolean isFreshLaunch = true;
     // Resume where I left off. The album is refetched from Imgur -- every extra this screen takes is
     // a string, an int or a boolean, so it replays as it was launched -- and this is the page of it
     // the user was looking at, applied once the album lands.
@@ -133,6 +135,7 @@ public class ViewImgurMediaActivity extends AppCompatActivity
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        isFreshLaunch = savedInstanceState == null;
 
         ((Infinity) getApplication()).getAppComponent().inject(this);
         // Hidden stays hidden: the next gallery opens the way the last one was left.
@@ -414,7 +417,19 @@ public class ViewImgurMediaActivity extends AppCompatActivity
         if (resumePage > 0 && mImages != null && resumePage < mImages.size()) {
             binding.viewPagerViewImgurMediaActivity.setCurrentItem(resumePage, false);
         }
+        boolean openGrid = isFreshLaunch && resumePage <= 0 && mImages != null && mImages.size() > 1
+                && sharedPreferences.getBoolean(SharedPreferencesUtils.OPEN_GALLERY_AS_GRID, false);
         resumePage = -1;
+        if (openGrid) {
+            // Once per launch: the album can be set up again, and a rotation or restore must not
+            // put the grid back over where the reader was.
+            isFreshLaunch = false;
+            binding.getRoot().post(() -> {
+                if (!isFinishing() && !isDestroyed()) {
+                    showGalleryGrid();
+                }
+            });
+        }
     }
 
     @Override
