@@ -1,0 +1,59 @@
+# Baseline profile: tells ART which of this app's code to compile ahead of time at install, so the
+# first launch and the first scroll through a feed run compiled code instead of being interpreted
+# until the JIT catches up. Hand-written with wildcards rather than recorded, so it covers the
+# startup path and the feed, comment and media screens by package, not by method.
+#
+# H = hot, S = startup, P = post-startup. AGP merges this with the profiles the AndroidX libraries
+# carry, and ProfileInstaller (already on the classpath) applies it on first run.
+
+# App start: application, DI graph, preferences, database, theme.
+HSPLml/docilealligator/infinityforreddit/Infinity;->**(**)**
+HSPLml/docilealligator/infinityforreddit/Dagger*;->**(**)**
+HSPLml/docilealligator/infinityforreddit/AppModule;->**(**)**
+HSPLml/docilealligator/infinityforreddit/NetworkModule;->**(**)**
+HSPLml/docilealligator/infinityforreddit/RedditDataRoomDatabase**;->**(**)**
+HSPLml/docilealligator/infinityforreddit/account/**;->**(**)**
+HSPLml/docilealligator/infinityforreddit/customtheme/**;->**(**)**
+HSPLml/docilealligator/infinityforreddit/font/**;->**(**)**
+HSPLml/docilealligator/infinityforreddit/resume/**;->**(**)**
+HSPLml/docilealligator/infinityforreddit/utils/**;->**(**)**
+HSPLml/docilealligator/infinityforreddit/activities/BaseActivity;->**(**)**
+HSPLml/docilealligator/infinityforreddit/activities/MainActivity**;->**(**)**
+HSPLml/docilealligator/infinityforreddit/activities/ViewPostDetailActivity**;->**(**)**
+HSPLml/docilealligator/infinityforreddit/activities/ViewRedditGalleryActivity**;->**(**)**
+HSPLml/docilealligator/infinityforreddit/activities/ViewImageOrGifActivity**;->**(**)**
+HSPLml/docilealligator/infinityforreddit/activities/ViewVideoActivity**;->**(**)**
+HSPLml/docilealligator/infinityforreddit/activities/ViewSubredditDetailActivity**;->**(**)**
+HSPLml/docilealligator/infinityforreddit/activities/ViewUserDetailActivity**;->**(**)**
+
+# The feed: loading, filtering, parsing, binding and scrolling posts.
+HSPLml/docilealligator/infinityforreddit/post/**;->**(**)**
+HSPLml/docilealligator/infinityforreddit/postfilter/**;->**(**)**
+HSPLml/docilealligator/infinityforreddit/readpost/**;->**(**)**
+HSPLml/docilealligator/infinityforreddit/fragments/PostFragment**;->**(**)**
+HSPLml/docilealligator/infinityforreddit/fragments/ViewPostDetailFragment**;->**(**)**
+HSPLml/docilealligator/infinityforreddit/adapters/Post**;->**(**)**
+HSPLml/docilealligator/infinityforreddit/adapters/Gallery**;->**(**)**
+HSPLml/docilealligator/infinityforreddit/adapters/Comments**;->**(**)**
+HSPLml/docilealligator/infinityforreddit/adapters/CompactThumbnailPreloader;->**(**)**
+HSPLml/docilealligator/infinityforreddit/customviews/**;->**(**)**
+HSPLml/docilealligator/infinityforreddit/viewmodels/**;->**(**)**
+HSPLml/docilealligator/infinityforreddit/thing/**;->**(**)**
+
+# Comments and markdown, which run for every comment bound.
+HSPLml/docilealligator/infinityforreddit/comment/**;->**(**)**
+HSPLml/docilealligator/infinityforreddit/commentfilter/**;->**(**)**
+HSPLml/docilealligator/infinityforreddit/markdown/**;->**(**)**
+
+# Classes themselves, so they are loaded and verified at install rather than on first use.
+Lml/docilealligator/infinityforreddit/**;
+
+# Libraries without a profile of their own that sit on the scroll path.
+HSPLcom/bumptech/glide/**;->**(**)**
+HSPLio/noties/markwon/**;->**(**)**
+HSPLorg/commonmark/**;->**(**)**
+HSPLokhttp3/**;->**(**)**
+HSPLokio/**;->**(**)**
+HSPLretrofit2/**;->**(**)**
+HSPLcom/google/gson/**;->**(**)**
+HSPLorg/greenrobot/eventbus/**;->**(**)**
