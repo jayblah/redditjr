@@ -2,6 +2,11 @@
 
 ---
 
+8.3.3.9.1.64 / 2026-12-06
+============
+**Added**
+* Settings > Posts and Comments > Posts > Open Galleries as a Grid: a gallery or album opens with every item shown as thumbnails first, and you pick the one to view. Off by default. Tapping a specific item (the second or later) in a post still opens that item, and a gallery of one has no grid
+
 8.3.3.9.1.63 / 2026-12-06
 ============
 **Changed**

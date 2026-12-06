@@ -108,6 +108,12 @@
         app:key="show_gallery_media_as_grid"
         app:title="@string/settings_show_gallery_media_as_grid" />
 
+    <ml.docilealligator.infinityforreddit.customviews.preference.ThemedSwitchPreference
+        app:defaultValue="false"
+        app:key="open_gallery_as_grid"
+        app:summary="@string/settings_open_gallery_as_grid_summary"
+        app:title="@string/settings_open_gallery_as_grid_title" />
+
     <ml.docilealligator.infinityforreddit.customviews.preference.ThemedPreferenceCategory
         app:title="@string/post_layout_compact_2" />
 
