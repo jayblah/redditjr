@@ -26,6 +26,10 @@ import android.os.Looper;
 import android.util.Log;
 import android.view.Display;
 import android.view.Gravity;
+import android.graphics.Typeface;
+import android.text.SpannableString;
+import android.text.Spanned;
+import android.text.style.StyleSpan;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.view.MotionEvent;
@@ -903,25 +907,30 @@ public abstract class BaseActivity extends AppCompatActivity implements Restorab
         return -1;
     }
 
-    /** Marks the layout in use in a screen's "Change Post Layout" submenu, each time it opens. */
+    /** Sets the layout in use in a screen's "Change Post Layout" submenu in bold, each time it opens. */
     @Override
     public boolean onPrepareOptionsMenu(Menu menu) {
         int layout = currentPostLayout();
-        markPostLayout(menu, R.id.action_post_layout_card_bottom, layout == SharedPreferencesUtils.POST_LAYOUT_CARD);
-        markPostLayout(menu, R.id.action_post_layout_card_top, layout == SharedPreferencesUtils.POST_LAYOUT_CARD_3);
-        markPostLayout(menu, R.id.action_post_layout_media_focused, layout == SharedPreferencesUtils.POST_LAYOUT_MEDIA_FOCUSED);
-        markPostLayout(menu, R.id.action_post_layout_compact, layout == SharedPreferencesUtils.POST_LAYOUT_COMPACT_2);
+        markPostLayout(menu, R.id.action_post_layout_card_bottom, R.string.post_layout_card, layout == SharedPreferencesUtils.POST_LAYOUT_CARD);
+        markPostLayout(menu, R.id.action_post_layout_card_top, R.string.post_layout_card_3, layout == SharedPreferencesUtils.POST_LAYOUT_CARD_3);
+        markPostLayout(menu, R.id.action_post_layout_media_focused, R.string.post_layout_media_focused, layout == SharedPreferencesUtils.POST_LAYOUT_MEDIA_FOCUSED);
+        markPostLayout(menu, R.id.action_post_layout_compact, R.string.post_layout_compact_2, layout == SharedPreferencesUtils.POST_LAYOUT_COMPACT_2);
         return super.onPrepareOptionsMenu(menu);
     }
 
-    // Only ever called for the layout in use. On an item of a single-choice group, setChecked
-    // ignores its argument and checks that item, unchecking the rest: calling it with false on the
-    // others checked whichever came last, which was always Compact.
-    private static void markPostLayout(Menu menu, int itemId, boolean checked) {
+    // The title is set every time, plain or bold, so a bold left from another feed does not stay.
+    private void markPostLayout(Menu menu, int itemId, int titleRes, boolean selected) {
         MenuItem item = menu.findItem(itemId);
-        if (item != null && checked) {
-            item.setChecked(true);
+        if (item == null) {
+            return;
         }
+        CharSequence title = getString(titleRes);
+        if (selected) {
+            SpannableString bold = new SpannableString(title);
+            bold.setSpan(new StyleSpan(Typeface.BOLD), 0, bold.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+            title = bold;
+        }
+        item.setTitle(title);
     }
 
     /**

@@ -2,6 +2,11 @@
 
 ---
 
+8.3.3.9.1.66 / 2026-12-06
+============
+**Changed**
+* The post layout in use is shown in bold, in the Change Post Layout menu and in the layout sheet from the floating button. The circle marks are gone
+
 8.3.3.9.1.65 / 2026-12-06
 ============
 **Fixed**
