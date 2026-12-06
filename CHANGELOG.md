@@ -2,6 +2,11 @@
 
 ---
 
+9.0.0 / 2026-12-06
+============
+**Changed**
+* Versions are now numbered major.minor.patch (this is 9.0.0). They were six parts long, such as 8.3.3.9.1.67, a leftover of the upstream project's numbering. 9.0.0 is higher than every earlier version, so updating works as usual. Nothing else changed in the app
+
 8.3.3.9.1.67 / 2026-12-06
 ============
 **Added**

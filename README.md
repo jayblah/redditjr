@@ -48,9 +48,9 @@ Releases are built and signed by GitHub Actions ([build.yml](/.github/workflows/
 
 1. Raise `versionName` and `versionCode` in `app/build.gradle`.
 2. Commit and push to `master`.
-3. Tag the commit with `v` plus the version name and push the tag, for example `git tag v8.3.3.9.1.3 && git push origin v8.3.3.9.1.3`.
+3. Tag the commit with `v` plus the version name and push the tag, for example `git tag v9.0.1 && git push origin v9.0.1`.
 
-The workflow checks that the tag matches `versionName`, builds the APKs, and publishes the release. A tag with a suffix, such as `v8.3.3.9.1.8-beta.1` (with the same `versionName`), is published as a pre-release. It never becomes the latest release, and the app only offers it to people who turn on `Settings > About > Include pre-release versions`.
+The workflow checks that the tag matches `versionName`, builds the APKs, and publishes the release. A tag with a suffix, such as `v9.0.1-beta.1` (with the same `versionName`), is published as a pre-release. It never becomes the latest release, and the app only offers it to people who turn on `Settings > About > Include pre-release versions`.
 
 Every push to `master` and every pull request is compiled and unit-tested by [ci.yml](/.github/workflows/ci.yml), so a broken change shows up there instead of in a release build. It needs the repository secrets `KEYSTORE_BASE64`, `KEYSTORE_PASSWORD`, `KEY_ALIAS` and `KEY_PASSWORD`. Every release must be signed with the same key, or Android will refuse to install it over the previous one. The version must also be higher than the last release, because the in-app updater compares version numbers.
 

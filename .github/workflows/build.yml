@@ -1,6 +1,6 @@
 # Builds a signed release APK and publishes it as a GitHub release when a version tag is pushed.
 # The in-app updater reads the latest release of this repo, so tagging is the whole release step:
-#   git tag v8.3.3.9.1.2 && git push origin v8.3.3.9.1.2
+#   git tag v9.0.1 && git push origin v9.0.1
 # The tag must match versionName in app/build.gradle (with a leading "v").
 #
 # Required repository secrets (Settings > Secrets and variables > Actions):
@@ -69,7 +69,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          # A tag with a suffix, such as v8.3.3.9.1.8-beta.1, is a pre-release: it never becomes
+          # A tag with a suffix, such as v9.0.1-beta.1, is a pre-release: it never becomes
           # "latest", and the app only offers it to people who turned on pre-release updates.
           PRERELEASE=""
           case "$GITHUB_REF_NAME" in *-*) PRERELEASE="--prerelease" ;; esac
