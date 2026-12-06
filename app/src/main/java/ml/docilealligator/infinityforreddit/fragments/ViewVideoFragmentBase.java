@@ -55,6 +55,7 @@ import ml.docilealligator.infinityforreddit.R;
 import ml.docilealligator.infinityforreddit.AppComponent;
 import ml.docilealligator.infinityforreddit.bottomsheetfragments.PlaybackSpeedBottomSheetFragment;
 import ml.docilealligator.infinityforreddit.utils.APIUtils;
+import ml.docilealligator.infinityforreddit.utils.MediaDownloadMenu;
 import ml.docilealligator.infinityforreddit.utils.RotateButton;
 import ml.docilealligator.infinityforreddit.utils.SharedPreferencesUtils;
 import ml.docilealligator.infinityforreddit.videoautoplay.DurationAwareSeekPlayer;
@@ -117,8 +118,15 @@ public abstract class ViewVideoFragmentBase extends Fragment implements ToolbarS
     @StringRes
     protected abstract int getTitleFormatRes();
 
-    /** Shows the Download All button and says what it downloads. */
-    protected abstract void setUpDownloadAll(@NonNull ImageView downloadAllButton);
+    /** Opens the grid of every item of the gallery or album this video belongs to. */
+    protected abstract void showGalleryGrid();
+
+    /** Names what Download All saves: the gallery or the album. */
+    @StringRes
+    protected abstract int getDownloadAllLabelRes();
+
+    /** Saves every item of the gallery or album this video belongs to. */
+    protected abstract void downloadAll();
 
     protected abstract boolean isNsfw(@NonNull Bundle arguments);
 
@@ -185,13 +193,18 @@ public abstract class ViewVideoFragmentBase extends Fragment implements ToolbarS
         // Built to match the screen, not showing: a swipe to this page would flash the bars.
         binding.getBottomAppBar().setVisibility(isActionBarHidden() ? View.GONE : View.VISIBLE);
 
-        binding.getDownloadButton().setOnClickListener(view -> {
-            if (isDownloading) {
-                return;
-            }
-            isDownloading = true;
-            requestPermissionAndDownload();
-        });
+        // The galleries and albums are the only videos this screen plays, and one of them can hold
+        // a single item, which has nothing to show a grid of or to download all of.
+        boolean isGallery = getArguments().getInt(EXTRA_MEDIA_COUNT) > 1;
+        // A video cannot be a wallpaper, so the menu is the video itself and the whole gallery.
+        binding.getDownloadButton().setOnClickListener(view ->
+                MediaDownloadMenu.show(activity, view, R.string.download_menu_video, () -> {
+                    if (isDownloading) {
+                        return;
+                    }
+                    isDownloading = true;
+                    requestPermissionAndDownload();
+                }, null, getDownloadAllLabelRes(), isGallery ? this::downloadAll : null));
 
         binding.getPlaybackSpeedButton().setOnClickListener(view -> {
             changePlaybackSpeed();
@@ -200,7 +213,10 @@ public abstract class ViewVideoFragmentBase extends Fragment implements ToolbarS
         binding.getShareButton().setOnClickListener(view -> shareVideo());
 
         RotateButton.bind(binding.getRotateButton(), this::rotateRight, this::rotateLeft);
-        setUpDownloadAll(binding.getDownloadAllButton());
+        if (isGallery) {
+            binding.getGalleryGridButton().setVisibility(View.VISIBLE);
+            binding.getGalleryGridButton().setOnClickListener(view -> showGalleryGrid());
+        }
 
         viewGalleryViewModel = new ViewModelProvider(requireActivity()).get(ViewGalleryViewModel.class);
         viewGalleryViewModel.getInsets().observe(getViewLifecycleOwner(), insets -> {

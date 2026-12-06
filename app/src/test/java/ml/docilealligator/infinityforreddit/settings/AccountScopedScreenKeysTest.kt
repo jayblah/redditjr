@@ -173,7 +173,6 @@ class AccountScopedScreenKeysTest {
             R.string.settings_group_account_appearance,
             R.string.settings_group_account_posts,
             R.string.settings_group_account_navigation,
-            R.string.settings_group_account_more,
         )
         val fragments = mutableListOf<String>()
         var underThisAccount = false

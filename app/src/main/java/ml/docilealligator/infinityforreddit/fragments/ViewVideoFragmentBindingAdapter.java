@@ -20,7 +20,7 @@ abstract class ViewVideoFragmentBindingAdapter {
     private ImageView shareButton;
     private ImageView playbackSpeedButton;
     private ImageView rotateButton;
-    private ImageView downloadAllButton;
+    private ImageView galleryGridButton;
 
     ViewVideoFragmentBindingAdapter(View root, PlayerView playerView) {
         this.root = root;
@@ -33,7 +33,7 @@ abstract class ViewVideoFragmentBindingAdapter {
         shareButton = root.findViewById(R.id.share_image_view_exo_playback_control_view);
         playbackSpeedButton = root.findViewById(R.id.playback_speed_image_view_exo_playback_control_view);
         rotateButton = root.findViewById(R.id.rotate_image_view_exo_playback_control_view);
-        downloadAllButton = root.findViewById(R.id.download_all_image_view_exo_playback_control_view);
+        galleryGridButton = root.findViewById(R.id.gallery_grid_image_view_exo_playback_control_view);
     }
 
     View getRoot() {
@@ -76,7 +76,7 @@ abstract class ViewVideoFragmentBindingAdapter {
         return rotateButton;
     }
 
-    ImageView getDownloadAllButton() {
-        return downloadAllButton;
+    ImageView getGalleryGridButton() {
+        return galleryGridButton;
     }
 }

@@ -54,6 +54,7 @@ import androidx.core.widget.NestedScrollView;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.RecyclerView;
 import androidx.viewpager2.widget.ViewPager2;
+import androidx.fragment.app.Fragment;
 import com.google.android.material.appbar.AppBarLayout;
 import com.google.android.material.appbar.CollapsingToolbarLayout;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
@@ -75,6 +76,7 @@ import ml.docilealligator.infinityforreddit.utils.RedditLinkUtils;
 import ml.docilealligator.infinityforreddit.utils.SharedPreferencesUtils;
 import ml.docilealligator.infinityforreddit.utils.TextToSpeechHelper;
 import ml.docilealligator.infinityforreddit.bottomsheetfragments.PostLayoutBottomSheetFragment;
+import ml.docilealligator.infinityforreddit.fragments.PostFragmentBase;
 import ml.docilealligator.infinityforreddit.viewmodels.TextToSpeechViewModel;
 import org.greenrobot.eventbus.EventBus;
 
@@ -887,6 +889,38 @@ public abstract class BaseActivity extends AppCompatActivity implements Restorab
      * Puts Settings at the bottom of the three-dot menu of every screen that themes its menu here,
      * so it is one tap away without opening the navigation drawer. Settings itself has no use for it.
      */
+    /**
+     * The layout of the feed on screen, or -1 when no feed is showing. Read from the feed itself
+     * rather than from a preference: the layout is stored per subreddit, user, search and so on,
+     * and the feed already knows which of those it is.
+     */
+    public final int currentPostLayout() {
+        for (Fragment fragment : getSupportFragmentManager().getFragments()) {
+            if (fragment instanceof PostFragmentBase && fragment.isResumed()) {
+                return ((PostFragmentBase) fragment).getPostLayout();
+            }
+        }
+        return -1;
+    }
+
+    /** Marks the layout in use in a screen's "Change Post Layout" submenu, each time it opens. */
+    @Override
+    public boolean onPrepareOptionsMenu(Menu menu) {
+        int layout = currentPostLayout();
+        markPostLayout(menu, R.id.action_post_layout_card_bottom, layout == SharedPreferencesUtils.POST_LAYOUT_CARD);
+        markPostLayout(menu, R.id.action_post_layout_card_top, layout == SharedPreferencesUtils.POST_LAYOUT_CARD_3);
+        markPostLayout(menu, R.id.action_post_layout_media_focused, layout == SharedPreferencesUtils.POST_LAYOUT_MEDIA_FOCUSED);
+        markPostLayout(menu, R.id.action_post_layout_compact, layout == SharedPreferencesUtils.POST_LAYOUT_COMPACT_2);
+        return super.onPrepareOptionsMenu(menu);
+    }
+
+    private static void markPostLayout(Menu menu, int itemId, boolean checked) {
+        MenuItem item = menu.findItem(itemId);
+        if (item != null) {
+            item.setChecked(checked);
+        }
+    }
+
     /**
      * Handles a tap on one of the layouts in a screen's "Change Post Layout" submenu, handing the
      * choice to the screen the way the old bottom sheet did. False for any other menu item.

@@ -223,16 +223,16 @@
                 android:contentDescription="@string/action_playback_speed" />
 
             <ImageView
-                android:id="@+id/download_all_image_view_exo_playback_control_view"
+                android:id="@+id/gallery_grid_image_view_exo_playback_control_view"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:visibility="gone"
                 android:padding="12dp"
                 android:scaleType="center"
-                android:src="@drawable/ic_download_all_white_24dp"
+                android:src="@drawable/ic_gallery_grid_white_24dp"
                 android:background="?attr/selectableItemBackgroundBorderless"
-                android:contentDescription="@string/action_download_all_gallery_media" />
+                android:contentDescription="@string/content_description_gallery_grid"
+                android:visibility="gone" />
 
             <ImageView
                 android:id="@+id/share_image_view_exo_playback_control_view"

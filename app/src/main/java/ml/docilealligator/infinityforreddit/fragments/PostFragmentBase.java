@@ -536,6 +536,11 @@ public abstract class PostFragmentBase extends Fragment {
         adapter.provideItemWidth(Utils.convertPxToDp(recyclerViewWidth, mActivity), recyclerViewWidth);
     }
 
+    /** The layout this feed is showing now, one of the {@code POST_LAYOUT_*} constants. */
+    public final int getPostLayout() {
+        return postLayout;
+    }
+
     public final void changePostLayout(int postLayout) {
         changePostLayout(postLayout, false);
     }

@@ -69,10 +69,20 @@ public class ViewRedditGalleryVideoFragment extends ViewVideoFragmentBase {
     }
 
     @Override
-    protected void setUpDownloadAll(@NonNull ImageView downloadAllButton) {
-        downloadAllButton.setVisibility(View.VISIBLE);
-        downloadAllButton.setOnClickListener(view -> galleryActivity().downloadAllGalleryMedia());
+    protected void showGalleryGrid() {
+        galleryActivity().showGalleryGrid();
     }
+
+    @Override
+    protected int getDownloadAllLabelRes() {
+        return R.string.action_download_all_gallery_media;
+    }
+
+    @Override
+    protected void downloadAll() {
+        galleryActivity().downloadAllGalleryMedia();
+    }
+
 
     @Override
     protected boolean isNsfw(@NonNull Bundle arguments) {

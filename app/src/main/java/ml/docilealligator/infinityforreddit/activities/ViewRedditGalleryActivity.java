@@ -30,6 +30,7 @@ import androidx.fragment.app.FragmentStatePagerAdapter;
 import androidx.lifecycle.ViewModelProvider;
 import com.google.gson.Gson;
 import ml.docilealligator.infinityforreddit.fragments.ToolbarStateFollower;
+import ml.docilealligator.infinityforreddit.customviews.GalleryGridDialog;
 import ml.docilealligator.infinityforreddit.customviews.MediaViewerGestures;
 import ml.docilealligator.infinityforreddit.font.TextSize;
 import ml.docilealligator.infinityforreddit.utils.PostComments;
@@ -345,6 +346,21 @@ public class ViewRedditGalleryActivity extends AppCompatActivity
         ((JobScheduler) getSystemService(Context.JOB_SCHEDULER_SERVICE)).schedule(jobInfo);
 
         Toast.makeText(this, R.string.download_started, Toast.LENGTH_SHORT).show();
+    }
+
+    /** Shows every item of the gallery as a grid of thumbnails; picking one opens it. */
+    public void showGalleryGrid() {
+        ArrayList<GalleryGridDialog.Item> items = new ArrayList<>(gallery.size());
+        for (Post.Gallery galleryItem : gallery) {
+            boolean isVideo = galleryItem.mediaType == Post.Gallery.TYPE_VIDEO;
+            // A video's own URL is no picture; it only has one if the post gave a preview. A gif's
+            // preview is a still, and falls back to the gif itself.
+            String thumbnail = galleryItem.feedPreviewUrl != null ? galleryItem.feedPreviewUrl
+                    : (isVideo ? null : galleryItem.url);
+            items.add(new GalleryGridDialog.Item(thumbnail, isVideo));
+        }
+        GalleryGridDialog.show(this, items, getCurrentPagePosition(),
+                index -> binding.viewPagerViewRedditGalleryActivity.setCurrentItem(index, false));
     }
 
     @Override

@@ -26,7 +26,7 @@
         android:title="@string/action_change_post_layout"
         app:showAsAction="never">
         <menu>
-            <group android:checkableBehavior="none">
+            <group android:checkableBehavior="single">
                 <item
                     android:id="@+id/action_post_layout_card_bottom"
                     android:title="@string/post_layout_card" />
