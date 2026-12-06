@@ -6,12 +6,11 @@ import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.graphics.Typeface;
 import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.appcompat.content.res.AppCompatResources;
 import androidx.fragment.app.Fragment;
-import ml.docilealligator.infinityforreddit.R;
 import ml.docilealligator.infinityforreddit.activities.BaseActivity;
 import ml.docilealligator.infinityforreddit.customviews.LandscapeExpandedRoundedBottomSheetDialogFragment;
 import ml.docilealligator.infinityforreddit.databinding.FragmentPostLayoutBottomSheetBinding;
@@ -52,7 +51,7 @@ public class PostLayoutBottomSheetFragment extends LandscapeExpandedRoundedBotto
             dismiss();
         });
 
-        // The layout in use gets the same check mark the sort type sheets give theirs.
+        // The layout in use is in bold, as it is in the menu.
         int current = activity.currentPostLayout();
         TextView selected = null;
         if (current == SharedPreferencesUtils.POST_LAYOUT_CARD) {
@@ -65,8 +64,7 @@ public class PostLayoutBottomSheetFragment extends LandscapeExpandedRoundedBotto
             selected = binding.mediaFocusedLayoutTextViewPostLayoutBottomSheetFragment;
         }
         if (selected != null) {
-            selected.setCompoundDrawablesRelativeWithIntrinsicBounds(null, null,
-                    AppCompatResources.getDrawable(activity, R.drawable.ic_check_circle_day_night_24dp), null);
+            selected.setTypeface(selected.getTypeface(), Typeface.BOLD);
         }
 
         return binding.getRoot();
