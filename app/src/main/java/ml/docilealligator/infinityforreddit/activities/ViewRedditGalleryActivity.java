@@ -194,7 +194,7 @@ public class ViewRedditGalleryActivity extends AppCompatActivity
         setupViewPager(savedInstanceState);
         // Only for a fresh open from the first item: a tap on a particular item is a choice already
         // made, and a rotation or a restore must not put the grid back over where the reader was.
-        if (savedInstanceState == null && gallery.size() > 1
+        if (savedInstanceState == null && gallery.size() >= SharedPreferencesUtils.OPEN_GALLERY_AS_GRID_MIN_ITEMS
                 && getIntent().getIntExtra(EXTRA_GALLERY_ITEM_INDEX, 0) == 0 && resumePage <= 0
                 && sharedPreferences.getBoolean(SharedPreferencesUtils.OPEN_GALLERY_AS_GRID, false)) {
             // Posted: the pager has to have built its first page before the grid goes over it.
