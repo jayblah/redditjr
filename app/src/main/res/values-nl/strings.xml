@@ -508,10 +508,6 @@ Druk om opnieuw te proberen."</string>
 Voorbeeldafbeeldingen hebben een lagere resolutie.
 Reddit-video's hebben een lagere resolutie.
 Automatisch afspelen van video is uitgeschakeld."</string>
-    <string name="settings_translation_title">"Vetaling"</string>
-    <string name="settings_translation_summary">"Vertaal deze app op POEditor. Met dank aan alle bijdragers."</string>
-    <string name="settings_credits_national_flags">"Nationale Vlaggen"</string>
-    <string name="settings_credits_national_flags_summary">"Icoon gemaakt door Freepik van www.flaticon.com"</string>
     <string name="settings_group_global">"Wereldwijd"</string>
     <string name="settings_group_other">"Overige"</string>
     <string name="settings_respect_subreddit_recommended_comment_sort_type_title">"Respecteer Subreddit Aanbevolen Sorteertype voor Reacties"</string>

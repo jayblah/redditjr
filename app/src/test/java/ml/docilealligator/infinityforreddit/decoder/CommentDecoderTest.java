@@ -196,13 +196,106 @@ public class CommentDecoderTest {
         assertArrayEquals(new String[]{"BIN", "Hi &"}, CommentDecoder.parseMarker(marker));
         assertNull(CommentDecoder.parseMarker("just a line"));
         assertNull(CommentDecoder.parseMarker("{{decoded:OTHER:x}}"));
-        assertNull(CommentDecoder.parseMarker("{{decoded:NATO:x}}"));
+        assertArrayEquals(new String[]{"NATO", "x"}, CommentDecoder.parseMarker("{{decoded:NATO:x}}"));
+    }
+
+    // --- NATO phonetic alphabet -----------------------------------------------------------------
+
+    private static String markerOf(String annotated, String label) {
+        int at = annotated.indexOf(CommentDecoder.MARKER_PREFIX + label + ":");
+        return at < 0 ? null : annotated.substring(at, annotated.indexOf("}}", at) + 2);
     }
 
     @Test
-    public void doesNotDecodeNato() {
-        String body = "kilo lima mike";
+    public void decodesNatoSpelling() {
+        String annotated = CommentDecoder.annotate("Hotel Echo Lima Lima Oscar");
+        assertArrayEquals(new String[]{"NATO", "HELLO"}, CommentDecoder.parseMarker(markerOf(annotated, "NATO")));
+    }
+
+    @Test
+    public void natoHandlesDigitsPunctuationAndSeparators() {
+        assertEquals(Arrays.asList("JOE.99_X"),
+                CommentDecoder.natoRuns("juliet, oscar + echo dot nine nine underscore x-ray"));
+        assertEquals(Arrays.asList("ABC"), CommentDecoder.natoRuns("(Alpha), Bravo! charlie."));
+    }
+
+    @Test
+    public void natoNeedsAtLeastThreeWords() {
+        String body = "alpha bravo";
         assertSame(body, CommentDecoder.annotate(body));
+    }
+
+    @Test
+    public void numberWordsAloneAreNotAMessage() {
+        // Made of NATO words, and ordinary English.
+        String body = "I have one dog, two cats and three kids";
+        assertSame(body, CommentDecoder.annotate(body));
+        String digits = "one two three four five";
+        assertSame(digits, CommentDecoder.annotate(digits));
+    }
+
+    @Test
+    public void natoRunsAreSeparatedByOtherWords() {
+        assertEquals(Arrays.asList("ABC", "XYZ"),
+                CommentDecoder.natoRuns("alpha bravo charlie and then x-ray yankee zulu"));
+    }
+
+    @Test
+    public void ordinaryTextWithAStrayNatoWordIsLeftAlone() {
+        String body = "We took the echo of the golf course to india and had a nice time";
+        assertSame(body, CommentDecoder.annotate(body));
+    }
+
+    @Test
+    public void natoAndBinaryInOneBodyEachGetACard() {
+        String annotated = CommentDecoder.annotate("kilo lima mike\n\n01001000 01101001");
+        assertEquals("KLM", CommentDecoder.parseMarker(markerOf(annotated, "NATO"))[1]);
+        assertEquals("Hi", CommentDecoder.parseMarker(markerOf(annotated, "BIN"))[1]);
+    }
+
+    @Test
+    public void theSameTextIsNotShownTwiceAcrossDecoders() {
+        // "HELLO" as NATO and as base64 in one body: one card, whichever was found first.
+        String annotated = CommentDecoder.annotate("Hotel Echo Lima Lima Oscar\n\n" + b64("HELLO HELLO HELLO"));
+        assertEquals(1, count(annotated, "{{decoded:NATO:HELLO}}"));
+    }
+
+    // --- which decoders are on ------------------------------------------------------------------
+
+    @Test
+    public void eachSettingTurnsOnlyItsOwnDecoders() {
+        String body = "kilo lima mike\n\n01001000 01101001";
+        String natoOnly = CommentDecoder.annotate(body, new CommentDecoder.Options(false, true));
+        assertTrue(natoOnly.contains("{{decoded:NATO:"));
+        assertFalse(natoOnly.contains("{{decoded:BIN:"));
+
+        String binaryOnly = CommentDecoder.annotate(body, new CommentDecoder.Options(true, false));
+        assertTrue(binaryOnly.contains("{{decoded:BIN:"));
+        assertFalse(binaryOnly.contains("{{decoded:NATO:"));
+    }
+
+    @Test
+    public void base64IsOnTheBinarySettingNotTheNatoOne() {
+        String body = SAMPLE_B64;
+        assertSame(body, CommentDecoder.annotate(body, new CommentDecoder.Options(false, true)));
+        assertTrue(CommentDecoder.annotate(body, new CommentDecoder.Options(true, false))
+                .contains("{{decoded:B64:"));
+    }
+
+    @Test
+    public void resultsAreCachedPerSettingNotJustPerBody() {
+        String body = "kilo lima mike";
+        assertSame(body, CommentDecoder.annotate(body, new CommentDecoder.Options(true, false)));
+        assertTrue(CommentDecoder.annotate(body, new CommentDecoder.Options(true, true)).contains("{{decoded:NATO:"));
+        assertSame(body, CommentDecoder.annotate(body, new CommentDecoder.Options(true, false)));
+    }
+
+    @Test
+    public void nothingIsDecodedOutsideNsfwOrWithBothOff() {
+        String body = "kilo lima mike";
+        assertSame(body, CommentDecoder.annotateIfEnabled(body, false, CommentDecoder.Options.ALL));
+        assertSame(body, CommentDecoder.annotateIfEnabled(body, true, new CommentDecoder.Options(false, false)));
+        assertTrue(CommentDecoder.annotateIfEnabled(body, true, CommentDecoder.Options.ALL).contains("{{decoded:NATO:"));
     }
 
     @Test

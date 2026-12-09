@@ -1,5 +1,7 @@
 package ml.docilealligator.infinityforreddit.decoder;
 
+import android.content.SharedPreferences;
+import androidx.annotation.Nullable;
 import java.io.UnsupportedEncodingException;
 import java.net.URLDecoder;
 import java.net.URLEncoder;
@@ -9,25 +11,36 @@ import java.nio.charset.CodingErrorAction;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.EnumSet;
+import java.util.HashMap;
 import java.util.HashSet;
+import java.util.Iterator;
 import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Locale;
 import java.util.Set;
+import java.util.function.Function;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import ml.docilealligator.infinityforreddit.utils.SharedPreferencesUtils;
 
 /**
- * Finds 8-bit binary and base64 in comment and post Markdown and appends the decoded text, as a
- * marker line DecoderBlockParser turns into a card, below the paragraph it appears in.
+ * Finds 8-bit binary, base64 and NATO phonetic spelling in comment and post Markdown and appends
+ * the decoded text, as a marker line DecoderBlockParser turns into a card, below the paragraph it
+ * appears in.
  *
- * <p>Each decoder is a pure function, string in and decoded string or null out. The rules for
- * which results get a card are in {@link #annotateUncached}.
+ * <p>Each decoder is a pure function, string in and decoded string or null out, and is one entry
+ * of {@link Kind}: what it looks for, which setting turns it on, and how many cards it may add.
+ * The rules for which results get a card are in {@link #annotateUncached} and apply to all of them
+ * alike, so a decoder is added by adding an entry, not another copy of the loop.
  */
 public final class CommentDecoder {
     static final String MARKER_PREFIX = "{{decoded:";
-    private static final Pattern MARKER = Pattern.compile("^\\{\\{decoded:(BIN|B64):([^}]*)\\}\\}$");
+    // Built from the labels, so a new decoder is recognised without a second list to keep in step.
+    private static final Pattern MARKER = Pattern.compile(
+            "^\\{\\{decoded:(" + Kind.labelAlternation() + "):([^}]*)\\}\\}$");
 
     private static final String[] SOCIAL_SITES = {
             "instagram.com",
@@ -42,11 +55,35 @@ public final class CommentDecoder {
 
     private static final Pattern WHITESPACE = Pattern.compile("\\s");
     private static final Pattern PARAGRAPH_BREAK = Pattern.compile("\\n[ \\t]*\\n");
-    private static final Pattern BINARY = Pattern.compile("\\b(?:[01]{8}\\s*){2,}\\b");
+    private static final Pattern BINARY_PATTERN = Pattern.compile("\\b(?:[01]{8}\\s*){2,}\\b");
+    // What separates the words of NATO spelling, and the punctuation a word can have stuck to it.
+    private static final Pattern NATO_SEPARATOR = Pattern.compile("[\\s,+/]+");
+    private static final Pattern NATO_EDGE_PUNCTUATION = Pattern.compile("^[\"'(\\[]+|[.!?:;\"')\\]]+$");
+    // A run needs this many words, and at least this many of them letters. Words alone are not
+    // enough: "one dog, two cats, three kids" is made of NATO digit words and is not a message.
+    private static final int NATO_MIN_WORDS = 3;
+    private static final int NATO_MIN_LETTERS = 2;
+    private static final Map<String, String> NATO_ALPHABET = new HashMap<>();
+
+    static {
+        String[][] entries = {
+                {"alpha", "A"}, {"alfa", "A"}, {"bravo", "B"}, {"charlie", "C"}, {"delta", "D"},
+                {"echo", "E"}, {"foxtrot", "F"}, {"golf", "G"}, {"hotel", "H"}, {"india", "I"},
+                {"juliet", "J"}, {"juliett", "J"}, {"kilo", "K"}, {"lima", "L"}, {"mike", "M"},
+                {"november", "N"}, {"oscar", "O"}, {"papa", "P"}, {"quebec", "Q"}, {"romeo", "R"},
+                {"sierra", "S"}, {"tango", "T"}, {"uniform", "U"}, {"victor", "V"},
+                {"whiskey", "W"}, {"xray", "X"}, {"x-ray", "X"}, {"yankee", "Y"}, {"zulu", "Z"},
+                {"zero", "0"}, {"one", "1"}, {"two", "2"}, {"three", "3"}, {"four", "4"},
+                {"five", "5"}, {"six", "6"}, {"seven", "7"}, {"eight", "8"}, {"nine", "9"},
+                {"space", " "}, {"dot", "."}, {"period", "."}, {"underscore", "_"},
+                {"dash", "-"}, {"hyphen", "-"}, {".", "."}, {"_", "_"}, {"-", "-"},
+        };
+        for (String[] entry : entries) NATO_ALPHABET.put(entry[0], entry[1]);
+    }
     // Sixteen or more base64 characters in groups of four, with the padding that closes it, not
     // part of a longer run of them: the lookbehind and lookahead are what keep it off the middle
     // of a URL or an ID.
-    private static final Pattern BASE64 = Pattern.compile(
+    private static final Pattern BASE64_PATTERN = Pattern.compile(
             "(?<![A-Za-z0-9+/=])(?:[A-Za-z0-9+/]{4}){4,}"
                     + "(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?(?![A-Za-z0-9+/=])");
 
@@ -78,28 +115,119 @@ public final class CommentDecoder {
             });
 
     /**
-     * Returns the Markdown with decoded blocks added, or the same string if nothing decoded.
+     * Which decoders are on: the two settings, "Decode binary and base64" and "Decode NATO phonetic
+     * alphabet". Read once where a screen is built and handed in, so a screen asks the settings
+     * once, not once per comment.
+     */
+    public static final class Options {
+        /** Everything on. */
+        public static final Options ALL = new Options(true, true);
+
+        final boolean binaryAndBase64;
+        final boolean natoPhonetic;
+
+        public Options(boolean binaryAndBase64, boolean natoPhonetic) {
+            this.binaryAndBase64 = binaryAndBase64;
+            this.natoPhonetic = natoPhonetic;
+        }
+
+        /** The two settings as they stand now. Both are on until switched off. */
+        public static Options fromPreferences(SharedPreferences preferences) {
+            return new Options(
+                    preferences.getBoolean(SharedPreferencesUtils.DECODE_NATO_BINARY, true),
+                    preferences.getBoolean(SharedPreferencesUtils.DECODE_NATO_PHONETIC, true));
+        }
+
+        boolean allows(Kind kind) {
+            return kind.usesBinarySetting ? binaryAndBase64 : natoPhonetic;
+        }
+
+        // Part of the cache key: the same body decodes differently under different settings.
+        private char cacheTag() {
+            return (char) ('a' + (binaryAndBase64 ? 1 : 0) + (natoPhonetic ? 2 : 0));
+        }
+    }
+
+    /**
+     * The decoders, in the order they are tried in each paragraph. What they have in common, and so
+     * is written once in {@link #annotateUncached}: they turn one paragraph into candidate texts, the
+     * card label says which one it was, and a decoder may be a fallback for another.
+     */
+    enum Kind {
+        BINARY("BIN", true, Integer.MAX_VALUE, null,
+                paragraph -> matches(BINARY_PATTERN, paragraph, CommentDecoder::binaryToText)),
+        // Only when binary found nothing in the paragraph, and then one card at most.
+        BASE64("B64", true, 1, BINARY,
+                paragraph -> matches(BASE64_PATTERN, paragraph, CommentDecoder::base64ToText)),
+        // Independent of the other two: spelling out a name is not a fallback for anything.
+        NATO("NATO", false, Integer.MAX_VALUE, null, CommentDecoder::natoRuns);
+
+        final String label;
+        // Which of the two settings turns this one on: binary and base64 share one.
+        final boolean usesBinarySetting;
+        final int maxCards;
+        @Nullable
+        final Kind fallbackFor;
+        final Function<String, Iterable<String>> candidates;
+
+        Kind(String label, boolean usesBinarySetting, int maxCards, @Nullable Kind fallbackFor,
+             Function<String, Iterable<String>> candidates) {
+            this.label = label;
+            this.usesBinarySetting = usesBinarySetting;
+            this.maxCards = maxCards;
+            this.fallbackFor = fallbackFor;
+            this.candidates = candidates;
+        }
+
+        static String labelAlternation() {
+            StringBuilder labels = new StringBuilder();
+            for (Kind kind : values()) {
+                if (labels.length() > 0) labels.append('|');
+                labels.append(kind.label);
+            }
+            return labels.toString();
+        }
+    }
+
+    /**
+     * The Markdown with decoded blocks added for every decoder, or the same string if nothing
+     * decoded.
      */
     public static String annotate(String markdown) {
+        return annotate(markdown, Options.ALL);
+    }
+
+    public static String annotate(String markdown, Options options) {
         if (markdown == null) return null;
-        String cached = CACHE.get(markdown);
+        String key = options.cacheTag() + markdown;
+        String cached = CACHE.get(key);
         if (cached != null) return cached;
-        String result = annotateUncached(markdown);
-        CACHE.put(markdown, result);
+        String result = annotateUncached(markdown, options);
+        CACHE.put(key, result);
         return result;
+    }
+
+    /**
+     * What a post or comment screen shows for {@code markdown}: decoded only under an NSFW post
+     * (which Reddit marks for every post in an NSFW community) and only if a decoder is on.
+     */
+    public static String annotateIfEnabled(String markdown, boolean nsfw, Options options) {
+        return nsfw && (options.binaryAndBase64 || options.natoPhonetic)
+                ? annotate(markdown, options) : markdown;
     }
 
     /**
      * The rules for what gets a card:
      * <ul>
-     * <li>Per paragraph, binary first, and base64 only if binary rendered nothing. Several binary
-     * matches in one paragraph each get a card; base64 gets at most one.
+     * <li>Per paragraph, each decoder that is on is tried in the order of {@link Kind}, and adds at
+     * most its {@code maxCards}. One that is a fallback for another is skipped when that one
+     * rendered something: base64 only if binary found nothing.
      * <li>Per comment, a decoded text that has already been shown is not shown again, whichever
      * decoder or paragraph it came from: one set of what was shown, keyed on the text alone, for the
      * whole body.
      * </ul>
      */
-    private static String annotateUncached(String markdown) {
+    private static String annotateUncached(String markdown, Options options) {
         String[] paragraphs = PARAGRAPH_BREAK.split(markdown, -1);
         Set<String> seen = new HashSet<>();
         StringBuilder out = new StringBuilder(markdown.length());
@@ -110,23 +238,90 @@ public final class CommentDecoder {
             if (i > 0) out.append("\n\n");
             out.append(paragraph);
 
-            boolean rendered = false;
-            Matcher binary = BINARY.matcher(paragraph);
-            while (binary.find()) {
-                rendered |= insertDecoded("BIN", binaryToText(binary.group()), out, seen);
-            }
-            if (!rendered) {
-                Matcher base64 = BASE64.matcher(paragraph);
-                while (base64.find()) {
-                    if (insertDecoded("B64", base64ToText(base64.group()), out, seen)) {
-                        rendered = true;
-                        break;
-                    }
+            Set<Kind> rendered = EnumSet.noneOf(Kind.class);
+            for (Kind kind : Kind.values()) {
+                if (!options.allows(kind) || (kind.fallbackFor != null && rendered.contains(kind.fallbackFor))) {
+                    continue;
                 }
+                int cards = 0;
+                // Explicit, so that the next candidate is not decoded once the last card is added.
+                Iterator<String> candidates = kind.candidates.apply(paragraph).iterator();
+                while (cards < kind.maxCards && candidates.hasNext()) {
+                    if (insertDecoded(kind.label, candidates.next(), out, seen)) cards++;
+                }
+                if (cards > 0) rendered.add(kind);
             }
-            changed |= rendered;
+            changed |= !rendered.isEmpty();
         }
         return changed ? out.toString() : markdown;
+    }
+
+    /** Every match of {@code pattern} in {@code text}, decoded by {@code decode}, found as asked for. */
+    private static Iterable<String> matches(Pattern pattern, String text, Function<String, String> decode) {
+        return () -> new Iterator<String>() {
+            private final Matcher matcher = pattern.matcher(text);
+            private boolean ready = false;
+            private boolean more = false;
+
+            @Override
+            public boolean hasNext() {
+                if (!ready) {
+                    more = matcher.find();
+                    ready = true;
+                }
+                return more;
+            }
+
+            @Override
+            public String next() {
+                if (!hasNext()) throw new java.util.NoSuchElementException();
+                ready = false;
+                return decode.apply(matcher.group());
+            }
+        };
+    }
+
+    /**
+     * The messages spelled out in NATO words in {@code paragraph}: each unbroken run of them that is
+     * long enough and has enough letters in it to be one. A paragraph can hold several, with other
+     * words between.
+     */
+    static List<String> natoRuns(String paragraph) {
+        List<String> runs = new ArrayList<>();
+        StringBuilder run = new StringBuilder();
+        int words = 0;
+        int letters = 0;
+        for (String token : NATO_SEPARATOR.split(paragraph.toLowerCase(Locale.ROOT))) {
+            String decoded = natoWord(token);
+            if (decoded != null) {
+                run.append(decoded);
+                words++;
+                if (Character.isLetter(decoded.charAt(0))) letters++;
+                continue;
+            }
+            addNatoRun(runs, run, words, letters);
+            run.setLength(0);
+            words = 0;
+            letters = 0;
+        }
+        addNatoRun(runs, run, words, letters);
+        return runs;
+    }
+
+    private static void addNatoRun(List<String> runs, StringBuilder run, int words, int letters) {
+        if (words >= NATO_MIN_WORDS && letters >= NATO_MIN_LETTERS) {
+            runs.add(run.toString());
+        }
+    }
+
+    // The character a word stands for, or null for any other word. Punctuation stuck to the edge of
+    // a word ("Alpha," "(bravo)") is not part of it, unless the word is nothing but that.
+    @Nullable
+    private static String natoWord(String token) {
+        String word = NATO_ALPHABET.get(token);
+        if (word != null) return word;
+        String stripped = NATO_EDGE_PUNCTUATION.matcher(token).replaceAll("");
+        return stripped.isEmpty() ? null : NATO_ALPHABET.get(stripped);
     }
 
     static String binaryToText(String bits) {

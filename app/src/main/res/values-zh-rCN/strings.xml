@@ -512,10 +512,6 @@
 预览图片分辨率较低。
 Reddit 视频分辨率较低。
 禁用视频自动播放。"</string>
-    <string name="settings_translation_title">"翻译"</string>
-    <string name="settings_translation_summary">"在 POEditor 上翻译此应用。感谢所有贡献者！"</string>
-    <string name="settings_credits_national_flags">"国旗"</string>
-    <string name="settings_credits_national_flags_summary">"图标由来自 www.flaticon.com 的 Freepik 制作"</string>
     <string name="settings_group_global">"全球"</string>
     <string name="settings_group_other">"其他"</string>
     <string name="settings_respect_subreddit_recommended_comment_sort_type_title">"首选版块推荐的评论排序类型"</string>

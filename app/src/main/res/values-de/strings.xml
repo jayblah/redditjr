@@ -512,10 +512,6 @@ Tippen für Neuversuch."</string>
 Vorschaubilder haben eine geringere Auflösung.
 Reddit-Videos haben eine geringere Auflösung.
 Automatisches Abspielen von Videos ist deaktiviert."</string>
-    <string name="settings_translation_title">"Übersetzung"</string>
-    <string name="settings_translation_summary">"Übersetze diese App auf POEditor. Danke an alle Beitragenden."</string>
-    <string name="settings_credits_national_flags">"Nationalflaggen"</string>
-    <string name="settings_credits_national_flags_summary">"Symbol erstellt von Freepik von www.flaticon.com"</string>
     <string name="settings_group_global">"Global"</string>
     <string name="settings_group_other">"Sonstiges"</string>
     <string name="settings_respect_subreddit_recommended_comment_sort_type_title">"Vom Subreddit vorgeschlagenen Kommentar Sortier-Typ respektieren"</string>

@@ -512,10 +512,6 @@ Toca para reintentar."</string>
 La vista previa de imágenes tienen una resolución más baja.
 Los videos de Reddit tienen una resolución más baja.
 La reproducción automática de video está deshabilitada."</string>
-    <string name="settings_translation_title">"Traducción"</string>
-    <string name="settings_translation_summary">"Traduzca esta app en POEditor. Gracias a todos los contribuyentes."</string>
-    <string name="settings_credits_national_flags">"Banderas nacionales"</string>
-    <string name="settings_credits_national_flags_summary">"Ícono hecho por Freepik desde www.flaticon.com"</string>
     <string name="settings_group_global">"Mundial"</string>
     <string name="settings_group_other">"Otro"</string>
     <string name="settings_respect_subreddit_recommended_comment_sort_type_title">"Respetar el orden de comentarios recomendado por el subreddit"</string>

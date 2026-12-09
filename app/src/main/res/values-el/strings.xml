@@ -505,10 +505,6 @@
 Οι προεπισκοπήσεις εικόνες θα είναι σε χαμηλότερη ανάλυση.
 Τα βίντεο στο Reddit θα είναι σε χαμηλότερη ανάλυση.
 Η αυτόματη αναπαραγωγή βίντεο είναι ανενεργή."</string>
-    <string name="settings_translation_title">"Μετάφραση"</string>
-    <string name="settings_translation_summary">"Μετάφρασε την εφαρμογή στο POEditor. Ευχαριστώ όλους τους συνεισφέροντες"</string>
-    <string name="settings_credits_national_flags">"Εθνικές Σημαίες"</string>
-    <string name="settings_credits_national_flags_summary">"Εικονίδιο έγινε από τον Freepik από www.flaticon.com"</string>
     <string name="settings_group_global">"Παγκόσμια"</string>
     <string name="settings_group_other">"Άλλο"</string>
     <string name="settings_respect_subreddit_recommended_comment_sort_type_title">"Σεβασμός του Προτεινόμενου Τύπου Ταξινόμησης Σχολίων του Subreddit"</string>

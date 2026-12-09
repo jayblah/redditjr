@@ -507,10 +507,6 @@
 पूर्वावलोकित चित्र की कमतर स्पष्टता।
 रैडिट वीडियोज की कमतर स्पष्टता।
 वीडियो स्वचालन बंद।"</string>
-    <string name="settings_translation_title">"अनुवाद "</string>
-    <string name="settings_translation_summary">"इस एप को POEditor पर अनुवाद कीजिए। सभी योगदानों के लिए धन्यवाद। "</string>
-    <string name="settings_credits_national_flags">"राष्ट्रीय ध्वज "</string>
-    <string name="settings_credits_national_flags_summary">"आइकन www.flaticon.com से Freepik द्वारा बनाया गया है। "</string>
     <string name="settings_group_global">"ग्लोबल"</string>
     <string name="settings_group_other">"अन्य"</string>
     <string name="settings_respect_subreddit_recommended_comment_sort_type_title">"सबरैडिट द्वारा संस्तुतित टिप्पणी क्रम प्रकार बनाए रखें "</string>

@@ -2,6 +2,14 @@
 
 ---
 
+9.1.0 / 2026-12-08
+============
+**Added**
+* Settings > Posts and Comments > Comments > Decode NATO phonetic alphabet. Like the binary and base64 decoder, it shows the decoded text with Copy and search buttons under comments and posts in NSFW communities, here for a message spelled in NATO words, such as Hotel Echo Lima Lima Oscar giving HELLO. It needs a run of at least three NATO words with at least two letters among them, so "one dog, two cats, three kids" is left alone. On by default, and separate from Decode binary and base64. Both decoders now share one code path
+
+**Removed**
+* The Translation row in Settings > About, its screen and contributor list, the country flags it used, and the National Flags credit. Nothing on the other end of that link belonged to this app. The translated strings themselves are still there
+
 9.0.2 / 2026-12-08
 ============
 **Changed**
