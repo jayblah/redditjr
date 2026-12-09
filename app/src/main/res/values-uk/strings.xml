@@ -512,10 +512,6 @@
 Попередній перегляд зображень має низьку роздільність.
 Відеозаписи Reddit мають низьку роздільність.
 Вимкнено самовідтворення відеозаписів."</string>
-    <string name="settings_translation_title">"Переклад"</string>
-    <string name="settings_translation_summary">"Цей застосунок перекладається в POEditor. Дякую всім співрозробникам."</string>
-    <string name="settings_credits_national_flags">"Міжнародні прапори"</string>
-    <string name="settings_credits_national_flags_summary">"Автор значка Freepik із www.flaticon.com"</string>
     <string name="settings_group_global">"Глобальний"</string>
     <string name="settings_group_other">"Інше"</string>
     <string name="settings_respect_subreddit_recommended_comment_sort_type_title">"Поважати тип сортування рекомендованих коментарів сабредиту"</string>

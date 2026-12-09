@@ -454,6 +454,8 @@
     <string name="decoder_simpcity_titles">TITLE</string>
     <string name="decoder_simpcity_all">ALL</string>
     <string name="decoder_social_search">SOCIALS</string>
+    <string name="settings_decode_nato_phonetic_title">Decode NATO phonetic alphabet</string>
+    <string name="settings_decode_nato_phonetic_summary">Show the decoded text, with Copy and search buttons, under comments and posts in NSFW communities that spell something out in NATO words, such as Alpha Bravo Charlie</string>
     <string name="settings_decode_nato_binary_title">Decode binary and base64</string>
     <string name="settings_decode_nato_binary_summary">Show the decoded text, with Copy and search buttons, under comments and posts in NSFW communities that contain 8-bit binary or base64</string>
     <string name="settings_collapse_automod_and_stickied_title">Collapse AutoModerator and stickied comments</string>
@@ -595,10 +597,6 @@
     <string name="settings_post_compact_layout_toolbar_hidden_by_default_title">Hide Toolbar by Default</string>
     <string name="settings_data_saving_mode">Data Saving Mode</string>
     <string name="settings_data_saving_mode_info_summary">In data saving mode:\nPreview images are in lower resolution.\nReddit and Redgifs videos are in lower resolution.\nVideo autoplay is disabled.</string>
-    <string name="settings_translation_title">Translation</string>
-    <string name="settings_translation_summary">Translate this app on POEditor. Thanks to all contributors.</string>
-    <string name="settings_credits_national_flags">National Flags</string>
-    <string name="settings_credits_national_flags_summary">Icon made by Freepik from www.flaticon.com</string>
     <string name="settings_group_global">Global</string>
     <string name="settings_group_account_appearance">Appearance</string>
     <string name="settings_group_account_posts">Posts and Comments</string>

@@ -512,10 +512,6 @@
 Náhledové obrázky mají nižší rozlišení.
 Reddit videa mají nižší rozlišení.
 Automatické přehrávání videí je zakázáno."</string>
-    <string name="settings_translation_title">"Překlad"</string>
-    <string name="settings_translation_summary">"Přeložit tuto aplikaci na POEditoru. Děkujeme všem přispěvatelům."</string>
-    <string name="settings_credits_national_flags">"Národní vlajky"</string>
-    <string name="settings_credits_national_flags_summary">"Ikonu vytvořil Freepik z www.flaticon.com"</string>
     <string name="settings_group_global">"Globální"</string>
     <string name="settings_group_other">"Ostatní"</string>
     <string name="settings_respect_subreddit_recommended_comment_sort_type_title">"Respektovat doporučené řazení komentářů subredditu"</string>

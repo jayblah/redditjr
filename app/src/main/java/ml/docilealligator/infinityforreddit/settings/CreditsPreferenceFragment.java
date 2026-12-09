@@ -27,7 +27,6 @@ public class CreditsPreferenceFragment extends ThemedPreferenceFragmentCompat {
         Preference thumbtackIconPreference = findPreference(SharedPreferencesUtils.THUMBTACK_ICON_KEY);
         Preference bestRocketIconPreference = findPreference(SharedPreferencesUtils.BEST_ROCKET_ICON_KEY);
         Preference materialIconsPreference = findPreference(SharedPreferencesUtils.MATERIAL_ICONS_KEY);
-        Preference nationalFlagsPreference = findPreference(SharedPreferencesUtils.NATIONAL_FLAGS);
         Preference ufoAndCowPreference = findPreference(SharedPreferencesUtils.UFO_CAPTURING_ANIMATION);
         Preference loveAnimationPreference = findPreference(SharedPreferencesUtils.LOVE_ANIMATION);
         Preference lockScreenPreference = findPreference(SharedPreferencesUtils.LOCK_SCREEN_ANIMATION);
@@ -90,15 +89,6 @@ public class CreditsPreferenceFragment extends ThemedPreferenceFragmentCompat {
             materialIconsPreference.setOnPreferenceClickListener(preference -> {
                 Intent intent = new Intent(mActivity, LinkResolverActivity.class);
                 intent.setData(Uri.parse("https://material.io/resources/icons/"));
-                startActivity(intent);
-                return true;
-            });
-        }
-
-        if (nationalFlagsPreference != null) {
-            nationalFlagsPreference.setOnPreferenceClickListener(preference -> {
-                Intent intent = new Intent(mActivity, LinkResolverActivity.class);
-                intent.setData(Uri.parse("https://www.flaticon.com/packs/countrys-flags"));
                 startActivity(intent);
                 return true;
             });

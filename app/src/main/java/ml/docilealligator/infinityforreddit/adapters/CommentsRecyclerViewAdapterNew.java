@@ -129,12 +129,11 @@ public class CommentsRecyclerViewAdapterNew extends ListAdapter<Comment, Recycle
     @Nullable
     private final String mSingleCommentId;
     private final boolean mVoteButtonsOnTheRight;
-    private final boolean mDecodeNatoBinary;
+    private final ml.docilealligator.infinityforreddit.decoder.CommentDecoder.Options mDecoderOptions;
 
     private String decodeIfEnabled(String markdown) {
-        // Only under NSFW posts, which Reddit marks for every post in an NSFW community.
-        boolean nsfw = mPost != null && mPost.isNSFW();
-        return mDecodeNatoBinary && nsfw ? ml.docilealligator.infinityforreddit.decoder.CommentDecoder.annotate(markdown) : markdown;
+        return ml.docilealligator.infinityforreddit.decoder.CommentDecoder.annotateIfEnabled(
+                markdown, mPost != null && mPost.isNSFW(), mDecoderOptions);
     }
     private final boolean mShowElapsedTime;
     private final String mTimeFormatPattern;
@@ -380,7 +379,7 @@ public class CommentsRecyclerViewAdapterNew extends ListAdapter<Comment, Recycle
         mSingleCommentId = singleCommentId;
 
         mVoteButtonsOnTheRight = sharedPreferences.getBoolean(SharedPreferencesUtils.VOTE_BUTTONS_ON_THE_RIGHT_KEY, false);
-        mDecodeNatoBinary = sharedPreferences.getBoolean(SharedPreferencesUtils.DECODE_NATO_BINARY, true);
+        mDecoderOptions = ml.docilealligator.infinityforreddit.decoder.CommentDecoder.Options.fromPreferences(sharedPreferences);
         mShowElapsedTime = sharedPreferences.getBoolean(SharedPreferencesUtils.SHOW_ELAPSED_TIME_KEY, false);
         mTimeFormatPattern = java.util.Objects.requireNonNull(sharedPreferences.getString(SharedPreferencesUtils.TIME_FORMAT_KEY, SharedPreferencesUtils.TIME_FORMAT_DEFAULT_VALUE));
         mCommentToolbarHidden = sharedPreferences.getBoolean(SharedPreferencesUtils.COMMENT_TOOLBAR_HIDDEN, true);

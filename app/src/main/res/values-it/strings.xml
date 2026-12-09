@@ -513,10 +513,6 @@ Tocca per riprovare."</string>
 Le immagini di anteprima sono in minore risoluzione.
 I video di Reddit sono in minore risoluzione.
 La riproduzione automatica video è disabilitata."</string>
-    <string name="settings_translation_title">"Traduzione"</string>
-    <string name="settings_translation_summary">"Traduci questa app in POEditor. Grazie a tutti i contributori."</string>
-    <string name="settings_credits_national_flags">"Bandiere nazionali"</string>
-    <string name="settings_credits_national_flags_summary">"Icone create da Freepik su www.flaticon.com"</string>
     <string name="settings_group_global">"Globale"</string>
     <string name="settings_group_other">"Altro"</string>
     <string name="settings_respect_subreddit_recommended_comment_sort_type_title">"Rispetta ordinamento dei commenti consigliato dal sub"</string>

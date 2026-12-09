@@ -109,7 +109,6 @@ import ml.docilealligator.infinityforreddit.settings.PostDetailsPreferenceFragme
 import ml.docilealligator.infinityforreddit.settings.PostHistoryFragment;
 import ml.docilealligator.infinityforreddit.settings.SecurityPreferenceFragment;
 import ml.docilealligator.infinityforreddit.settings.ThemePreferenceFragment;
-import ml.docilealligator.infinityforreddit.settings.TranslationFragment;
 import ml.docilealligator.infinityforreddit.settings.VideoPreferenceFragment;
 import ml.docilealligator.infinityforreddit.worker.PullNotificationWorker;
 
@@ -264,7 +263,6 @@ public interface AppComponent {
 
     void inject(NsfwAndSpoilerFragment nsfwAndSpoilerFragment);
 
-    void inject(TranslationFragment translationFragment);
 
     void inject(FetchRandomSubredditActivity fetchRandomSubredditActivity);
 

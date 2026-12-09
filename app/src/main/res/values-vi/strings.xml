@@ -505,10 +505,6 @@ Nhấn để thử lại."</string>
 Các hình ảnh xem trước có độ phân giải thấp hơn.
 Các video của Reddit có độ phân giải thấp hơn.
 Tự động phát video bị tắt."</string>
-    <string name="settings_translation_title">"Phiên dịch"</string>
-    <string name="settings_translation_summary">"Phiên dịch ứng dụng này trên POEditor. Cảm ơn tất cả người đóng góp."</string>
-    <string name="settings_credits_national_flags">"Cờ quốc gia"</string>
-    <string name="settings_credits_national_flags_summary">"Biểu tượng được tạo bởi Freepik từ www.flaticon.com"</string>
     <string name="settings_group_global">"Toàn cầu"</string>
     <string name="settings_group_other">"Khác"</string>
     <string name="settings_respect_subreddit_recommended_comment_sort_type_title">"Tôn trọng loại sắp xếp bình luận được subreddit khuyên dùng"</string>

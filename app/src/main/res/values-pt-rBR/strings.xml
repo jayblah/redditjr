@@ -513,10 +513,6 @@ Toque para tentar de novo."</string>
 A prévia de imagens fica em menor resolução.
 Os vídeos do Reddit ficam em menor resolução.
 A reprodução automática de vídeos fica desativada."</string>
-    <string name="settings_translation_title">"Tradução"</string>
-    <string name="settings_translation_summary">"Traduza o aplicativo em POEditor. Obrigado a todos os contribuíntes."</string>
-    <string name="settings_credits_national_flags">"Bandeiras nacionais"</string>
-    <string name="settings_credits_national_flags_summary">"Ícone feito por Freepik - www.flaticon.com"</string>
     <string name="settings_group_global">"Global"</string>
     <string name="settings_group_other">"Outros"</string>
     <string name="settings_respect_subreddit_recommended_comment_sort_type_title">"Respeitar modo de ordenação de comentário recomendado pelo subreddit"</string>

@@ -504,10 +504,6 @@
 Előnézeti képek alacsonyabb felbontásban lesznek.
 Reddit videók alacsonyabb felbontásban lesznek.
 Videó autómatikus lejátszása le van tiltva."</string>
-    <string name="settings_translation_title">"Fordítás"</string>
-    <string name="settings_translation_summary">"Az app fordítása POEditor-on történik. Köszönjük minden hozzájárulónak."</string>
-    <string name="settings_credits_national_flags">"Nemzeti zászlók"</string>
-    <string name="settings_credits_national_flags_summary">"Az ikont a Freepik készítette innen: www.flaticon.com"</string>
     <string name="settings_group_global">"Globális"</string>
     <string name="settings_group_other">"Egyéb"</string>
     <string name="settings_respect_subreddit_recommended_comment_sort_type_title">"Hagyd meg az ajánlott subreddit rendezési típust"</string>

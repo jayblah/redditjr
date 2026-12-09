@@ -86,6 +86,12 @@
 
     <ml.docilealligator.infinityforreddit.customviews.preference.ThemedSwitchPreference
         app:defaultValue="true"
+        app:key="decode_nato_phonetic"
+        app:title="@string/settings_decode_nato_phonetic_title"
+        app:summary="@string/settings_decode_nato_phonetic_summary" />
+
+    <ml.docilealligator.infinityforreddit.customviews.preference.ThemedSwitchPreference
+        app:defaultValue="true"
         app:key="collapse_automod_and_stickied_comments"
         app:title="@string/settings_collapse_automod_and_stickied_title"
         app:summary="@string/settings_collapse_automod_and_stickied_summary" />

@@ -512,10 +512,6 @@ Apasă pentru reîncărcare."</string>
 Imaginile de previzualizare au o rezoluție mai mică.
 Videoclipurile Reddit au o rezoluție mai mică.
 Redarea automată a videoclipurilor este dezactivată."</string>
-    <string name="settings_translation_title">"Traducere"</string>
-    <string name="settings_translation_summary">"Tradu această aplicație pe POEditor. Mulțumiri tuturor contribuitorilor."</string>
-    <string name="settings_credits_national_flags">"Steaguri Naționale"</string>
-    <string name="settings_credits_national_flags_summary">"Pictogramă realizată de Freepik din www.flaticon.com"</string>
     <string name="settings_group_global">"Global"</string>
     <string name="settings_group_other">"Altele"</string>
     <string name="settings_respect_subreddit_recommended_comment_sort_type_title">"Respectă Tipul Recomandat de Subreddit pentru Sortarea Comentariilor"</string>

@@ -512,10 +512,6 @@ Toque para tentar novamente."</string>
 Pré-visualização de imagens em baixa resolução.
 Vídeos do Reddit em baixa resolução.
 Reprodução automática de vídeos desativada."</string>
-    <string name="settings_translation_title">"Tradução"</string>
-    <string name="settings_translation_summary">"Traduzir esta aplicação no POEditor. Obrigado a todos os colaboradores."</string>
-    <string name="settings_credits_national_flags">"Bandeiras Nacionais"</string>
-    <string name="settings_credits_national_flags_summary">"Ícone criado por Freepik da www.flaticon.com"</string>
     <string name="settings_group_global">"Global"</string>
     <string name="settings_group_other">"Outros"</string>
     <string name="settings_respect_subreddit_recommended_comment_sort_type_title">"Respeitar Tipo de Ordenação de Comentários Recomendada pela Comunidade"</string>

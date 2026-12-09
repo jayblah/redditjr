@@ -511,10 +511,6 @@
 Просмотр изображений – уменьшенное разрешение.
 Видео Reddit – уменьшенное разрешение.
 Автовоспроизведение видео отключено."</string>
-    <string name="settings_translation_title">"Перевод"</string>
-    <string name="settings_translation_summary">"Переводи это приложение на POEditor. Благодарю всех за твой вклад."</string>
-    <string name="settings_credits_national_flags">"Национальные флаги"</string>
-    <string name="settings_credits_national_flags_summary">"Значок создан Freepik из www.flaticon.com"</string>
     <string name="settings_group_global">"Глобальный"</string>
     <string name="settings_group_other">"Другое"</string>
     <string name="settings_respect_subreddit_recommended_comment_sort_type_title">"Учитывать рекомендуемый тип сортировки сабреддита"</string>

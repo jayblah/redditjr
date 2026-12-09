@@ -128,7 +128,7 @@ object AccountScopedKeys {
         "language", "use_old_reddit_domain", "shared_link_domain", "shared_link_custom_domain",
         "main_page_back_button_action", "save_front_page_scrolled_position",
         "resume_where_i_left_off", "enable_search_history", "disable_profile_avatar_animation",
-        "decode_nato_binary", "collapse_automod_and_stickied_comments",
+        "decode_nato_binary", "decode_nato_phonetic", "collapse_automod_and_stickied_comments",
     )
 
     /**

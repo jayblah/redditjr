@@ -168,6 +168,7 @@ public class SharedPreferencesUtils {
     // one skips past what was read, this one goes back to it.
     public static final String RESUME_WHERE_I_LEFT_OFF = "resume_where_i_left_off";
     public static final String DECODE_NATO_BINARY = "decode_nato_binary";
+    public static final String DECODE_NATO_PHONETIC = "decode_nato_phonetic";
     public static final String HIDE_SUBREDDIT_BANNER = "hide_subreddit_banner";
     public static final String HIDE_SUBREDDIT_ICON = "hide_subreddit_icon";
     public static final String RECENT_SUBREDDITS_LIMIT = "recent_subreddits_limit";
@@ -177,7 +178,6 @@ public class SharedPreferencesUtils {
     public static final String DATA_SAVING_MODE_OFF = "0";
     public static final String DATA_SAVING_MODE_ONLY_ON_CELLULAR_DATA = "1";
     public static final String DATA_SAVING_MODE_ALWAYS = "2";
-    public static final String NATIONAL_FLAGS = "national_flags";
     public static final String RESPECT_SUBREDDIT_RECOMMENDED_COMMENT_SORT_TYPE = "respect_subreddit_recommended_comment_sort_type";
     public static final String UFO_CAPTURING_ANIMATION = "ufo_capturing_animation";
     public static final String HIDE_SUBREDDIT_DESCRIPTION = "hide_subreddit_description";
