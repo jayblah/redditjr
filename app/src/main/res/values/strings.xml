@@ -827,7 +827,7 @@
     <string name="larger_swipe_area">Large</string>
     <string name="very_larger_swipe_area">Very Large</string>
     <string name="settings_open_gallery_as_grid_title">Open Galleries as a Grid</string>
-    <string name="settings_open_gallery_as_grid_summary">Show every item of a gallery or album as thumbnails first, and pick the one to view. Tapping a specific item in a post still opens that item</string>
+    <string name="settings_open_gallery_as_grid_summary">Show every item of a gallery or album of five or more as thumbnails first, and pick the one to view. Smaller galleries open as usual, and tapping a specific item in a post still opens that item</string>
     <string name="settings_show_gallery_media_as_grid">Show Gallery Media as a Grid When Available</string>
     <string name="gallery_grid_more_images">+%1$d</string>
     <string name="settings_show_post_and_comment_toolbar_items_based_on_available_space_title">Show Toolbar Items Based on Available Space</string>

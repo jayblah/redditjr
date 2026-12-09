@@ -314,6 +314,12 @@ public class SharedPreferencesUtils {
     public static final String COMMENT_THREAD_CONTINUITY_CAPACITY = "comment_thread_continuity_capacity";
     public static final String SHOW_GALLERY_MEDIA_AS_GRID = "show_gallery_media_as_grid";
     public static final String OPEN_GALLERY_AS_GRID = "open_gallery_as_grid";
+    /**
+     * The fewest items a gallery needs for "Open Galleries as a Grid" to open it as one. A gallery
+     * post already shows four thumbnails in the feed, so a grid first only adds something for a
+     * larger one. The grid button in the viewer's toolbar is not bound by this.
+     */
+    public static final int OPEN_GALLERY_AS_GRID_MIN_ITEMS = 5;
     public static final String SHOW_POST_AND_COMMENT_TOOLBAR_ITEMS_BASED_ON_SPACE = "show_post_and_comment_toolbar_items_based_on_space";
 
     public static String getPostDetailFabPortraitX(@Nullable Display display) {

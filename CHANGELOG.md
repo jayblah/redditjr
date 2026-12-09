@@ -2,6 +2,11 @@
 
 ---
 
+9.0.2 / 2026-12-08
+============
+**Changed**
+* Open Galleries as a Grid only applies to galleries and albums of five or more items. A gallery post already shows four thumbnails in the feed, so the grid first only helps with a larger one. The grid button in the viewer's toolbar is unchanged and is still there for any gallery
+
 9.0.1 / 2026-12-06
 ============
 **Fixed**

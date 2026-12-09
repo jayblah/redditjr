@@ -417,7 +417,7 @@ public class ViewImgurMediaActivity extends AppCompatActivity
         if (resumePage > 0 && mImages != null && resumePage < mImages.size()) {
             binding.viewPagerViewImgurMediaActivity.setCurrentItem(resumePage, false);
         }
-        boolean openGrid = isFreshLaunch && resumePage <= 0 && mImages != null && mImages.size() > 1
+        boolean openGrid = isFreshLaunch && resumePage <= 0 && mImages != null && mImages.size() >= SharedPreferencesUtils.OPEN_GALLERY_AS_GRID_MIN_ITEMS
                 && sharedPreferences.getBoolean(SharedPreferencesUtils.OPEN_GALLERY_AS_GRID, false);
         resumePage = -1;
         if (openGrid) {
