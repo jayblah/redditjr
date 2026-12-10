@@ -81,7 +81,7 @@ class MediaViewerGestures @JvmOverloads constructor(
         }
         lastSideTapTime = now
         lastSideTapY = rawY
-        act(MediaGestures.tapAction(rawX, rawY, width, height, page, items), viewPager, page)
+        act(MediaGestures.tapAction(rawX, rawY, width, height, page, items, hasComments.asBoolean), viewPager, page)
         return true
     }
 

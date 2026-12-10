@@ -2,6 +2,11 @@
 
 ---
 
+9.2.1 / 2026-12-09
+============
+**Fixed**
+* In a Reddit gallery or Imgur album, a tap to go back on the first item closes the viewer again, and a tap to go forward on the last item opens the comments. 9.2.0 made both do nothing, by mistake. A single image or video is unchanged: any tap on a side closes it
+
 9.2.0 / 2026-12-09
 ============
 **Changed**
