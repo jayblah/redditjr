@@ -33,14 +33,21 @@ class MediaGesturesTest {
     }
 
     @Test
+    fun `swipe up shows the grid of a gallery, before the comments`() {
+        assertEquals(Action.GRID, MediaGestures.swipeAction(Direction.UP, true, true))
+        assertEquals(Action.GRID, MediaGestures.swipeAction(Direction.UP, false, true))
+        assertEquals(Action.CLOSE, MediaGestures.swipeAction(Direction.DOWN, true, true))
+    }
+
+    @Test
     fun `sideways swipes are left to the pager and the timeline`() {
         assertEquals(Action.NONE, MediaGestures.swipeAction(Direction.LEFT, true))
         assertEquals(Action.NONE, MediaGestures.swipeAction(Direction.RIGHT, true))
     }
 
     // A 1000 x 2000 screen: the sides are x < 150 and x > 850, the halves split at y = 1000.
-    private fun tap(x: Float, y: Float, page: Int, count: Int) =
-        MediaGestures.tapAction(x, y, 1000f, 2000f, page, count)
+    private fun tap(x: Float, y: Float, page: Int, count: Int, comments: Boolean = true) =
+        MediaGestures.tapAction(x, y, 1000f, 2000f, page, count, comments)
 
     @Test
     fun `the top half of either side goes back and the bottom half goes on`() {
@@ -61,17 +68,24 @@ class MediaGesturesTest {
     }
 
     @Test
-    fun `tap past either end of a gallery does nothing`() {
-        assertEquals(Action.NONE, tap(50f, 400f, 0, 5))
-        assertEquals(Action.NONE, tap(950f, 400f, 0, 5))
-        assertEquals(Action.NONE, tap(50f, 1600f, 4, 5))
-        assertEquals(Action.NONE, tap(950f, 1600f, 4, 5))
+    fun `back from the first item closes and forward from the last opens the comments`() {
+        assertEquals(Action.CLOSE, tap(50f, 400f, 0, 5))
+        assertEquals(Action.CLOSE, tap(950f, 400f, 0, 5))
+        assertEquals(Action.COMMENTS, tap(50f, 1600f, 4, 5))
+        assertEquals(Action.COMMENTS, tap(950f, 1600f, 4, 5))
+    }
+
+    @Test
+    fun `forward from the last item does nothing where there are no comments`() {
+        assertEquals(Action.NONE, tap(50f, 1600f, 4, 5, comments = false))
+        assertEquals(Action.CLOSE, tap(50f, 400f, 0, 5, comments = false))
     }
 
     @Test
     fun `a single item closes from any side tap and not from the middle`() {
         assertEquals(Action.CLOSE, tap(50f, 400f, 0, 1))
         assertEquals(Action.CLOSE, tap(950f, 1600f, 0, 1))
+        assertEquals(Action.CLOSE, tap(950f, 1600f, 0, 1, comments = false))
         assertEquals(Action.NONE, tap(500f, 400f, 0, 1))
     }
 

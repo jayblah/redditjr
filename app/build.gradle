@@ -80,8 +80,8 @@ android {
 
         minSdk 24
         targetSdk 36
-        versionCode 318
-        versionName "9.2.0"
+        versionCode 320
+        versionName "9.3.0"
         testInstrumentationRunner "com.kaspersky.kaspresso.runner.KaspressoRunner"
         // The fallback must be 22 characters (APIKeysPreferenceFragment.CLIENT_ID_LENGTH) and must
         // not be R.string.default_client_id, or the API Keys dialog leaves its OK button disabled

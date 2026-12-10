@@ -2,6 +2,14 @@
 
 ---
 
+9.3.0 / 2026-12-09
+============
+**Changed**
+* In a Reddit gallery or Imgur album, swipe up shows the grid of every item, as the grid button does, where it used to open the comments. With one image or video it still opens the comments, and forward on the last item of a gallery still opens them
+
+**Fixed**
+* In a Reddit gallery or Imgur album, a tap to go back on the first item closes the viewer again, and a tap to go forward on the last item opens the comments. 9.2.0 made both do nothing, by mistake. A single image or video is unchanged: any tap on a side closes it
+
 9.2.0 / 2026-12-09
 ============
 **Changed**

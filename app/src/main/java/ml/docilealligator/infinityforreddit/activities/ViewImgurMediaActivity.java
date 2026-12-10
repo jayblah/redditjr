@@ -137,6 +137,8 @@ public class ViewImgurMediaActivity extends AppCompatActivity
         super.onCreate(savedInstanceState);
         // No animation in or out: the viewer is there as soon as it is asked for, and gone as soon as it is closed.
         overridePendingTransition(0, 0);
+        // A swipe up shows the grid, as the grid button does.
+        gestures.setShowGrid(this::showGalleryGrid);
         isFreshLaunch = savedInstanceState == null;
 
         ((Infinity) getApplication()).getAppComponent().inject(this);
