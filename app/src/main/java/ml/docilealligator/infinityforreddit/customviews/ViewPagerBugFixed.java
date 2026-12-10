@@ -9,6 +9,8 @@ import androidx.annotation.Nullable;
 import androidx.viewpager.widget.ViewPager;
 
 public class ViewPagerBugFixed extends ViewPager {
+    private boolean swipeEnabled = true;
+
     public ViewPagerBugFixed(@NonNull Context context) {
         super(context);
     }
@@ -17,8 +19,19 @@ public class ViewPagerBugFixed extends ViewPager {
         super(context, attrs);
     }
 
+    /**
+     * Whether a sideways drag changes the page. Off, the pager only changes page when told to, so
+     * the page keeps every touch; it is still told to by {@code setCurrentItem}.
+     */
+    public void setSwipeEnabled(boolean enabled) {
+        swipeEnabled = enabled;
+    }
+
     @Override
     public boolean onTouchEvent(MotionEvent ev) {
+        if (!swipeEnabled) {
+            return false;
+        }
         try {
             return super.onTouchEvent(ev);
         } catch (IllegalArgumentException ignore) {
@@ -30,6 +43,9 @@ public class ViewPagerBugFixed extends ViewPager {
 
     @Override
     public boolean onInterceptTouchEvent(MotionEvent ev) {
+        if (!swipeEnabled) {
+            return false;
+        }
         try {
             return super.onInterceptTouchEvent(ev);
         } catch (IllegalArgumentException ignore) {

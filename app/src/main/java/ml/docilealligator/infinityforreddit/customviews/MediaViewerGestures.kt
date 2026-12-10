@@ -1,6 +1,7 @@
 package ml.docilealligator.infinityforreddit.customviews
 
 import android.app.Activity
+import android.os.SystemClock
 import android.view.MotionEvent
 import androidx.viewpager.widget.ViewPager
 import java.util.function.BiPredicate
@@ -29,6 +30,9 @@ class MediaViewerGestures @JvmOverloads constructor(
     private val close: Runnable = Runnable { MediaGestures.close(activity) },
 ) {
 
+    private var lastSideTapTime = 0L
+    private var lastSideTapX = 0f
+
     /** Taps the viewer answers itself, such as one on its own controls, given where they landed. */
     var ignoreTap: BiPredicate<Float, Float>? = null
 
@@ -40,11 +44,21 @@ class MediaViewerGestures @JvmOverloads constructor(
         detector.tapListener = MediaSwipeDetector.TapListener { rawX, rawY -> onTap(rawX, rawY) }
     }
 
-    /** Hands [event] on to [deliver] after offering it to the gestures. */
-    fun dispatch(event: MotionEvent, deliver: (MotionEvent) -> Boolean): Boolean =
-        detector.dispatch(event, deliver)
+    /**
+     * Hands [event] on to [deliver] after offering it to the gestures. Once the viewer is closing
+     * nothing else is delivered, so the second tap of a double tap on a side does not act on it.
+     */
+    fun dispatch(event: MotionEvent, deliver: (MotionEvent) -> Boolean): Boolean {
+        if (activity.isFinishing) {
+            return true
+        }
+        return detector.dispatch(event, deliver)
+    }
 
-    /** Returns whether the tap was used, so that one in the middle still reaches the media. */
+    /**
+     * Returns whether the tap was used. One in the middle is left to the media. One on a side is
+     * always used, even where it does nothing, so a double tap there can never zoom.
+     */
     private fun onTap(rawX: Float, rawY: Float): Boolean {
         val items = count.asInt
         if (items <= 0 || ignoreTap?.test(rawX, rawY) == true) {
@@ -53,9 +67,20 @@ class MediaViewerGestures @JvmOverloads constructor(
         val viewPager = pager.get()
         val page = viewPager?.currentItem ?: 0
         val width = activity.window.decorView.width.toFloat()
-        val action = MediaGestures.tapAction(rawX, width, page, items, hasComments.asBoolean)
-        act(action, viewPager, page)
-        return action != MediaGestures.Action.NONE
+        if (!MediaGestures.isSideZone(rawX, width)) {
+            return false
+        }
+        // The second tap of a double tap on a side is ignored, so it steps once, not twice.
+        val now = SystemClock.uptimeMillis()
+        val sameSide = (rawX < width / 2) == (lastSideTapX < width / 2)
+        if (sameSide && now - lastSideTapTime <= DOUBLE_TAP_WINDOW_MS) {
+            lastSideTapTime = 0
+            return true
+        }
+        lastSideTapTime = now
+        lastSideTapX = rawX
+        act(MediaGestures.tapAction(rawX, width, page, items), viewPager, page)
+        return true
     }
 
     private fun act(action: MediaGestures.Action, viewPager: ViewPager?, page: Int) {
@@ -66,5 +91,10 @@ class MediaViewerGestures @JvmOverloads constructor(
             MediaGestures.Action.COMMENTS -> showComments.run()
             MediaGestures.Action.NONE -> {}
         }
+    }
+
+    private companion object {
+        /** A second tap this soon after the first, on the same side, is half of a double tap. */
+        const val DOUBLE_TAP_WINDOW_MS = 200L
     }
 }

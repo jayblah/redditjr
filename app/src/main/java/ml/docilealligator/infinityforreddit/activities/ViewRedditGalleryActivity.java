@@ -99,6 +99,8 @@ public class ViewRedditGalleryActivity extends AppCompatActivity
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        // No animation in or out: the viewer is there as soon as it is asked for, and gone as soon as it is closed.
+        overridePendingTransition(0, 0);
 
         ((Infinity) getApplication()).getAppComponent().inject(this);
         // Hidden stays hidden: the next gallery opens the way the last one was left.
@@ -207,6 +209,12 @@ public class ViewRedditGalleryActivity extends AppCompatActivity
     }
 
     @Override
+    public void finish() {
+        super.finish();
+        overridePendingTransition(0, 0);
+    }
+
+    @Override
     public boolean dispatchTouchEvent(MotionEvent ev) {
         return gestures.dispatch(ev, super::dispatchTouchEvent);
     }
@@ -243,6 +251,8 @@ public class ViewRedditGalleryActivity extends AppCompatActivity
         SectionsPagerAdapter sectionsPagerAdapter = new SectionsPagerAdapter(getSupportFragmentManager());
         binding.viewPagerViewRedditGalleryActivity.setAdapter(sectionsPagerAdapter);
         binding.viewPagerViewRedditGalleryActivity.setOffscreenPageLimit(3);
+        // Tapping the left and right of the screen steps through the items; a sideways drag does nothing.
+        binding.viewPagerViewRedditGalleryActivity.setSwipeEnabled(false);
     }
 
     private void setupViewPager(@Nullable Bundle savedInstanceState) {

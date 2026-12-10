@@ -6,7 +6,9 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.annotation.OptIn
 import androidx.media3.common.util.UnstableApi
+import androidx.appcompat.widget.Toolbar
 import androidx.media3.ui.DefaultTimeBar
+import com.google.android.material.bottomappbar.BottomAppBar
 import com.davemorrissey.labs.subscaleview.SubsamplingScaleImageView
 import kotlin.math.abs
 
@@ -83,7 +85,11 @@ class MediaSwipeDetector(
         return false
     }
 
-    /** Whether the deepest clickable view under the finger is a control rather than the media. */
+    /**
+     * Whether the finger is on a control rather than the media: a clickable view, or any part of a
+     * bar that is showing, including the gaps between its buttons. A bar wins over the tap zone
+     * under it.
+     */
     private fun onControl(view: View, x: Int, y: Int): Boolean {
         val bounds = Rect()
         if (!view.isShown || !view.getGlobalVisibleRect(bounds) || !bounds.contains(x, y)) return false
@@ -92,6 +98,8 @@ class MediaSwipeDetector(
                 if (onControl(view.getChildAt(i), x, y)) return true
             }
         }
+        if (view is BottomAppBar || view is Toolbar ||
+            view.javaClass.name.startsWith("androidx.media3.ui.PlayerControlView")) return true
         if (!view.isClickable) return false
         return !(view is SubsamplingScaleImageView || view is ZoomableGifImageView ||
             view.javaClass.name.startsWith("androidx.media3.ui.PlayerView"))

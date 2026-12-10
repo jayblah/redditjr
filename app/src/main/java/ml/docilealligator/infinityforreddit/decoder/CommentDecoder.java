@@ -138,6 +138,24 @@ public final class CommentDecoder {
                     preferences.getBoolean(SharedPreferencesUtils.DECODE_NATO_PHONETIC, true));
         }
 
+        /**
+         * These options for the comments under a post whose own text is {@code postText}. A decoder
+         * that made a card in the post's text is switched off for the comments, so the author's text is
+         * not decoded again under every comment that repeats it. The two settings are judged apart:
+         * a NATO card in the post does not stop a comment's binary from being decoded, nor the
+         * other way round.
+         */
+        public Options forCommentsUnder(@Nullable String postText) {
+            if (postText == null || postText.isEmpty()) return this;
+            String annotated = annotate(postText, this);
+            if (annotated == postText) return this;
+            boolean postHasBinary = annotated.contains(MARKER_PREFIX + Kind.BINARY.label + ":")
+                    || annotated.contains(MARKER_PREFIX + Kind.BASE64.label + ":");
+            boolean postHasNato = annotated.contains(MARKER_PREFIX + Kind.NATO.label + ":");
+            if (!postHasBinary && !postHasNato) return this;
+            return new Options(binaryAndBase64 && !postHasBinary, natoPhonetic && !postHasNato);
+        }
+
         boolean allows(Kind kind) {
             return kind.usesBinarySetting ? binaryAndBase64 : natoPhonetic;
         }

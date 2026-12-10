@@ -131,9 +131,23 @@ public class CommentsRecyclerViewAdapterNew extends ListAdapter<Comment, Recycle
     private final boolean mVoteButtonsOnTheRight;
     private final ml.docilealligator.infinityforreddit.decoder.CommentDecoder.Options mDecoderOptions;
 
+    // A decoder that already made a card in the post's own text is off for the comments, so it is not
+    // run again for every comment. Worked out once for each text of the post, not once per comment.
+    @Nullable
+    private String mDecoderPostText;
+    @Nullable
+    private ml.docilealligator.infinityforreddit.decoder.CommentDecoder.Options mCommentDecoderOptions;
+
     private String decodeIfEnabled(String markdown) {
+        String postText = mPost != null ? mPost.getSelfText() : null;
+        ml.docilealligator.infinityforreddit.decoder.CommentDecoder.Options options = mCommentDecoderOptions;
+        if (options == null || postText != mDecoderPostText) {
+            mDecoderPostText = postText;
+            options = mDecoderOptions.forCommentsUnder(postText);
+            mCommentDecoderOptions = options;
+        }
         return ml.docilealligator.infinityforreddit.decoder.CommentDecoder.annotateIfEnabled(
-                markdown, mPost != null && mPost.isNSFW(), mDecoderOptions);
+                markdown, mPost != null && mPost.isNSFW(), options);
     }
     private final boolean mShowElapsedTime;
     private final String mTimeFormatPattern;
