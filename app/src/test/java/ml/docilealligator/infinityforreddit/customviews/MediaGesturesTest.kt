@@ -33,6 +33,13 @@ class MediaGesturesTest {
     }
 
     @Test
+    fun `swipe up shows the grid of a gallery, before the comments`() {
+        assertEquals(Action.GRID, MediaGestures.swipeAction(Direction.UP, true, true))
+        assertEquals(Action.GRID, MediaGestures.swipeAction(Direction.UP, false, true))
+        assertEquals(Action.CLOSE, MediaGestures.swipeAction(Direction.DOWN, true, true))
+    }
+
+    @Test
     fun `sideways swipes are left to the pager and the timeline`() {
         assertEquals(Action.NONE, MediaGestures.swipeAction(Direction.LEFT, true))
         assertEquals(Action.NONE, MediaGestures.swipeAction(Direction.RIGHT, true))

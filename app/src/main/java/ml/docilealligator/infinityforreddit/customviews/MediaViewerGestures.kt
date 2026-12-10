@@ -33,12 +33,17 @@ class MediaViewerGestures @JvmOverloads constructor(
     private var lastSideTapTime = 0L
     private var lastSideTapY = 0f
 
+    /** Shows the grid of the gallery's items; set by a viewer that has one, a gallery or an album. */
+    var showGrid: Runnable? = null
+
+    private fun hasGrid() = showGrid != null && count.asInt > 1
+
     /** Taps the viewer answers itself, such as one on its own controls, given where they landed. */
     var ignoreTap: BiPredicate<Float, Float>? = null
 
     private val detector = MediaSwipeDetector({ activity.window.decorView }) { direction ->
         if (!activity.isFinishing) {
-            act(MediaGestures.swipeAction(direction, hasComments.asBoolean), null, 0)
+            act(MediaGestures.swipeAction(direction, hasComments.asBoolean, hasGrid()), null, 0)
         }
     }.also { detector ->
         detector.tapListener = MediaSwipeDetector.TapListener { rawX, rawY -> onTap(rawX, rawY) }
@@ -91,6 +96,7 @@ class MediaViewerGestures @JvmOverloads constructor(
             MediaGestures.Action.PREVIOUS -> viewPager?.setCurrentItem(page - 1, true)
             MediaGestures.Action.CLOSE -> close.run()
             MediaGestures.Action.COMMENTS -> showComments.run()
+            MediaGestures.Action.GRID -> showGrid?.run()
             MediaGestures.Action.NONE -> {}
         }
     }

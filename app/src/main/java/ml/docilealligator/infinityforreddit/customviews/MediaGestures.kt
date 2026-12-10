@@ -7,7 +7,8 @@ import ml.docilealligator.infinityforreddit.customviews.MediaSwipeDetector.Direc
  * What a swipe or a tap does in every full-screen media viewer, a gallery, a single image or gif and
  * a video alike, so they all answer the same way:
  *
- * - Swipe up opens the comments of the post the media belongs to; swipe down closes the viewer.
+ * - Swipe down closes the viewer. Swipe up shows the grid of every item of a gallery or album, as
+ *   the grid button does; with one item it opens the comments of the post the media belongs to.
  * - The screen is three zones. In the left and right ones, a tap in the top half goes back and a
  *   tap in the bottom half goes forward, in a gallery. Past either end they leave the viewer: back
  *   from the first item closes it, as a swipe down does, and forward from the last opens the
@@ -21,14 +22,14 @@ import ml.docilealligator.infinityforreddit.customviews.MediaSwipeDetector.Direc
  */
 object MediaGestures {
 
-    enum class Action { NONE, NEXT, PREVIOUS, CLOSE, COMMENTS }
+    enum class Action { NONE, NEXT, PREVIOUS, CLOSE, COMMENTS, GRID }
 
     /** The share of the screen width each side zone takes; the middle takes the rest. */
     const val SIDE_ZONE = 0.15f
 
     @JvmStatic
-    fun swipeAction(direction: Direction, hasComments: Boolean): Action = when (direction) {
-        Direction.UP -> if (hasComments) Action.COMMENTS else Action.NONE
+    fun swipeAction(direction: Direction, hasComments: Boolean, hasGrid: Boolean = false): Action = when (direction) {
+        Direction.UP -> if (hasGrid) Action.GRID else if (hasComments) Action.COMMENTS else Action.NONE
         Direction.DOWN -> Action.CLOSE
         else -> Action.NONE
     }
