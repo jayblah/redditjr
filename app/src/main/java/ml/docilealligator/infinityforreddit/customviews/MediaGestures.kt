@@ -8,8 +8,8 @@ import ml.docilealligator.infinityforreddit.customviews.MediaSwipeDetector.Direc
  * a video alike, so they all answer the same way:
  *
  * - Swipe up opens the comments of the post the media belongs to; swipe down closes the viewer.
- * - The screen is three zones. A tap on the left goes back and a tap on the right goes forward, in
- *   a gallery. Past either end of a gallery they do nothing.
+ * - The screen is three zones. In the left and right ones, a tap in the top half goes back and a
+ *   tap in the bottom half goes forward, in a gallery. Past either end of a gallery they do nothing.
  * - A viewer with one image or video has nothing to go back or forward to, so a tap on either side
  *   closes it, to whatever is underneath.
  * - A tap in the middle only shows or hides the toolbar. The middle is also the only place a double
@@ -37,10 +37,10 @@ object MediaGestures {
         width > 0f && (x < width * SIDE_ZONE || x > width * (1 - SIDE_ZONE))
 
     @JvmStatic
-    fun tapAction(x: Float, width: Float, page: Int, count: Int): Action = when {
+    fun tapAction(x: Float, y: Float, width: Float, height: Float, page: Int, count: Int): Action = when {
         !isSideZone(x, width) -> Action.NONE
         count == 1 -> Action.CLOSE
-        x < width / 2 -> if (page > 0) Action.PREVIOUS else Action.NONE
+        y < height / 2 -> if (page > 0) Action.PREVIOUS else Action.NONE
         else -> if (page < count - 1) Action.NEXT else Action.NONE
     }
 

@@ -38,32 +38,41 @@ class MediaGesturesTest {
         assertEquals(Action.NONE, MediaGestures.swipeAction(Direction.RIGHT, true))
     }
 
+    // A 1000 x 2000 screen: the sides are x < 150 and x > 850, the halves split at y = 1000.
+    private fun tap(x: Float, y: Float, page: Int, count: Int) =
+        MediaGestures.tapAction(x, y, 1000f, 2000f, page, count)
+
     @Test
-    fun `tap left goes back and right goes on`() {
-        assertEquals(Action.PREVIOUS, MediaGestures.tapAction(50f, 1000f, 2, 5))
-        assertEquals(Action.NEXT, MediaGestures.tapAction(950f, 1000f, 2, 5))
+    fun `the top half of either side goes back and the bottom half goes on`() {
+        assertEquals(Action.PREVIOUS, tap(50f, 400f, 2, 5))
+        assertEquals(Action.PREVIOUS, tap(950f, 400f, 2, 5))
+        assertEquals(Action.NEXT, tap(50f, 1600f, 2, 5))
+        assertEquals(Action.NEXT, tap(950f, 1600f, 2, 5))
     }
 
     @Test
     fun `tap in the middle is left for the toolbar`() {
         for (page in 0..4) {
-            assertEquals(Action.NONE, MediaGestures.tapAction(500f, 1000f, page, 5))
+            assertEquals(Action.NONE, tap(500f, 400f, page, 5))
+            assertEquals(Action.NONE, tap(500f, 1600f, page, 5))
         }
-        assertEquals(Action.NONE, MediaGestures.tapAction(151f, 1000f, 0, 5))
-        assertEquals(Action.NONE, MediaGestures.tapAction(849f, 1000f, 4, 5))
+        assertEquals(Action.NONE, tap(151f, 400f, 0, 5))
+        assertEquals(Action.NONE, tap(849f, 1600f, 4, 5))
     }
 
     @Test
     fun `tap past either end of a gallery does nothing`() {
-        assertEquals(Action.NONE, MediaGestures.tapAction(50f, 1000f, 0, 5))
-        assertEquals(Action.NONE, MediaGestures.tapAction(950f, 1000f, 4, 5))
+        assertEquals(Action.NONE, tap(50f, 400f, 0, 5))
+        assertEquals(Action.NONE, tap(950f, 400f, 0, 5))
+        assertEquals(Action.NONE, tap(50f, 1600f, 4, 5))
+        assertEquals(Action.NONE, tap(950f, 1600f, 4, 5))
     }
 
     @Test
-    fun `a single item closes from either side and not from the middle`() {
-        assertEquals(Action.CLOSE, MediaGestures.tapAction(50f, 1000f, 0, 1))
-        assertEquals(Action.CLOSE, MediaGestures.tapAction(950f, 1000f, 0, 1))
-        assertEquals(Action.NONE, MediaGestures.tapAction(500f, 1000f, 0, 1))
+    fun `a single item closes from any side tap and not from the middle`() {
+        assertEquals(Action.CLOSE, tap(50f, 400f, 0, 1))
+        assertEquals(Action.CLOSE, tap(950f, 1600f, 0, 1))
+        assertEquals(Action.NONE, tap(500f, 400f, 0, 1))
     }
 
     @Test

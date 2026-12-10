@@ -31,7 +31,7 @@ class MediaViewerGestures @JvmOverloads constructor(
 ) {
 
     private var lastSideTapTime = 0L
-    private var lastSideTapX = 0f
+    private var lastSideTapY = 0f
 
     /** Taps the viewer answers itself, such as one on its own controls, given where they landed. */
     var ignoreTap: BiPredicate<Float, Float>? = null
@@ -67,19 +67,21 @@ class MediaViewerGestures @JvmOverloads constructor(
         val viewPager = pager.get()
         val page = viewPager?.currentItem ?: 0
         val width = activity.window.decorView.width.toFloat()
+        val height = activity.window.decorView.height.toFloat()
         if (!MediaGestures.isSideZone(rawX, width)) {
             return false
         }
         // The second tap of a double tap on a side is ignored, so it steps once, not twice.
         val now = SystemClock.uptimeMillis()
-        val sameSide = (rawX < width / 2) == (lastSideTapX < width / 2)
-        if (sameSide && now - lastSideTapTime <= DOUBLE_TAP_WINDOW_MS) {
+        // Same half of the screen: the top steps back and the bottom steps on, so the two are not one tap twice.
+        val sameHalf = (rawY < height / 2) == (lastSideTapY < height / 2)
+        if (sameHalf && now - lastSideTapTime <= DOUBLE_TAP_WINDOW_MS) {
             lastSideTapTime = 0
             return true
         }
         lastSideTapTime = now
-        lastSideTapX = rawX
-        act(MediaGestures.tapAction(rawX, width, page, items), viewPager, page)
+        lastSideTapY = rawY
+        act(MediaGestures.tapAction(rawX, rawY, width, height, page, items), viewPager, page)
         return true
     }
 
