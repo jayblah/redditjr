@@ -135,6 +135,8 @@ public class ViewImgurMediaActivity extends AppCompatActivity
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        // No animation in or out: the viewer is there as soon as it is asked for, and gone as soon as it is closed.
+        overridePendingTransition(0, 0);
         isFreshLaunch = savedInstanceState == null;
 
         ((Infinity) getApplication()).getAppComponent().inject(this);
@@ -410,6 +412,8 @@ public class ViewImgurMediaActivity extends AppCompatActivity
         sectionsPagerAdapter = new SectionsPagerAdapter(getSupportFragmentManager());
         binding.viewPagerViewImgurMediaActivity.setAdapter(sectionsPagerAdapter);
         binding.viewPagerViewImgurMediaActivity.setOffscreenPageLimit(3);
+        // Tapping the left and right of the screen steps through the items; a sideways drag does nothing.
+        binding.viewPagerViewImgurMediaActivity.setSwipeEnabled(false);
         // Here rather than in onCreate: the album arrives from Imgur after the screen is built, and
         // there is no page to move to until the adapter has one. A page past the end of a shortened
         // album is dropped rather than clamped -- landing on a different image than the one the user
@@ -442,6 +446,12 @@ public class ViewImgurMediaActivity extends AppCompatActivity
     @Override
     public void restoreResumeState(@NonNull Bundle state) {
         resumePage = state.getInt(STATE_RESUME_PAGE, -1);
+    }
+
+    @Override
+    public void finish() {
+        super.finish();
+        overridePendingTransition(0, 0);
     }
 
     @Override

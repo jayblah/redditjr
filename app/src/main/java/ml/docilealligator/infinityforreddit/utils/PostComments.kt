@@ -3,7 +3,6 @@ package ml.docilealligator.infinityforreddit.utils
 import android.app.Activity
 import android.content.Intent
 import android.os.Bundle
-import ml.docilealligator.infinityforreddit.R
 import ml.docilealligator.infinityforreddit.activities.ViewPostDetailActivity
 import ml.docilealligator.infinityforreddit.events.ScrollToCommentsEvent
 import ml.docilealligator.infinityforreddit.post.Post
@@ -52,6 +51,5 @@ object PostComments {
             viewer.startActivity(intent)
         }
         viewer.finish()
-        viewer.overridePendingTransition(0, R.anim.slide_out_up)
     }
 }

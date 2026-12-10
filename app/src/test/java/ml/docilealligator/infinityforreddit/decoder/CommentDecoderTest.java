@@ -371,4 +371,35 @@ public class CommentDecoderTest {
             assertTrue(url, url.contains("site%3A" + site));
         }
     }
+
+    @Test
+    public void aDecoderUsedInThePostIsOffForItsComments() {
+        String post = "Hotel Echo Lima Lima Oscar";
+        CommentDecoder.Options forComments = CommentDecoder.Options.ALL.forCommentsUnder(post);
+        String comment = "Hotel Echo Lima Lima Oscar";
+        assertEquals(comment, CommentDecoder.annotate(comment, forComments));
+    }
+
+    @Test
+    public void aNatoCardInThePostLeavesBinaryOnForComments() {
+        CommentDecoder.Options forComments =
+                CommentDecoder.Options.ALL.forCommentsUnder("Hotel Echo Lima Lima Oscar");
+        String comment = bin("Hi there");
+        assertTrue(CommentDecoder.annotate(comment, forComments).contains("{{decoded:BIN:"));
+    }
+
+    @Test
+    public void aBinaryCardInThePostLeavesNatoOnForComments() {
+        CommentDecoder.Options forComments =
+                CommentDecoder.Options.ALL.forCommentsUnder(bin("Hi there"));
+        String comment = "Hotel Echo Lima Lima Oscar";
+        assertTrue(CommentDecoder.annotate(comment, forComments).contains("{{decoded:NATO:"));
+        assertEquals(bin("Hi there"), CommentDecoder.annotate(bin("Hi there"), forComments));
+    }
+
+    @Test
+    public void aPostWithNothingToDecodeChangesNothing() {
+        assertSame(CommentDecoder.Options.ALL, CommentDecoder.Options.ALL.forCommentsUnder("just words"));
+        assertSame(CommentDecoder.Options.ALL, CommentDecoder.Options.ALL.forCommentsUnder(null));
+    }
 }

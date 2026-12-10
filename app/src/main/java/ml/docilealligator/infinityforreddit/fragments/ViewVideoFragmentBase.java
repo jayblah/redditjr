@@ -14,6 +14,8 @@ import android.media.AudioManager;
 import android.os.Build;
 import android.os.Bundle;
 import android.view.LayoutInflater;
+import android.view.MotionEvent;
+import android.view.ViewConfiguration;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.WindowManager;
@@ -49,6 +51,7 @@ import com.google.android.material.button.MaterialButton;
 import com.google.common.collect.ImmutableList;
 import javax.inject.Inject;
 import javax.inject.Named;
+import ml.docilealligator.infinityforreddit.customviews.VideoScrub;
 import ml.docilealligator.infinityforreddit.managers.VideoMuteManager;
 import ml.docilealligator.infinityforreddit.Infinity;
 import ml.docilealligator.infinityforreddit.R;
@@ -136,6 +139,63 @@ public abstract class ViewVideoFragmentBase extends Fragment implements ToolbarS
 
 
     @OptIn(markerClass = UnstableApi.class)
+    // A sideways drag on the video scrubs it, as on a single video. The drag starts on the page, not on
+    // the controls, which take their own touches first.
+    private float scrubDownX;
+    private float scrubDownY;
+    private boolean scrubbing;
+    private boolean scrubRejected;
+    private long scrubStartPosition;
+
+    private boolean onScrubTouch(View view, MotionEvent ev) {
+        float density = getResources().getDisplayMetrics().density;
+        switch (ev.getActionMasked()) {
+            case MotionEvent.ACTION_DOWN:
+                scrubDownX = ev.getX();
+                scrubDownY = ev.getY();
+                scrubbing = false;
+                // The edges are the system's back gesture.
+                float edge = 32 * density;
+                scrubRejected = ev.getRawX() < edge
+                        || ev.getRawX() > getResources().getDisplayMetrics().widthPixels - edge;
+                return false;
+            case MotionEvent.ACTION_POINTER_DOWN:
+                scrubRejected = true;
+                return scrubbing;
+            case MotionEvent.ACTION_MOVE:
+                if (!scrubbing && !scrubRejected && ev.getPointerCount() == 1 && player.getDuration() > 0) {
+                    float dx = ev.getX() - scrubDownX;
+                    float dy = ev.getY() - scrubDownY;
+                    if (VideoScrub.shouldBegin(dx, dy, VideoScrub.MIN_DISTANCE_DP * density)) {
+                        scrubbing = true;
+                        scrubStartPosition = player.getCurrentPosition();
+                        // The page's own tap handling must not take this drag for a tap.
+                        MotionEvent cancel = MotionEvent.obtain(ev);
+                        cancel.setAction(MotionEvent.ACTION_CANCEL);
+                        view.onTouchEvent(cancel);
+                        cancel.recycle();
+                        view.getParent().requestDisallowInterceptTouchEvent(true);
+                    } else if (Math.abs(dy) > ViewConfiguration.get(requireContext()).getScaledTouchSlop()) {
+                        // A vertical drag won: leave it to the swipe down and swipe up.
+                        scrubRejected = true;
+                    }
+                }
+                if (scrubbing) {
+                    player.seekTo(VideoScrub.target(scrubStartPosition, ev.getX() - scrubDownX,
+                            view.getWidth(), player.getDuration()));
+                    return true;
+                }
+                return false;
+            case MotionEvent.ACTION_UP:
+            case MotionEvent.ACTION_CANCEL:
+                boolean wasScrubbing = scrubbing;
+                scrubbing = false;
+                return wasScrubbing;
+            default:
+                return scrubbing;
+        }
+    }
+
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
         binding = inflateBinding(inflater, container);
@@ -165,6 +225,7 @@ public abstract class ViewVideoFragmentBase extends Fragment implements ToolbarS
                 .build();
         binding.getPlayerView().setPlayer(new DurationAwareSeekPlayer(player));
         rotatableVideoView = binding.getPlayerView().getVideoSurfaceView();
+        binding.getPlayerView().setOnTouchListener(this::onScrubTouch);
         player.addListener(new Player.Listener() {
             @Override
             public void onVideoSizeChanged(@NonNull VideoSize videoSize) {

@@ -110,6 +110,7 @@ import ml.docilealligator.infinityforreddit.utils.MediaFileNameUtils;
 import ml.docilealligator.infinityforreddit.utils.RotateButton;
 import ml.docilealligator.infinityforreddit.customviews.MediaGestures;
 import ml.docilealligator.infinityforreddit.customviews.MediaViewerGestures;
+import ml.docilealligator.infinityforreddit.customviews.VideoScrub;
 import ml.docilealligator.infinityforreddit.utils.MediaSystemUi;
 import ml.docilealligator.infinityforreddit.utils.PostComments;
 import ml.docilealligator.infinityforreddit.utils.SharedPreferencesUtils;
@@ -210,9 +211,7 @@ public class ViewVideoActivity extends AppCompatActivity
     private float lastTouchX;
     private float lastTouchY;
     @Nullable
-    private GestureDetector doubleTapDetector;
-    @Nullable
-    private MotionEvent secondTapDown; // Set while the second tap of a double tap is in progress
+    private GestureDetector zoomResetDetector;
     private int originalVideoWidth = 0; // Video dimensions (with embedded rotation applied)
     private int originalVideoHeight = 0;
 
@@ -277,6 +276,8 @@ public class ViewVideoActivity extends AppCompatActivity
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        // No animation in or out: the viewer is there as soon as it is asked for, and gone as soon as it is closed.
+        overridePendingTransition(0, 0);
 
         ((Infinity) getApplication()).getAppComponent().inject(this);
 
@@ -1071,45 +1072,17 @@ public class ViewVideoActivity extends AppCompatActivity
                     videoFrame.setScaleY(scaleFactor);
                 }
                 resetPosition();
-            } else if (scaleFactor <= 0.6f) {
+            } else if (scaleFactor < rotationScaleFactor) {
+                // Let go smaller than the fit: back to the fit, as the photo viewers do.
+                scaleFactor = rotationScaleFactor;
+                userZoomed = false;
+                if (videoFrame != null) {
+                    videoFrame.setScaleX(scaleFactor);
+                    videoFrame.setScaleY(scaleFactor);
+                }
                 resetPosition();
             }
         }
-    }
-
-    /**
-     * A double tap on the picture goes back to where the video was opened from. The second tap is
-     * kept from everything else on the screen; one on the controls is left to them.
-     */
-    private boolean handleDoubleTapToExit(MotionEvent ev) {
-        if (doubleTapDetector == null) {
-            doubleTapDetector = new GestureDetector(this, new GestureDetector.SimpleOnGestureListener() {
-                @Override
-                public boolean onDoubleTap(@NonNull MotionEvent e) {
-                    if (!isTouchInsideControls(e)) {
-                        secondTapDown = MotionEvent.obtain(e);
-                    }
-                    return true;
-                }
-            });
-        }
-        boolean wasSecondTap = secondTapDown != null;
-        doubleTapDetector.onTouchEvent(ev);
-        MotionEvent down = secondTapDown;
-        if (down == null) {
-            return false;
-        }
-        if (wasSecondTap && (ev.getActionMasked() == MotionEvent.ACTION_UP
-                || ev.getActionMasked() == MotionEvent.ACTION_CANCEL)) {
-            float slop = ViewConfiguration.get(this).getScaledTouchSlop();
-            if (ev.getActionMasked() == MotionEvent.ACTION_UP
-                    && Math.abs(ev.getX() - down.getX()) <= slop && Math.abs(ev.getY() - down.getY()) <= slop) {
-                getOnBackPressedDispatcher().onBackPressed();
-            }
-            down.recycle();
-            secondTapDown = null;
-        }
-        return true;
     }
 
     private final MediaViewerGestures gestures = new MediaViewerGestures(this,
@@ -1119,9 +1092,15 @@ public class ViewVideoActivity extends AppCompatActivity
             });
 
     @Override
+    public void finish() {
+        super.finish();
+        overridePendingTransition(0, 0);
+    }
+
+    @Override
     public boolean dispatchTouchEvent(MotionEvent ev) {
         // Zoomed in, a drag pans the picture and a swipe is not one.
-        if (scaleFactor > 1.0f) {
+        if (isZoomedBeyondFit()) {
             return dispatchVideoTouch(ev);
         }
         return gestures.dispatch(ev, this::dispatchVideoTouch);
@@ -1142,16 +1121,53 @@ public class ViewVideoActivity extends AppCompatActivity
         }
     }
 
+    /**
+     * Whether the video is bigger than the way it fits the screen. Rotating a landscape video scales
+     * it to {@link #rotationScaleFactor}, above 1, without anyone having zoomed: that is the fit, and
+     * taps and swipes still work on it.
+     */
+    private boolean isZoomedBeyondFit() {
+        return scaleFactor > Math.max(1.0f, rotationScaleFactor) + 0.05f;
+    }
+
+    /** A double tap in the middle of the screen, or anywhere once zoomed in, puts a pinched or panned video back to fitting it. */
+    private void resetZoomOnDoubleTap(MotionEvent ev) {
+        if (zoomResetDetector == null) {
+            zoomResetDetector = new GestureDetector(this, new GestureDetector.SimpleOnGestureListener() {
+                @Override
+                public boolean onDoubleTap(@NonNull MotionEvent e) {
+                    float width = binding.getRoot().getWidth();
+                    // Zoomed in, a double tap resets from anywhere, as it does for an image.
+                    boolean zoomedIn = isZoomedBeyondFit();
+                    if ((zoomedIn || !MediaGestures.isSideZone(e.getRawX(), width)) && !isTouchInsideControls(e)) {
+                        resetZoom();
+                    }
+                    return true;
+                }
+            });
+        }
+        zoomResetDetector.onTouchEvent(ev);
+    }
+
+    private void resetZoom() {
+        if (videoFrame == null) {
+            return;
+        }
+        scaleFactor = rotationScaleFactor;
+        userZoomed = false;
+        videoFrame.setScaleX(scaleFactor);
+        videoFrame.setScaleY(scaleFactor);
+        resetPosition();
+    }
+
     private boolean dispatchVideoTouch(MotionEvent ev) {
+        resetZoomOnDoubleTap(ev);
         // Gesture routing for the video frame:
         //  - Two fingers  -> pinch-to-zoom (scaleGestureDetector scales videoFrame).
-        //  - One finger while zoomed in (scaleFactor > 1) -> pan the frame.
+        //  - One finger while zoomed in past the fit -> pan the frame.
         //  - One finger horizontal drag while not zoomed -> scrub the timeline.
         //  - One finger vertical drag while not zoomed -> a swipe: up for the comments, down to close.
         //  - A clean tap -> toggle the playback controls.
-        if (handleDoubleTapToExit(ev)) {
-            return true;
-        }
         if (videoFrame != null && scaleGestureDetector != null) {
             scaleGestureDetector.onTouchEvent(ev);
             boolean scaling = scaleGestureDetector.isInProgress();
@@ -1187,7 +1203,7 @@ public class ViewVideoActivity extends AppCompatActivity
                     break;
                 case MotionEvent.ACTION_MOVE:
                     // Pan while zoomed in (single finger, not mid-pinch).
-                    if (scaleFactor > 1.0f && !scaling && ev.getPointerCount() == 1) {
+                    if (isZoomedBeyondFit() && !scaling && ev.getPointerCount() == 1) {
                         float dx = ev.getX() - lastTouchX;
                         float dy = ev.getY() - lastTouchY;
                         if (!isDragging
@@ -1198,8 +1214,8 @@ public class ViewVideoActivity extends AppCompatActivity
                         if (isDragging) {
                             positionX += dx;
                             positionY += dy;
-                            float maxDeltaX = (videoFrame.getWidth() * (scaleFactor - 1)) / 2f;
-                            float maxDeltaY = (videoFrame.getHeight() * (scaleFactor - 1)) / 2f;
+                            float maxDeltaX = Math.max(0f, videoFrame.getWidth() * (scaleFactor - 1)) / 2f;
+                            float maxDeltaY = Math.max(0f, videoFrame.getHeight() * (scaleFactor - 1)) / 2f;
                             positionX = Math.max(-maxDeltaX, Math.min(maxDeltaX, positionX));
                             positionY = Math.max(-maxDeltaY, Math.min(maxDeltaY, positionY));
                             videoFrame.setTranslationX(positionX);
@@ -1214,11 +1230,11 @@ public class ViewVideoActivity extends AppCompatActivity
                     }
                     // Otherwise consider a horizontal scrub (only when not zoomed in).
                     if (!isScrubbing && !scrubGestureRejected && !scaling
-                            && ev.getPointerCount() == 1 && scaleFactor <= 1.0f
+                            && ev.getPointerCount() == 1 && !isZoomedBeyondFit()
                             && player != null && player.getDuration() > 0) {
                         float dx = ev.getX() - scrubStartX;
                         float dy = ev.getY() - scrubStartY;
-                        if (Math.abs(dx) > scrubTouchSlop && Math.abs(dx) > Math.abs(dy) * 1.5f) {
+                        if (VideoScrub.shouldBegin(dx, dy, VideoScrub.MIN_DISTANCE_DP * getResources().getDisplayMetrics().density)) {
                             beginScrub();
                         } else if (Math.abs(dy) > scrubTouchSlop) {
                             // A vertical gesture won; leave it to swipe-to-dismiss/scroll.
@@ -1295,11 +1311,9 @@ public class ViewVideoActivity extends AppCompatActivity
         if (width <= 0) {
             width = getResources().getDisplayMetrics().widthPixels;
         }
-        // Dragging the full width of the screen scrubs across the whole video; partial
-        // drags move proportionally, so any clip length stays reachable in one gesture.
-        float fraction = (currentX - scrubStartX) / width;
-        long target = scrubStartPosition + (long) (fraction * duration);
-        target = Math.max(0, Math.min(duration, target));
+        // Dragging the full width of the screen moves up to VideoScrub.MAX_SPAN_MS; partial drags
+        // move in proportion.
+        long target = VideoScrub.target(scrubStartPosition, currentX - scrubStartX, width, duration);
         // The timeline bar in playerControlView follows the player position automatically.
         player.seekTo(target);
     }

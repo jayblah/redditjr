@@ -3,7 +3,9 @@ package ml.docilealligator.infinityforreddit.customviews
 import ml.docilealligator.infinityforreddit.customviews.MediaGestures.Action
 import ml.docilealligator.infinityforreddit.customviews.MediaSwipeDetector.Direction
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class MediaGesturesTest {
@@ -36,33 +38,49 @@ class MediaGesturesTest {
         assertEquals(Action.NONE, MediaGestures.swipeAction(Direction.RIGHT, true))
     }
 
+    // A 1000 x 2000 screen: the sides are x < 150 and x > 850, the halves split at y = 1000.
+    private fun tap(x: Float, y: Float, page: Int, count: Int) =
+        MediaGestures.tapAction(x, y, 1000f, 2000f, page, count)
+
     @Test
-    fun `tap left goes back and right goes on`() {
-        assertEquals(Action.PREVIOUS, MediaGestures.tapAction(100f, 1000f, 2, 5, true))
-        assertEquals(Action.NEXT, MediaGestures.tapAction(900f, 1000f, 2, 5, true))
+    fun `the top half of either side goes back and the bottom half goes on`() {
+        assertEquals(Action.PREVIOUS, tap(50f, 400f, 2, 5))
+        assertEquals(Action.PREVIOUS, tap(950f, 400f, 2, 5))
+        assertEquals(Action.NEXT, tap(50f, 1600f, 2, 5))
+        assertEquals(Action.NEXT, tap(950f, 1600f, 2, 5))
     }
 
     @Test
     fun `tap in the middle is left for the toolbar`() {
         for (page in 0..4) {
-            assertEquals(Action.NONE, MediaGestures.tapAction(500f, 1000f, page, 5, true))
+            assertEquals(Action.NONE, tap(500f, 400f, page, 5))
+            assertEquals(Action.NONE, tap(500f, 1600f, page, 5))
         }
-        assertEquals(Action.NONE, MediaGestures.tapAction(301f, 1000f, 0, 5, true))
-        assertEquals(Action.NONE, MediaGestures.tapAction(699f, 1000f, 4, 5, true))
+        assertEquals(Action.NONE, tap(151f, 400f, 0, 5))
+        assertEquals(Action.NONE, tap(849f, 1600f, 4, 5))
     }
 
     @Test
-    fun `tap past either end leaves the viewer`() {
-        assertEquals(Action.CLOSE, MediaGestures.tapAction(100f, 1000f, 0, 5, true))
-        assertEquals(Action.COMMENTS, MediaGestures.tapAction(900f, 1000f, 4, 5, true))
-        assertEquals(Action.NONE, MediaGestures.tapAction(900f, 1000f, 4, 5, false))
+    fun `tap past either end of a gallery does nothing`() {
+        assertEquals(Action.NONE, tap(50f, 400f, 0, 5))
+        assertEquals(Action.NONE, tap(950f, 400f, 0, 5))
+        assertEquals(Action.NONE, tap(50f, 1600f, 4, 5))
+        assertEquals(Action.NONE, tap(950f, 1600f, 4, 5))
     }
 
     @Test
-    fun `a single item is both the first and the last`() {
-        assertEquals(Action.CLOSE, MediaGestures.tapAction(100f, 1000f, 0, 1, true))
-        assertEquals(Action.COMMENTS, MediaGestures.tapAction(900f, 1000f, 0, 1, true))
-        assertEquals(Action.NONE, MediaGestures.tapAction(900f, 1000f, 0, 1, false))
-        assertEquals(Action.CLOSE, MediaGestures.tapAction(100f, 1000f, 0, 1, false))
+    fun `a single item closes from any side tap and not from the middle`() {
+        assertEquals(Action.CLOSE, tap(50f, 400f, 0, 1))
+        assertEquals(Action.CLOSE, tap(950f, 1600f, 0, 1))
+        assertEquals(Action.NONE, tap(500f, 400f, 0, 1))
+    }
+
+    @Test
+    fun `the sides are the outer 15 percent and the middle is not a side`() {
+        assertTrue(MediaGestures.isSideZone(149f, 1000f))
+        assertTrue(MediaGestures.isSideZone(851f, 1000f))
+        assertFalse(MediaGestures.isSideZone(150f, 1000f))
+        assertFalse(MediaGestures.isSideZone(850f, 1000f))
+        assertFalse(MediaGestures.isSideZone(10f, 0f))
     }
 }

@@ -124,6 +124,8 @@ public class ViewImageOrGifActivity extends AppCompatActivity
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        // No animation in or out: the viewer is there as soon as it is asked for, and gone as soon as it is closed.
+        overridePendingTransition(0, 0);
 
         ((Infinity) getApplication()).getAppComponent().inject(this);
 
@@ -325,6 +327,12 @@ public class ViewImageOrGifActivity extends AppCompatActivity
             binding.progressBarViewImageOrGifActivity.setVisibility(View.GONE);
             binding.loadImageErrorLinearLayoutViewImageOrGifActivity.setVisibility(View.VISIBLE);
         }
+    }
+
+    @Override
+    public void finish() {
+        super.finish();
+        overridePendingTransition(0, 0);
     }
 
     @Override

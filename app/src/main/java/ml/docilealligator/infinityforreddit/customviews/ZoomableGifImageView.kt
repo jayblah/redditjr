@@ -29,6 +29,12 @@ class ZoomableGifImageView(context: Context) : ZoomImageView(context) {
     private var clickAllowed = false
 
     private val tapDetector = GestureDetector(context, object : GestureDetector.SimpleOnGestureListener() {
+        /** In the middle of the screen a double tap zooms in, and zoomed in it zooms back out. The sides never get here. */
+        override fun onDoubleTap(e: MotionEvent): Boolean {
+            zoomTo(if (zoom > 1.00001f) 1f else DOUBLE_TAP_ZOOM, true)
+            return true
+        }
+
         override fun onSingleTapConfirmed(e: MotionEvent): Boolean {
             clickAllowed = true
             performClick()
@@ -61,5 +67,9 @@ class ZoomableGifImageView(context: Context) : ZoomImageView(context) {
             clickAllowed = true
         }
         return super.performAccessibilityAction(action, arguments)
+    }
+
+    private companion object {
+        const val DOUBLE_TAP_ZOOM = 2.5f
     }
 }

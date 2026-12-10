@@ -108,6 +108,24 @@ class ViewPagerBugFixedTest {
         assertEquals(0, pager.currentItem)
     }
 
+    @Test
+    fun `with swiping off a sideways drag does not change the page`() {
+        pager.setSwipeEnabled(false)
+        swipeLeft()
+        assertEquals(0, pager.currentItem)
+        startOn(1)
+        swipeRight()
+        assertEquals(1, pager.currentItem)
+    }
+
+    @Test
+    fun `with swiping off the pager still changes page when told to`() {
+        pager.setSwipeEnabled(false)
+        pager.setCurrentItem(1, true)
+        settle()
+        assertEquals(1, pager.currentItem)
+    }
+
     /**
      * What the gallery's real page does: SubsamplingScaleImageView takes every touch, asks its parents
      * to leave it alone as soon as the finger lands, and lets go only when the finger moves sideways.

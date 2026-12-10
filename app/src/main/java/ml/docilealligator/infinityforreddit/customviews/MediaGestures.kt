@@ -1,7 +1,6 @@
 package ml.docilealligator.infinityforreddit.customviews
 
 import android.app.Activity
-import ml.docilealligator.infinityforreddit.R
 import ml.docilealligator.infinityforreddit.customviews.MediaSwipeDetector.Direction
 
 /**
@@ -9,20 +8,21 @@ import ml.docilealligator.infinityforreddit.customviews.MediaSwipeDetector.Direc
  * a video alike, so they all answer the same way:
  *
  * - Swipe up opens the comments of the post the media belongs to; swipe down closes the viewer.
- * - The screen is three zones. A tap on the left goes back, on the right goes forward, and in the
- *   middle is left for the media, which shows or hides the toolbar.
- * - Past either end the sides leave the viewer: the left of the first item closes it, as a swipe
- *   down does, and the right of the last one opens the comments, as a swipe up does. A single
- *   image or video is the first and the last.
+ * - The screen is three zones. In the left and right ones, a tap in the top half goes back and a
+ *   tap in the bottom half goes forward, in a gallery. Past either end of a gallery they do nothing.
+ * - A viewer with one image or video has nothing to go back or forward to, so a tap on either side
+ *   closes it, to whatever is underneath.
+ * - A tap in the middle only shows or hides the toolbar. The middle is also the only place a double
+ *   tap, a pinch or a drag zooms and pans; a tap on either side never reaches the media.
  *
- * Where there are no comments to open, those gestures do nothing.
+ * Where there are no comments to open, swipe up does nothing.
  */
 object MediaGestures {
 
     enum class Action { NONE, NEXT, PREVIOUS, CLOSE, COMMENTS }
 
     /** The share of the screen width each side zone takes; the middle takes the rest. */
-    private const val SIDE_ZONE = 0.3f
+    const val SIDE_ZONE = 0.15f
 
     @JvmStatic
     fun swipeAction(direction: Direction, hasComments: Boolean): Action = when (direction) {
@@ -31,23 +31,25 @@ object MediaGestures {
         else -> Action.NONE
     }
 
+    /** Whether [x] is in the left or right zone of a screen [width] wide, where a tap is never the media's. */
     @JvmStatic
-    fun tapAction(x: Float, width: Float, page: Int, count: Int, hasComments: Boolean): Action = when {
-        width <= 0f -> Action.NONE
-        x < width * SIDE_ZONE -> if (page > 0) Action.PREVIOUS else Action.CLOSE
-        x > width * (1 - SIDE_ZONE) ->
-            if (page < count - 1) Action.NEXT else if (hasComments) Action.COMMENTS else Action.NONE
-        else -> Action.NONE
+    fun isSideZone(x: Float, width: Float): Boolean =
+        width > 0f && (x < width * SIDE_ZONE || x > width * (1 - SIDE_ZONE))
+
+    @JvmStatic
+    fun tapAction(x: Float, y: Float, width: Float, height: Float, page: Int, count: Int): Action = when {
+        !isSideZone(x, width) -> Action.NONE
+        count == 1 -> Action.CLOSE
+        y < height / 2 -> if (page > 0) Action.PREVIOUS else Action.NONE
+        else -> if (page < count - 1) Action.NEXT else Action.NONE
     }
 
     /** Leaves the viewer, back to the feed or post it was opened from. */
-    @Suppress("DEPRECATION")
     @JvmStatic
     fun close(activity: Activity) {
         if (activity.isFinishing) {
             return
         }
         activity.finish()
-        activity.overridePendingTransition(0, R.anim.slide_out_down)
     }
 }
