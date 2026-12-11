@@ -15,7 +15,7 @@
         app:title="@string/settings_comment_swipe_actions_title" />
 
     <ml.docilealligator.infinityforreddit.customviews.preference.ThemedListPreference
-        app:defaultValue="0.3"
+        app:defaultValue="0.5"
         app:entries="@array/settings_swipe_actions_threshold"
         app:entryValues="@array/settings_swipe_actions_threshold_values"
         app:key="swipe_action_threshold"

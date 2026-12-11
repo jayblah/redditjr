@@ -38,6 +38,7 @@ import ml.docilealligator.infinityforreddit.WallpaperSetter;
 import ml.docilealligator.infinityforreddit.apis.ImgurAPI;
 import ml.docilealligator.infinityforreddit.fragments.ToolbarStateFollower;
 import ml.docilealligator.infinityforreddit.customviews.GalleryGridDialog;
+import ml.docilealligator.infinityforreddit.customviews.MediaGestures;
 import ml.docilealligator.infinityforreddit.customviews.MediaViewerGestures;
 import ml.docilealligator.infinityforreddit.databinding.ActivityViewImgurMediaBinding;
 import ml.docilealligator.infinityforreddit.font.TextSize;
@@ -548,7 +549,8 @@ public class ViewImgurMediaActivity extends AppCompatActivity
             items.add(new GalleryGridDialog.Item(isVideo ? null : media.getLink(), isVideo));
         }
         GalleryGridDialog.show(this, items, getCurrentPagePosition(),
-                index -> binding.viewPagerViewImgurMediaActivity.setCurrentItem(index, false));
+                index -> binding.viewPagerViewImgurMediaActivity.setCurrentItem(index, false),
+                () -> MediaGestures.close(this), null);
     }
 
     public int getCurrentPagePosition() {

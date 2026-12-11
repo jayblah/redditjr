@@ -31,6 +31,7 @@ import androidx.lifecycle.ViewModelProvider;
 import com.google.gson.Gson;
 import ml.docilealligator.infinityforreddit.fragments.ToolbarStateFollower;
 import ml.docilealligator.infinityforreddit.customviews.GalleryGridDialog;
+import ml.docilealligator.infinityforreddit.customviews.MediaGestures;
 import ml.docilealligator.infinityforreddit.customviews.MediaViewerGestures;
 import ml.docilealligator.infinityforreddit.font.TextSize;
 import ml.docilealligator.infinityforreddit.utils.PostComments;
@@ -384,7 +385,8 @@ public class ViewRedditGalleryActivity extends AppCompatActivity
             items.add(new GalleryGridDialog.Item(thumbnail, isVideo));
         }
         GalleryGridDialog.show(this, items, getCurrentPagePosition(),
-                index -> binding.viewPagerViewRedditGalleryActivity.setCurrentItem(index, false));
+                index -> binding.viewPagerViewRedditGalleryActivity.setCurrentItem(index, false),
+                () -> MediaGestures.close(this), this::showComments);
     }
 
     @Override

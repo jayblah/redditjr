@@ -75,7 +75,7 @@ public final class CommentDecoder {
                 {"whiskey", "W"}, {"xray", "X"}, {"x-ray", "X"}, {"yankee", "Y"}, {"zulu", "Z"},
                 {"zero", "0"}, {"one", "1"}, {"two", "2"}, {"three", "3"}, {"four", "4"},
                 {"five", "5"}, {"six", "6"}, {"seven", "7"}, {"eight", "8"}, {"nine", "9"},
-                {"space", " "}, {"dot", "."}, {"period", "."}, {"underscore", "_"},
+                {"space", " "}, {"stop", ". "}, {"dot", "."}, {"period", "."}, {"underscore", "_"},
                 {"dash", "-"}, {"hyphen", "-"}, {".", "."}, {"_", "_"}, {"-", "-"},
         };
         for (String[] entry : entries) NATO_ALPHABET.put(entry[0], entry[1]);
@@ -328,7 +328,7 @@ public final class CommentDecoder {
 
     private static void addNatoRun(List<String> runs, StringBuilder run, int words, int letters) {
         if (words >= NATO_MIN_WORDS && letters >= NATO_MIN_LETTERS) {
-            runs.add(run.toString());
+            runs.add(run.toString().trim());
         }
     }
 
