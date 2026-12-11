@@ -2,6 +2,15 @@
 
 ---
 
+9.4.0 / 2026-12-11
+============
+**Changed**
+* Swipe actions on post cards (save, share, profile, hide) take a longer drag. The Swipe Distance setting is now 50, 60 or 70% (it was 30 to 40%), 50% by default, and an older setting is read as 50%
+* In the gallery grid, a quick flick down at the top closes the gallery back to what is underneath, and a quick flick up at the bottom opens the comments (Imgur albums have none, so nothing happens). A drag or a flick in the middle still scrolls the grid
+
+**Fixed**
+* The NATO decoder reads "stop" as a full stop instead of ending the message, so "... Mike India Charlie Alfa Stop Yankee ..." decodes as one card, "MONICA. YAMILLE", not two
+
 9.3.0 / 2026-12-09
 ============
 **Changed**

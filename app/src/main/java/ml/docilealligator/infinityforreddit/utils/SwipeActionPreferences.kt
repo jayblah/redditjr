@@ -74,7 +74,10 @@ object SwipeActionPreferences {
 
     @JvmStatic
     fun threshold(preferences: SharedPreferences): Float =
-        SharedPreferencesUtils.getFloat(preferences, SharedPreferencesUtils.SWIPE_ACTION_THRESHOLD, "0.3")
+        // The old 30-40% choices put a post's first action at 7-10% of the row, which fired by
+        // accident; anything stored below the new minimum is read as the minimum.
+        SharedPreferencesUtils.getFloat(preferences, SharedPreferencesUtils.SWIPE_ACTION_THRESHOLD, "0.5")
+            .coerceAtLeast(0.5f)
 
     /**
      * Comment swipe actions and Swipe Between Posts both consume a horizontal swipe on the post

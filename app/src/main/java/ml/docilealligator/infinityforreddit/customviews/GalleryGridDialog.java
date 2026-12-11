@@ -36,6 +36,8 @@ public final class GalleryGridDialog {
     /** The smallest a thumbnail is allowed to be: three across on a 360dp phone. */
     private static final int MIN_TILE_DP = 104;
     private static final int GAP_DP = 2;
+    /** How fast a release must be to be a flick; a drag that stops, or lets go slowly, is below it. */
+    private static final int FLICK_DP_PER_SECOND = 2000;
 
     public static final class Item {
         /** A picture to show, or null for one that has none (a video): the tile shows a play mark. */
@@ -58,6 +60,17 @@ public final class GalleryGridDialog {
     }
 
     public static void show(Context context, List<Item> items, int currentIndex, OnItemPicked onPicked) {
+        show(context, items, currentIndex, onPicked, null, null);
+    }
+
+    /**
+     * As above, and a flick (not a drag) leaves the grid and the viewer under it the way a swipe
+     * does on a single item: a flick down runs {@code onFlickDown}, a flick up {@code onFlickUp}
+     * (null where there is nothing to open). It only counts when the grid is already at that end,
+     * so a flick in the middle of a long grid still scrolls it, and a drag always scrolls.
+     */
+    public static void show(Context context, List<Item> items, int currentIndex, OnItemPicked onPicked,
+                            @Nullable Runnable onFlickDown, @Nullable Runnable onFlickUp) {
         // Black and full screen, like the viewer it opens over.
         Dialog dialog = new Dialog(context, android.R.style.Theme_Black_NoTitleBar_Fullscreen);
         float density = context.getResources().getDisplayMetrics().density;
@@ -101,6 +114,25 @@ public final class GalleryGridDialog {
             int columns = Math.max(2, width / dp(density, MIN_TILE_DP));
             if (layoutManager.getSpanCount() != columns) {
                 layoutManager.setSpanCount(columns);
+            }
+        });
+        float flickVelocity = FLICK_DP_PER_SECOND * density;
+        grid.setOnFlingListener(new RecyclerView.OnFlingListener() {
+            @Override
+            public boolean onFling(int velocityX, int velocityY) {
+                if (Math.abs(velocityY) < flickVelocity || Math.abs(velocityY) < 2 * Math.abs(velocityX)) {
+                    return false;
+                }
+                // A finger moving down gives a negative velocity here.
+                Runnable action = velocityY < 0
+                        ? (grid.canScrollVertically(-1) ? null : onFlickDown)
+                        : (grid.canScrollVertically(1) ? null : onFlickUp);
+                if (action == null) {
+                    return false;
+                }
+                dialog.dismiss();
+                action.run();
+                return true;
             }
         });
         // Start with the item being viewed in sight, in a long gallery.

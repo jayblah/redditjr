@@ -235,6 +235,13 @@ public class CommentDecoderTest {
     }
 
     @Test
+    public void stopIsAFullStopInsideOneRun() {
+        assertEquals(Arrays.asList("ABC. XYZ"),
+                CommentDecoder.natoRuns("alpha bravo charlie stop x-ray yankee zulu"));
+        assertEquals(Arrays.asList("ABC."), CommentDecoder.natoRuns("alpha bravo charlie stop"));
+    }
+
+    @Test
     public void natoRunsAreSeparatedByOtherWords() {
         assertEquals(Arrays.asList("ABC", "XYZ"),
                 CommentDecoder.natoRuns("alpha bravo charlie and then x-ray yankee zulu"));
