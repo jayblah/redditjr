@@ -78,9 +78,23 @@ public final class GalleryGridDialog {
         // Black and full screen, like the viewer it opens over.
         Dialog dialog = new Dialog(context, android.R.style.Theme_Black_NoTitleBar_Fullscreen);
         float density = context.getResources().getDisplayMetrics().density;
-        // cancel() is what the X, Back and a pull down all do; picking a tile or a pull up dismisses.
-        if (onClosed != null) {
-            dialog.setOnCancelListener(d -> onClosed.run());
+        // Leaving is the X, Back and a pull down. The grid stays up while the viewer finishes, so the
+        // single image under it is never seen on the way out; it goes with the activity.
+        Runnable leave = onClosed != null ? onClosed : dialog::dismiss;
+        dialog.setOnKeyListener((d, keyCode, event) -> {
+            if (keyCode == android.view.KeyEvent.KEYCODE_BACK && event.getAction() == android.view.KeyEvent.ACTION_UP) {
+                leave.run();
+                return true;
+            }
+            return keyCode == android.view.KeyEvent.KEYCODE_BACK;
+        });
+        if (context instanceof androidx.lifecycle.LifecycleOwner) {
+            ((androidx.lifecycle.LifecycleOwner) context).getLifecycle().addObserver(
+                    (androidx.lifecycle.LifecycleEventObserver) (source, event) -> {
+                        if (event == androidx.lifecycle.Lifecycle.Event.ON_DESTROY) {
+                            dialog.dismiss();
+                        }
+                    });
         }
 
         LinearLayout root = new LinearLayout(context);
@@ -101,7 +115,7 @@ public final class GalleryGridDialog {
         close.setContentDescription(context.getString(R.string.gallery_grid_close));
         close.setScaleType(ImageView.ScaleType.CENTER);
         close.setBackgroundResource(selectableBackground(context));
-        close.setOnClickListener(v -> dialog.cancel());
+        close.setOnClickListener(v -> leave.run());
         header.addView(close, new LinearLayout.LayoutParams(dp(density, 48), dp(density, 48)));
         root.addView(header, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
 
@@ -124,7 +138,7 @@ public final class GalleryGridDialog {
                 layoutManager.setSpanCount(columns);
             }
         });
-        grid.addOnItemTouchListener(new EdgePull(grid, root, dialog, onPullUp));
+        grid.addOnItemTouchListener(new EdgePull(grid, root, dialog, leave, onPullUp));
         // Start with the item being viewed in sight, in a long gallery.
         grid.scrollToPosition(Math.max(0, currentIndex));
         root.addView(grid, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
@@ -147,6 +161,7 @@ public final class GalleryGridDialog {
         private final RecyclerView grid;
         private final View content;
         private final Dialog dialog;
+        private final Runnable leave;
         @Nullable
         private final Runnable onPullUp;
         private final int slop;
@@ -157,7 +172,8 @@ public final class GalleryGridDialog {
         private boolean pulling;
         private float offset;
 
-        EdgePull(RecyclerView grid, View content, Dialog dialog, @Nullable Runnable onPullUp) {
+        EdgePull(RecyclerView grid, View content, Dialog dialog, Runnable leave, @Nullable Runnable onPullUp) {
+            this.leave = leave;
             this.grid = grid;
             this.content = content;
             this.dialog = dialog;
@@ -210,7 +226,7 @@ public final class GalleryGridDialog {
                         content.animate().translationY(pulledDown ? height : -height).alpha(0f)
                                 .setDuration(120).withEndAction(() -> {
                                     if (pulledDown) {
-                                        dialog.cancel();
+                                        leave.run();
                                     } else {
                                         dialog.dismiss();
                                         if (onPullUp != null) {
