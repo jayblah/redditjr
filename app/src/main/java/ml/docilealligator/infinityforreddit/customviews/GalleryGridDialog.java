@@ -37,7 +37,7 @@ public final class GalleryGridDialog {
     private static final int MIN_TILE_DP = 104;
     private static final int GAP_DP = 2;
     /** How fast a release must be to be a flick; a drag that stops, or lets go slowly, is below it. */
-    private static final int FLICK_DP_PER_SECOND = 2000;
+    private static final int FLICK_DP_PER_SECOND = 700;
 
     public static final class Item {
         /** A picture to show, or null for one that has none (a video): the tile shows a play mark. */
@@ -64,16 +64,20 @@ public final class GalleryGridDialog {
     }
 
     /**
-     * As above, and a flick (not a drag) leaves the grid and the viewer under it the way a swipe
-     * does on a single item: a flick down runs {@code onFlickDown}, a flick up {@code onFlickUp}
-     * (null where there is nothing to open). It only counts when the grid is already at that end,
+     * As above, but closing the grid by any means (the X, Back, a flick down) runs {@code onClosed},
+     * which leaves the viewer too, back to where it was opened from; only picking a tile goes on to
+     * an item. A flick (not a drag) up runs {@code onFlickUp} (null where there is nothing to open). It only counts when the grid is already at that end,
      * so a flick in the middle of a long grid still scrolls it, and a drag always scrolls.
      */
     public static void show(Context context, List<Item> items, int currentIndex, OnItemPicked onPicked,
-                            @Nullable Runnable onFlickDown, @Nullable Runnable onFlickUp) {
+                            @Nullable Runnable onClosed, @Nullable Runnable onFlickUp) {
         // Black and full screen, like the viewer it opens over.
         Dialog dialog = new Dialog(context, android.R.style.Theme_Black_NoTitleBar_Fullscreen);
         float density = context.getResources().getDisplayMetrics().density;
+        // cancel() is what the X, Back and a flick down all do; picking a tile or a flick up dismisses.
+        if (onClosed != null) {
+            dialog.setOnCancelListener(d -> onClosed.run());
+        }
 
         LinearLayout root = new LinearLayout(context);
         root.setOrientation(LinearLayout.VERTICAL);
@@ -93,7 +97,7 @@ public final class GalleryGridDialog {
         close.setContentDescription(context.getString(R.string.gallery_grid_close));
         close.setScaleType(ImageView.ScaleType.CENTER);
         close.setBackgroundResource(selectableBackground(context));
-        close.setOnClickListener(v -> dialog.dismiss());
+        close.setOnClickListener(v -> dialog.cancel());
         header.addView(close, new LinearLayout.LayoutParams(dp(density, 48), dp(density, 48)));
         root.addView(header, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
 
@@ -124,14 +128,18 @@ public final class GalleryGridDialog {
                     return false;
                 }
                 // A finger moving down gives a negative velocity here.
-                Runnable action = velocityY < 0
-                        ? (grid.canScrollVertically(-1) ? null : onFlickDown)
-                        : (grid.canScrollVertically(1) ? null : onFlickUp);
-                if (action == null) {
+                if (velocityY < 0) {
+                    if (grid.canScrollVertically(-1)) {
+                        return false;
+                    }
+                    dialog.cancel();
+                    return true;
+                }
+                if (grid.canScrollVertically(1) || onFlickUp == null) {
                     return false;
                 }
                 dialog.dismiss();
-                action.run();
+                onFlickUp.run();
                 return true;
             }
         });
