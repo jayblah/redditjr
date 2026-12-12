@@ -110,6 +110,7 @@ import ml.docilealligator.infinityforreddit.utils.MediaFileNameUtils;
 import ml.docilealligator.infinityforreddit.utils.RotateButton;
 import ml.docilealligator.infinityforreddit.customviews.MediaGestures;
 import ml.docilealligator.infinityforreddit.customviews.MediaViewerGestures;
+import ml.docilealligator.infinityforreddit.customviews.ScrubHud;
 import ml.docilealligator.infinityforreddit.customviews.VideoScrub;
 import ml.docilealligator.infinityforreddit.utils.MediaSystemUi;
 import ml.docilealligator.infinityforreddit.utils.PostComments;
@@ -224,6 +225,7 @@ public class ViewVideoActivity extends AppCompatActivity
     private float scrubStartX;
     private float scrubStartY;
     private long scrubStartPosition;
+    private ScrubHud scrubHud;
     private boolean isScrubbing;
     private boolean scrubGestureRejected; // a non-horizontal/multi-touch gesture won this touch sequence
 
@@ -325,6 +327,7 @@ public class ViewVideoActivity extends AppCompatActivity
 
         binding = new ViewVideoActivityBindingAdapter(ActivityViewVideoZoomableBinding.inflate(getLayoutInflater()));
         setContentView(binding.getRoot());
+        scrubHud = ScrubHud.attach(binding.getRoot());
 
         // The controls are the video's own; only a tap on the picture is the gestures' to answer.
         gestures.setIgnoreTap((rawX, rawY) -> isInsideControls(rawX, rawY));
@@ -1316,10 +1319,12 @@ public class ViewVideoActivity extends AppCompatActivity
         long target = VideoScrub.target(scrubStartPosition, currentX - scrubStartX, width, duration);
         // The timeline bar in playerControlView follows the player position automatically.
         player.seekTo(target);
+        scrubHud.show(scrubStartPosition, target, duration);
     }
 
     private void endScrub() {
         isScrubbing = false;
+        scrubHud.hide();
         // Restore the normal auto-hide behaviour for the controls.
         if (playerControlView != null) {
             playerControlView.setShowTimeoutMs(VIDEO_CONTROLS_SHOW_TIMEOUT_MS);

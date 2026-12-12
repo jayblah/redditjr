@@ -1,6 +1,7 @@
 package ml.docilealligator.infinityforreddit.customviews
 
 import kotlin.math.abs
+import kotlin.math.roundToLong
 
 /**
  * The sideways drag that scrubs a video, the same in the single video viewer and in the video pages
@@ -25,5 +26,18 @@ object VideoScrub {
         if (width <= 0f || duration <= 0L) return startPosition
         val span = minOf(duration, MAX_SPAN_MS)
         return (startPosition + (dx / width * span).toLong()).coerceIn(0L, duration)
+    }
+
+    /** "1:23 / 17:32 (+15s)": [target], [duration] and the change from [startPosition], all in ms. */
+    @JvmStatic
+    fun label(startPosition: Long, target: Long, duration: Long): String {
+        val change = ((target - startPosition) / 1000.0).roundToLong()
+        val sign = if (change >= 0) "+" else "\u2212"
+        return "${time(target)} / ${time(duration)} ($sign${abs(change)}s)"
+    }
+
+    private fun time(ms: Long): String {
+        val seconds = ms / 1000
+        return "${seconds / 60}:${(seconds % 60).toString().padStart(2, '0')}"
     }
 }

@@ -51,6 +51,7 @@ import com.google.android.material.button.MaterialButton;
 import com.google.common.collect.ImmutableList;
 import javax.inject.Inject;
 import javax.inject.Named;
+import ml.docilealligator.infinityforreddit.customviews.ScrubHud;
 import ml.docilealligator.infinityforreddit.customviews.VideoScrub;
 import ml.docilealligator.infinityforreddit.managers.VideoMuteManager;
 import ml.docilealligator.infinityforreddit.Infinity;
@@ -146,6 +147,7 @@ public abstract class ViewVideoFragmentBase extends Fragment implements ToolbarS
     private boolean scrubbing;
     private boolean scrubRejected;
     private long scrubStartPosition;
+    private ScrubHud scrubHud;
 
     private boolean onScrubTouch(View view, MotionEvent ev) {
         float density = getResources().getDisplayMetrics().density;
@@ -181,8 +183,13 @@ public abstract class ViewVideoFragmentBase extends Fragment implements ToolbarS
                     }
                 }
                 if (scrubbing) {
-                    player.seekTo(VideoScrub.target(scrubStartPosition, ev.getX() - scrubDownX,
-                            view.getWidth(), player.getDuration()));
+                    long duration = player.getDuration();
+                    long target = VideoScrub.target(scrubStartPosition, ev.getX() - scrubDownX,
+                            view.getWidth(), duration);
+                    player.seekTo(target);
+                    if (duration > 0) {
+                        scrubHud.show(scrubStartPosition, target, duration);
+                    }
                     return true;
                 }
                 return false;
@@ -190,6 +197,7 @@ public abstract class ViewVideoFragmentBase extends Fragment implements ToolbarS
             case MotionEvent.ACTION_CANCEL:
                 boolean wasScrubbing = scrubbing;
                 scrubbing = false;
+                scrubHud.hide();
                 return wasScrubbing;
             default:
                 return scrubbing;
@@ -225,6 +233,7 @@ public abstract class ViewVideoFragmentBase extends Fragment implements ToolbarS
                 .build();
         binding.getPlayerView().setPlayer(new DurationAwareSeekPlayer(player));
         rotatableVideoView = binding.getPlayerView().getVideoSurfaceView();
+        scrubHud = ScrubHud.attach(binding.getPlayerView());
         binding.getPlayerView().setOnTouchListener(this::onScrubTouch);
         player.addListener(new Player.Listener() {
             @Override
