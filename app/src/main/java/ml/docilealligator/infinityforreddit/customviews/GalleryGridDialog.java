@@ -36,8 +36,8 @@ public final class GalleryGridDialog {
     /** The smallest a thumbnail is allowed to be: three across on a 360dp phone. */
     private static final int MIN_TILE_DP = 104;
     private static final int GAP_DP = 2;
-    /** How fast a release must be to be a flick; a drag that stops, or lets go slowly, is below it. */
-    private static final int FLICK_DP_PER_SECOND = 700;
+    /** How far, as a share of the screen height, a pull must go to be let go of for good. */
+    private static final float PULL_COMMIT = 0.2f;
 
     public static final class Item {
         /** A picture to show, or null for one that has none (a video): the tile shows a play mark. */
@@ -64,17 +64,21 @@ public final class GalleryGridDialog {
     }
 
     /**
-     * As above, but closing the grid by any means (the X, Back, a flick down) runs {@code onClosed},
-     * which leaves the viewer too, back to where it was opened from; only picking a tile goes on to
-     * an item. A flick (not a drag) up runs {@code onFlickUp} (null where there is nothing to open). It only counts when the grid is already at that end,
-     * so a flick in the middle of a long grid still scrolls it, and a drag always scrolls.
+     * As above, but closing the grid by any means (the X, Back, pulling down past the top) runs
+     * {@code onClosed}, which leaves the viewer too, back to where it was opened from; only picking
+     * a tile goes on to an item. Pulling up past the bottom runs {@code onPullUp} (null where there
+     * is nothing to open).
+     *
+     * <p>A pull only counts if the finger went down while the grid was already at that end, so
+     * scrolling to an end and carrying on never closes it; the grid follows the finger and fades,
+     * and letting go past a fifth of the screen commits, anything less springs back.
      */
     public static void show(Context context, List<Item> items, int currentIndex, OnItemPicked onPicked,
-                            @Nullable Runnable onClosed, @Nullable Runnable onFlickUp) {
+                            @Nullable Runnable onClosed, @Nullable Runnable onPullUp) {
         // Black and full screen, like the viewer it opens over.
         Dialog dialog = new Dialog(context, android.R.style.Theme_Black_NoTitleBar_Fullscreen);
         float density = context.getResources().getDisplayMetrics().density;
-        // cancel() is what the X, Back and a flick down all do; picking a tile or a flick up dismisses.
+        // cancel() is what the X, Back and a pull down all do; picking a tile or a pull up dismisses.
         if (onClosed != null) {
             dialog.setOnCancelListener(d -> onClosed.run());
         }
@@ -120,29 +124,7 @@ public final class GalleryGridDialog {
                 layoutManager.setSpanCount(columns);
             }
         });
-        float flickVelocity = FLICK_DP_PER_SECOND * density;
-        grid.setOnFlingListener(new RecyclerView.OnFlingListener() {
-            @Override
-            public boolean onFling(int velocityX, int velocityY) {
-                if (Math.abs(velocityY) < flickVelocity || Math.abs(velocityY) < 2 * Math.abs(velocityX)) {
-                    return false;
-                }
-                // A finger moving down gives a negative velocity here.
-                if (velocityY < 0) {
-                    if (grid.canScrollVertically(-1)) {
-                        return false;
-                    }
-                    dialog.cancel();
-                    return true;
-                }
-                if (grid.canScrollVertically(1) || onFlickUp == null) {
-                    return false;
-                }
-                dialog.dismiss();
-                onFlickUp.run();
-                return true;
-            }
-        });
+        grid.addOnItemTouchListener(new EdgePull(grid, root, dialog, onPullUp));
         // Start with the item being viewed in sight, in a long gallery.
         grid.scrollToPosition(Math.max(0, currentIndex));
         root.addView(grid, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
@@ -158,6 +140,104 @@ public final class GalleryGridDialog {
 
         dialog.setContentView(root);
         dialog.show();
+    }
+
+    /** Pulling the grid past its top or bottom edge, with the grid following the finger. */
+    private static final class EdgePull implements RecyclerView.OnItemTouchListener {
+        private final RecyclerView grid;
+        private final View content;
+        private final Dialog dialog;
+        @Nullable
+        private final Runnable onPullUp;
+        private final int slop;
+        private float startX;
+        private float startY;
+        private boolean atTop;
+        private boolean atBottom;
+        private boolean pulling;
+        private float offset;
+
+        EdgePull(RecyclerView grid, View content, Dialog dialog, @Nullable Runnable onPullUp) {
+            this.grid = grid;
+            this.content = content;
+            this.dialog = dialog;
+            this.onPullUp = onPullUp;
+            this.slop = android.view.ViewConfiguration.get(grid.getContext()).getScaledTouchSlop();
+        }
+
+        @Override
+        public boolean onInterceptTouchEvent(@NonNull RecyclerView rv, @NonNull android.view.MotionEvent e) {
+            switch (e.getActionMasked()) {
+                case android.view.MotionEvent.ACTION_DOWN:
+                    startX = e.getRawX();
+                    startY = e.getRawY();
+                    atTop = !grid.canScrollVertically(-1);
+                    atBottom = !grid.canScrollVertically(1);
+                    pulling = false;
+                    offset = 0;
+                    return false;
+                case android.view.MotionEvent.ACTION_MOVE:
+                    if (pulling) {
+                        return true;
+                    }
+                    float dx = e.getRawX() - startX;
+                    float dy = e.getRawY() - startY;
+                    if (Math.abs(dy) > slop && Math.abs(dy) > 2 * Math.abs(dx)
+                            && ((dy > 0 && atTop) || (dy < 0 && atBottom && onPullUp != null))) {
+                        pulling = true;
+                        return true;
+                    }
+                    return false;
+                default:
+                    return false;
+            }
+        }
+
+        @Override
+        public void onTouchEvent(@NonNull RecyclerView rv, @NonNull android.view.MotionEvent e) {
+            float height = Math.max(1, content.getHeight());
+            float dy = e.getRawY() - startY;
+            switch (e.getActionMasked()) {
+                case android.view.MotionEvent.ACTION_MOVE:
+                    offset = dy > 0 ? (atTop ? dy : 0) : (atBottom && onPullUp != null ? dy : 0);
+                    content.setTranslationY(offset);
+                    content.setAlpha(1f - 0.6f * Math.min(1f, Math.abs(offset) / height));
+                    break;
+                case android.view.MotionEvent.ACTION_UP:
+                    pulling = false;
+                    if (Math.abs(offset) > PULL_COMMIT * height) {
+                        boolean pulledDown = offset > 0;
+                        content.animate().translationY(pulledDown ? height : -height).alpha(0f)
+                                .setDuration(120).withEndAction(() -> {
+                                    if (pulledDown) {
+                                        dialog.cancel();
+                                    } else {
+                                        dialog.dismiss();
+                                        if (onPullUp != null) {
+                                            onPullUp.run();
+                                        }
+                                    }
+                                }).start();
+                    } else {
+                        springBack();
+                    }
+                    break;
+                case android.view.MotionEvent.ACTION_CANCEL:
+                    pulling = false;
+                    springBack();
+                    break;
+                default:
+                    break;
+            }
+        }
+
+        private void springBack() {
+            content.animate().translationY(0f).alpha(1f).setDuration(150).start();
+        }
+
+        @Override
+        public void onRequestDisallowInterceptTouchEvent(boolean disallowIntercept) {
+        }
     }
 
     private static int selectableBackground(Context context) {
