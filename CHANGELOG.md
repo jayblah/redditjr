@@ -2,6 +2,12 @@
 
 ---
 
+9.4.1 / 2026-12-12
+============
+**Fixed**
+* The flick in the gallery grid now fires: it needed a faster flick than anyone makes
+* Closing the gallery grid by any means (the X, Back, or a flick down) now leaves the gallery and returns to the feed or post it was opened from, not to a single image. Picking a tile still opens that item
+
 9.4.0 / 2026-12-11
 ============
 **Changed**
