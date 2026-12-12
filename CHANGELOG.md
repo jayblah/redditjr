@@ -2,6 +2,11 @@
 
 ---
 
+9.5.0 / 2026-12-12
+============
+**Added**
+* While you drag sideways to scrub a video, a readout over it shows the time you are going to, the length of the video and how far you have moved, such as "1:23 / 17:32 (+15s)". It works for single videos and for the videos in galleries and albums
+
 9.4.1 / 2026-12-12
 ============
 **Fixed**
