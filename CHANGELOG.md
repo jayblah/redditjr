@@ -2,6 +2,11 @@
 
 ---
 
+9.5.2 / 2026-12-12
+============
+**Fixed**
+* Closing the gallery grid (the X, Back, or pulling down) no longer flashes the first image before the gallery closes: the grid now stays up until the gallery has gone
+
 9.5.1 / 2026-12-12
 ============
 **Changed**
