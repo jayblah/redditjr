@@ -2,6 +2,11 @@
 
 ---
 
+9.5.1 / 2026-12-12
+============
+**Changed**
+* In the gallery grid, the flick is replaced by a pull. With the grid at its top, drag down and it follows your finger and fades; let go past a fifth of the screen and the gallery closes back to what is underneath, otherwise it springs back. At the bottom, drag up the same way to open the comments (Imgur albums have none). The pull only counts if the grid was already at that end when your finger went down, so scrolling to an end and carrying on never closes it
+
 9.5.0 / 2026-12-12
 ============
 **Added**
