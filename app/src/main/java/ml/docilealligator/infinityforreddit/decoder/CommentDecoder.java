@@ -59,6 +59,8 @@ public final class CommentDecoder {
     // What separates the words of NATO spelling, and the punctuation a word can have stuck to it.
     private static final Pattern NATO_SEPARATOR = Pattern.compile("[\\s,+/]+");
     private static final Pattern NATO_EDGE_PUNCTUATION = Pattern.compile("^[\"'(\\[]+|[.!?:;\"')\\]]+$");
+    // A backslash before punctuation is Markdown, not text: "\_" shows as "_".
+    private static final Pattern MARKDOWN_ESCAPE = Pattern.compile("\\\\(\\p{Punct})");
     // A run needs this many words, and at least this many of them letters. Words alone are not
     // enough: "one dog, two cats, three kids" is made of NATO digit words and is not a message.
     private static final int NATO_MIN_WORDS = 3;
@@ -309,7 +311,8 @@ public final class CommentDecoder {
         StringBuilder run = new StringBuilder();
         int words = 0;
         int letters = 0;
-        for (String token : NATO_SEPARATOR.split(paragraph.toLowerCase(Locale.ROOT))) {
+        String text = MARKDOWN_ESCAPE.matcher(paragraph).replaceAll("$1");
+        for (String token : NATO_SEPARATOR.split(text.toLowerCase(Locale.ROOT))) {
             String decoded = natoWord(token);
             if (decoded != null) {
                 run.append(decoded);

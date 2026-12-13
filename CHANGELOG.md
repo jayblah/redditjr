@@ -2,6 +2,11 @@
 
 ---
 
+9.5.3 / 2026-12-13
+============
+**Fixed**
+* The NATO decoder no longer splits a name in two at an underscore, dash or dot that Reddit saved with a backslash, such as `\_`, so it decodes as one card
+
 9.5.2 / 2026-12-12
 ============
 **Fixed**

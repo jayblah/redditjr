@@ -220,6 +220,15 @@ public class CommentDecoderTest {
     }
 
     @Test
+    public void natoReadsMarkdownEscapedSeparators() {
+        // Reddit's editor saves a typed "_" as "\_", which looks the same on screen.
+        assertEquals(Arrays.asList("ABC_XYZ"),
+                CommentDecoder.natoRuns("alpha bravo charlie \\_ x-ray yankee zulu"));
+        assertEquals(Arrays.asList("AB-C.D"),
+                CommentDecoder.natoRuns("alpha bravo \\- charlie \\. delta"));
+    }
+
+    @Test
     public void natoNeedsAtLeastThreeWords() {
         String body = "alpha bravo";
         assertSame(body, CommentDecoder.annotate(body));
